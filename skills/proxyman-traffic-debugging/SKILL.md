@@ -48,13 +48,23 @@ Redaction does not sanitize the original HAR or Proxyman log written by `export_
 
 Require explicit user approval immediately before:
 
-- clearing the session, deleting flows/rules/folders/schemas/drafts, resolving a paused breakpoint, closing connections, quitting Proxyman, or uninstalling a certificate/Network Extension;
+- clearing the session, deleting flows/rules/folders/schemas/drafts, resolving a paused breakpoint outside the bounded response exception below, closing connections, quitting Proxyman, or uninstalling a certificate/Network Extension;
 - sending requests through Repeat or Compose, including checkout or other potentially non-idempotent operations (draft creation is not send approval);
 - importing rules with override (export a restorable backup first), changing HTTP mode, or installing/retrying/switching Network Extension capture;
 - changing system proxy, certificate trust, recording, SSL Proxying, external proxy, or global debugging-tool state when the user did not already request that exact change;
 - running guided automation, Terminal injection, Electron injection, or any action that launches or modifies another app;
 - exporting original traffic or sending proxy credentials;
 - disabling MCP redaction or revealing raw secrets.
+
+### Bounded Response Consent
+
+A user may authorize an exact, finite response-only Breakpoint test in advance, including future pause IDs, without remaining online. Require a specific non-production origin, path and query, verified read-only GET, isolated client and owned task, step sequence/count, current-run expiry, and exact actions/response edits (or an unambiguous reference to an agreed scenario). One response means one use. A deadline, a button name, a pending pause or “allow everything” is not consent.
+
+Before creating unattended pauses, prove an exclusively controlled route/client for the whole window or a rule predicate that excludes others before interception (for example, an exact unique one-use test path). A dedicated tab, PID, quiet baseline or post-pause filtering alone is insufficient. Without this proof and a verified completion route, do not create unattended pauses; with an unclear target, do not create them at all.
+
+For each step, verify one fresh owned response pause against current launch, flow, client, method, exact URL, rule/tool state, expected step and expiry; then perform only the pre-authorized action without another ID question. Follow the [pause workflow](references/mcp-workflows.md#resolve-one-paused-response). “Pause so I can inspect” must wait for the user. Outside this exception, retain immediate explicit approval for the exact pause/action/edits; never seek approval for a foreign or prohibited operation.
+
+This exception does not authorize request edits, authorization or sensitive-header changes, unsafe operations, payments, production, deletion, Repeat/Compose, global toggles or bulk resolution. Stricter installed instructions and actual tool/host/provider approvals still apply; never bypass a denial. Disable and verify only the owned temporary rule promptly after the final step, expiry or failure to prevent further pauses; never auto-delete or treat disabling as resolving an existing pause.
 
 Use an explicit approved destination for exports. Do not claim an export is redacted merely because MCP previews are redacted.
 
