@@ -42,15 +42,15 @@ Creating Scripting rules auto-enables the global Scripting feature in the review
 
 ## Breakpoint Workflow
 
-1. Confirm whether the user wants request, response, or both phases and whether they can interact with the Proxyman window.
-2. Inspect existing Breakpoint rules and global Breakpoint state.
+1. Use Breakpoint when explicitly requested; for automatic response regressions prefer Scripting. Confirm the requested phases and manual inspection versus an exact bounded response scenario. Under [bounded response consent](../SKILL.md#bounded-response-consent), the operator may be offline and future per-step pause IDs need no new approval; otherwise preserve immediate approval.
+2. Inspect existing rules, global state, baseline pauses and current launch. Before unattended creation, prove an exclusive controlled route/client for the whole run or a rule predicate excluding others before interception, plus a working resolution route. A dedicated tab, PID, quiet baseline or post-pause filtering is not isolation. If proof is missing, do not create unattended pauses; unclear targets must not be paused at all.
 3. Call `create_breakpoint` with a narrow URL and explicit method/subpath scope. Set `enable_request` and `enable_response` to the requested phases; do not rely on both defaulting on.
 4. Verify the returned ID with `list_rules` and enable the global feature only if necessary.
 5. Trigger fresh traffic only with permission to send it. Call `list_pending_breakpoints`; select the exact request or response item, checking method, URL and response `flow_id`.
-6. Follow [Resolve One Paused Response](mcp-workflows.md#resolve-one-paused-response): one pause `id`, never `all: true` for a single target. `execute` forwards approved edits; `cancel` sends the original unedited message; `abort` drops/errors. Replacing the response uses execute with edits; sending nothing uses abort. Obtain confirmation for the exact action and values.
-7. Verify the target is no longer pending and inspect the resulting captured flow. Rule creation alone is not task completion.
+6. Follow [Resolve One Paused Response](mcp-workflows.md#resolve-one-paused-response): revalidate one fresh owned response pause and its flow/client/launch at each authorized step, use its pause `id` (not rule/flow ID), and never `all: true`. Execute only specified edits; cancel only an explicitly authorized original; abort only when verified `breakpoint.abort_behavior` matches the requested effect. Do not improvise fallback actions.
+7. Re-list pending items and inspect the resulting flow before advancing. Promptly disable and verify only the owned temporary rule after the last step, expiry or failure to prevent further pauses; never auto-delete. This does not resolve existing pauses. Rule creation alone is not completion.
 
-If resolution tools are missing, use the GUI for the precise action. Headless has no window; do not forward the original, replay, disable the rule or bulk-resolve as a substitute. Read `docs://automation/agent-control` for header replacement versus patches, phase-specific fields, and the multipart request-body restriction.
+If resolution tools are missing, stop and explain the supported route; headless has no window. On denial, timeout or unknown outcome, do not retry or bypass via GUI/another bridge, replay, bulk resolution or toggling the rule/tool to release the pause. Read permitted state and report unresolved IDs and waiting risk. Manual inspection waits for the user; all stricter installed/tool/host/provider approvals remain mandatory. Read `docs://automation/agent-control` for header replacement versus patches, phase-specific fields, and the multipart request-body restriction.
 
 If the request never pauses, verify normal-proxy rather than Atlantis traffic, global/rule state, method, URL, subpaths, match mode, GraphQL operation, and that the request is new. Narrow an overbroad rule before asking the user to resume traffic.
 
