@@ -1,43 +1,22 @@
 # Proxyman Agent Skills
 
-Official agent skills for [Proxyman](https://proxyman.com), a web debugging proxy for inspecting, replaying, and debugging HTTP, HTTPS, WebSocket, device, and application traffic.
+Personal variant of agent skills for [Proxyman](https://proxyman.com), maintained in `YarikMix/proxyman-SKILL.md` on branch `personal/26-7`. This fork is not an official Proxyman release or the marketplace package. Proxyman is a web debugging proxy for HTTP, HTTPS, WebSocket, device and application traffic.
 
 The bundle covers installation, every macOS App Settings tab, certificate lifecycle and recovery, MCP connection and all current MCP operations, live documentation lookup, debugging-tool workflows, licensing, `proxyman-cli`, and HTTPS capture across devices and runtimes. Proxyman MCP controls a running local app through its bundled stdio bridge; it is not a cloud API.
 
 See [coverage and maintenance evidence](COVERAGE.md) for the requirement-by-requirement audit.
 
-## Plugin
-- ✅ Install Proxyman Plugin at [OpenAI Marketplace](https://chatgpt.com/plugins/plugins_6a88afab118c8191970bbc714223ff14).
+## Installation — Personal Variant
 
-## Installation
-
-Install all skills:
+Install the complete nine-skill bundle by default. Clone the **exact personal branch** into a new directory:
 
 ```bash
-npx skills add ProxymanApp/proxyman-SKILL.md/skills
+git clone --branch personal/26-7 --single-branch https://github.com/YarikMix/proxyman-SKILL.md.git proxyman-personal-26-7
 ```
 
-Install one skill:
+Copy all nine directories under `proxyman-personal-26-7/skills/` into the intended agent/profile's skills directory below. For a single-skill installation, copy only that named directory; each skill includes its essential boundaries and references. Inspect existing destinations first: preserve previous copies outside the active skills directory and do not overwrite user edits or create duplicate active skill names. Reload the affected agent connection/profile when safe; do not interrupt active sessions merely to verify files.
 
-```bash
-npx skills add ProxymanApp/proxyman-SKILL.md --skill proxyman-download-setup
-npx skills add ProxymanApp/proxyman-SKILL.md --skill proxyman-app-settings
-npx skills add ProxymanApp/proxyman-SKILL.md --skill proxyman-certificates-recovery
-npx skills add ProxymanApp/proxyman-SKILL.md --skill proxyman-mcp-setup
-npx skills add ProxymanApp/proxyman-SKILL.md --skill proxyman-traffic-debugging
-npx skills add ProxymanApp/proxyman-SKILL.md --skill proxyman-debugging-tools
-npx skills add ProxymanApp/proxyman-SKILL.md --skill proxyman-license-management
-npx skills add ProxymanApp/proxyman-SKILL.md --skill proxyman-cli
-npx skills add ProxymanApp/proxyman-SKILL.md --skill proxyman-https-capture
-```
-
-For manual installation, clone the repository and copy the desired folders under `skills/` into the agent's skills directory:
-
-```bash
-git clone https://github.com/ProxymanApp/proxyman-SKILL.md.git
-```
-
-Restart or reload the agent afterward.
+Do not omit `--branch personal/26-7`, substitute `main`, or clone `ProxymanApp/proxyman-SKILL.md` when installing this variant. Historical upstream `npx skills add ProxymanApp/proxyman-SKILL.md` instructions and the [official marketplace listing](https://chatgpt.com/plugins/plugins_6a88afab118c8191970bbc714223ff14) refer to upstream distribution, not this branch. No branch-specific package-manager syntax is assumed here.
 
 | Agent | Skills directory |
 |---|---|
@@ -76,8 +55,14 @@ Skills can work together. For example, use HTTPS Capture to configure an Android
 
 ## Requirements And Safety
 
+- Distinguish explanation/inspection, configuration, tests and persistent changes. Read permitted current state first; ask only for unresolved material ambiguity/risk, not already-known paths, client names or exact harmless reversible effects.
+- Setup/rule creation does not authorize a real request. Use the traffic skill's exact one-safe-send/native-trigger or bounded response-only Breakpoint contract; stricter host/provider approvals and manual pauses remain binding.
+- Denied or unknown completion is not permission to retry or switch interfaces. Verify stored, active and observed state separately; restore only owned unchanged temporary changes, normally disabling rules rather than deleting them.
+- Discover existing installations and preserve exact selected paths. Separate download/install/start; verify executable provenance and reconcile ambiguous installer results before any further execution.
+- Preserve the requested MCP client/profile, args/env/tools restrictions and unrelated entries. Malformed config is not an empty file; do not overwrite or broaden access.
+
 - Proxyman must be installed; operational MCP tools need a running app, windowed or supported headless. Headless bridge startup can launch it on demand.
-- For windowed operation, enable Settings > MCP > MCP Server. For headless startup, use the documented bridge `--headless` route; respect organization locks and inspect installed `proxyman-cli mcp` help.
+- Enable MCP only when requested. Installed `proxyman-cli mcp on/off` may persist state while closed, but organization policy wins. Before an app-needing headless call, establish authorized launch/recording/listener and safe access scope; even `get_version` or `get_settings` can auto-launch. Do not launch first to inspect LAN exposure.
 - Configure agents with Proxyman's bundled stdio bridge, not a fixed HTTP URL or the main app executable.
 - Treat live `tools/list`, resources/prompts discovery, and installed CLI help as authoritative for schemas and syntax.
 - Discover `get_settings` and `update_settings` for supported preferences; inspect writable/applies metadata before approved changes. Use the installed Settings UI for controls absent from the live API.
@@ -92,6 +77,6 @@ Skills can work together. For example, use HTTPS Capture to configure an Android
 
 This directory is a self-contained skill bundle and can be placed under a Codex plugin's `skills/` directory. The plugin still needs to configure or document the local Proxyman MCP bridge separately; packaging these skills does not embed the Proxyman app, bridge executable, license, or a running MCP connection.
 
-The production Proxyman plugin is available on [ChatGPT](https://chatgpt.com/plugins/plugins_6a88afab118c8191970bbc714223ff14).
+The upstream production plugin is available on [ChatGPT](https://chatgpt.com/plugins/plugins_6a88afab118c8191970bbc714223ff14); that listing is not evidence this personal variant is published there.
 
-The publishable plugin source is available at [`plugins/proxyman`](plugins/proxyman). It is a skills-only package with a public-ready manifest and Proxyman brand asset. See [`SUBMISSION.md`](SUBMISSION.md) for the marketplace listing, starter prompts, reviewer tests, release notes, and the remaining OpenAI Platform submission checks.
+The mirrored skills-only source is at [`plugins/proxyman`](plugins/proxyman). Existing manifest/publisher metadata and brand assets are retained, not a claim of official status for this fork. [`SUBMISSION.md`](SUBMISSION.md) is the historical upstream marketplace worksheet, not installation or publication confirmation for `personal/26-7`.

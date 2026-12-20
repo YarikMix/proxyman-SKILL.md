@@ -1,6 +1,16 @@
 # Proxyman Plugin
 
-Official Proxyman workflows for ChatGPT and Codex. This skills-only plugin helps users install and configure Proxyman, capture and inspect HTTP/HTTPS/WebSocket traffic, use debugging tools, manage certificates and settings, connect the local MCP bridge, automate with `proxyman-cli`, and handle licenses safely.
+Personal Proxyman workflow variant for ChatGPT and Codex from `YarikMix/proxyman-SKILL.md`, branch `personal/26-7`; not an official Proxyman release or confirmation of marketplace publication. This skills-only package covers installation, MCP, capture, debugging, settings, certificates, CLI and licensing. Existing publisher metadata is retained unchanged.
+
+## Install This Variant
+
+Use a new directory and the exact personal branch, never an implicit default branch or upstream:
+
+```bash
+git clone --branch personal/26-7 --single-branch https://github.com/YarikMix/proxyman-SKILL.md.git proxyman-personal-26-7
+```
+
+Follow the root [manual installation instructions](../../README.md#installation--personal-variant) for the intended client/profile. The default is all nine skills from `skills/`; preserve existing copies and user edits before replacement, avoiding duplicate active names. Historical upstream package-manager instructions and the official marketplace listing do not install this personal branch. This skills-only mirror does not install or start Proxyman or configure MCP automatically.
 
 ## Runtime model
 
@@ -28,4 +38,6 @@ The source skill bundle is maintained at `../../skills/`. Keep the packaged `ski
 
 Captured traffic can contain credentials and personal data. The skills keep Proxyman MCP redaction enabled by default, require explicit approval for sensitive exports and destructive changes, and never ask users to paste license keys or certificate passwords into agent tool calls.
 
-See the repository's `SUBMISSION.md` for marketplace listing copy, reviewer tests, release notes, and the remaining portal steps.
+Inspection does not authorize configuration or sends; exact harmless reversible requests need no redundant question. Preserve required system/trust/account/provider approvals. Never retry or switch bridges after denial/unknown completion; clean up only owned unchanged temporary state and distinguish saved, active and observed results. Preserve MCP client restrictions, discover existing app paths, reconcile ambiguous installers/activation and gate headless auto-launch/listener exposure before apparent read calls. Actual sends and bounded response-only Breakpoints follow the traffic skill's narrow contracts, not blanket setup permission.
+
+The repository's `SUBMISSION.md` is the unchanged historical upstream marketplace worksheet, not proof of personal-branch publication. See the root `EVALS.md` and `COVERAGE.md` for synthetic expectations and verification limits.
