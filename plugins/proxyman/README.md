@@ -36,7 +36,7 @@ The source skill bundle is maintained at `../../skills/`. Keep the packaged `ski
 
 ## Privacy and safety
 
-Captured traffic can contain credentials and personal data. The skills keep Proxyman MCP redaction enabled by default, require explicit approval for sensitive exports and destructive changes, and never ask users to paste license keys or certificate passwords into agent tool calls.
+Captured traffic can contain credentials and personal data. Keep Proxyman MCP redaction enabled for agent access; approval never permits raw secrets through tools, screenshots, clipboard, shell or config. Secret entry stays in supported native user-private prompts outside agent observation. Nonsecret updates must provably preserve existing credentials without exposing them. Sensitive local exports and destructive changes require exact approval; verify exported file metadata, not secret contents. Local export does not authorize agent disclosure.
 
 Inspection does not authorize configuration or sends; exact harmless reversible requests need no redundant question. Preserve required system/trust/account/provider approvals. Never retry or switch bridges after denial/unknown completion; clean up only owned unchanged temporary state and distinguish saved, active and observed results. Preserve MCP client restrictions, discover existing app paths, reconcile ambiguous installers/activation and gate headless auto-launch/listener exposure before apparent read calls. Actual sends and bounded response-only Breakpoints follow the traffic skill's narrow contracts, not blanket setup permission.
 

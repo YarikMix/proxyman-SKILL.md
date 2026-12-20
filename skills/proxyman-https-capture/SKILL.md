@@ -9,11 +9,20 @@ Choose the least invasive working capture path for the user's exact device, runt
 
 Use `proxyman-mcp-setup` if tools are absent, `proxyman-traffic-debugging` to inspect captured flows, `proxyman-certificates-recovery` for the host Mac's generated/custom root lifecycle or custom server/client identities, and `proxyman-debugging-tools` when current official documentation is needed beyond the setup flow.
 
+## Before Any App Access
+
+First inspect permitted non-launching process and selected bridge/config metadata, without reading secrets. Before any potentially app-needing operation (including MCP connection, resource discovery, help/status calls, CLI app operations or GUI opening), prove the selected instance is running and authorized for reuse, or establish exact startup/recording/listener authority and prove localhost-only or an explicitly approved IP allowlist **before** startup. A closed app behind a `--headless` bridge can start recording and a listener on an apparent read. Unknown running state or unprovable access scope means stop at static findings; never launch first to inspect safety. Reuse an authorized running instance without restarting capture. Non-launching local CLI help and public docs remain independent. Saved `mcp on` is not launch permission; organization locks and host/provider approvals still apply.
+
+
 ## Operation Boundary
 
 Distinguish explanation, diagnosis, setup and a live capture test. Inspect permitted current state first; do not ask the user for facts available through status, settings, target discovery or existing flow detail. Use `proxyman-traffic-debugging`'s operation and send-authorization contract for actual requests, native client triggers and cleanup; setup alone never authorizes sending. If that skill is unavailable, continue harmless supported reads, but do not infer broader permission to mutate or send.
 
 An exact harmless reversible setup request needs no duplicate question; leave already-correct state unchanged. Trust, network/system proxy, cross-app launch/injection, rooting, restart and interruption retain their specific approvals. Record prior state and affected targets before each change, read back afterward, and separate saved configuration, active capture and observed result. On denial or unknown completion, inspect permitted state without retry or another bridge. Restore only owned unchanged temporary state, not previous capture/configuration; report residual effects.
+
+## Private Data Boundary
+
+Never request, read, receive or pass passwords, private keys, tokens or captured secrets through agent tools, screenshots, clipboard, shell or config, even with approval. Keep agent-visible data redacted. Use supported native user-private prompts outside agent observation; configure nonsecret fields only when existing credentials are provably preserved without exposure. Separately approved local exports stay under user custody: verify existence/permissions/size only, never secret contents.
 
 ## Gather The Minimum Context
 

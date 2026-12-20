@@ -7,6 +7,11 @@ description: "Use when a user asks about Proxyman macOS App Settings, a locked o
 
 Guide the current Proxyman macOS Settings window without treating every preference as an MCP or CLI operation.
 
+## Before Any App Access
+
+First inspect permitted non-launching process and selected bridge/config metadata, without reading secrets. Before any potentially app-needing operation (including MCP connection, resource discovery, help/status calls, CLI app operations or GUI opening), prove the selected instance is running and authorized for reuse, or establish exact startup/recording/listener authority and prove localhost-only or an explicitly approved IP allowlist **before** startup. A closed app behind a `--headless` bridge can start recording and a listener on an apparent read. Unknown running state or unprovable access scope means stop at static findings; never launch first to inspect safety. Reuse an authorized running instance without restarting capture. Non-launching local CLI help and public docs remain independent. Saved `mcp on` is not launch permission; organization locks and host/provider approvals still apply.
+
+
 ## Select The Relevant Reference
 
 - Read [General, Appearance, and Privacy](references/general-appearance-privacy.md) for certificates, proxy port/startup behavior, layout, theme/editor display, analytics, or crash reporting.
@@ -25,6 +30,10 @@ This skill's bundled catalog is a reviewed macOS snapshot. Before giving exact c
 4. Account for build differences. The reviewed Setapp build omits Workspace and changes some Products destinations.
 
 Do not claim the Windows or Linux Settings UI matches this macOS catalog unless the installed build confirms it.
+
+## Private Data Boundary
+
+Never request, read, receive or pass secrets through agent tools, screenshots, clipboard, shell or config, even with approval. Keep agent-visible data redacted. Use supported native user-private prompts outside agent observation for credential entry; agent updates may touch nonsecret fields only when credentials are provably preserved without exposure. Separately approved local exports stay under user custody: verify existence/permissions/size only, never secret contents. A privacy-default change does not authorize secret disclosure to the agent.
 
 ## Handle A Settings Request
 

@@ -1,6 +1,6 @@
 # Proxyman MCP Workflows
 
-Use the connected tool schemas for inputs and the main skill's operation/consent contract for every step below. “Generate,” “test,” or “verify” never grants send authority or shared-tool activation. These workflows define sequencing, evidence, and rollback; report configuration-only success when runtime traffic is not authorized.
+Use the connected tool schemas for inputs and the main skill's operation/consent contract for every step below, including **Before Any App Access** before discovery or the first app-needing operation. “Generate,” “test,” or “verify” never grants send authority or shared-tool activation. These workflows define sequencing, evidence, and rollback; report configuration-only success when runtime traffic is not authorized.
 
 ## Inspect A Feature Or Regression
 
@@ -131,12 +131,12 @@ On denial, timeout, unknown outcome or missing capability, stop without retry, r
 
 ## Configure External Proxy
 
-1. Read `get_external_proxy`.
-2. Identify exactly one kind: HTTP, HTTPS, SOCKS, or PAC.
-3. Ask before sending credentials.
-4. Send a complete setting for the selected kind; do not rely on omitted fields being preserved.
-5. Read state again and verify an outbound flow.
-6. Roll back to the recorded original setting.
+1. Inspect only sanitized nonsecret External Proxy state; do not call a read that would return credentials.
+2. Identify exactly one kind: HTTP, HTTPS, SOCKS, or PAC, and the authorized routing/interruption scope.
+3. Never request, receive or pass proxy passwords through agent tools, even with approval. User entry must stay in a supported native prompt outside agent observation, not screenshots, clipboard, shell arguments or config reads.
+4. Agent configuration may update nonsecret fields only when the supported operation provably preserves existing credentials without returning them. Omitted fields are not reliably preserved; if that guarantee is absent, let the user complete the native configuration privately rather than constructing a credential-bearing complete payload.
+5. Verify sanitized nonsecret state. Observe an outbound flow only when separately authorized; configuration is not send permission.
+6. Restore only owned unchanged temporary nonsecret settings through a credential-preserving supported operation; otherwise use the user-private native route. Never read or replay a stored password to roll back.
 
 ## Reverse Proxy For Localhost Or Inbound Capture
 

@@ -7,6 +7,11 @@ description: "Use when connecting Codex, Claude, Cursor, VS Code or Copilot to P
 
 Configure an agent to talk to Proxyman MCP through Proxyman's bundled stdio bridge.
 
+## Before Any App Access
+
+First inspect permitted non-launching process and selected bridge/config metadata, without reading secrets. Before any potentially app-needing operation (including MCP connection, resource discovery, help/status calls, CLI app operations or GUI opening), prove the selected instance is running and authorized for reuse, or establish exact startup/recording/listener authority and prove localhost-only or an explicitly approved IP allowlist **before** startup. A closed app behind a `--headless` bridge can start recording and a listener on an apparent read. Unknown running state or unprovable access scope means stop at static findings; never launch first to inspect safety. Reuse an authorized running instance without restarting capture. Non-launching local CLI help and public docs remain independent. Saved `mcp on` is not launch permission; organization locks and host/provider approvals still apply.
+
+
 ## Operating Rules
 
 1. This skill is shell-first. MCP tools may not be connected yet.
@@ -70,7 +75,7 @@ A bridge-started headless instance stops when unused unless its window was opene
 
 On Windows launch only the resolved `Proxyman.exe`; on Linux only the selected package/AppImage. AppImage startup prepares the stable bridge path below. If missing afterward, inspect MCP state and packaging guidance before another launch/restart. A fixed sleep is not readiness evidence; unknown launch completion requires observation, not retry.
 
-Keep **Redact Sensitive Data Before Sending to AI** enabled. Raw data requires its own exact disclosure approval; never collect tokens to test a handshake.
+Keep **Redact Sensitive Data Before Sending to AI** enabled for agent access. Approval never permits raw secrets through agent tools, screenshots, clipboard, shell or config reads; never collect tokens to test a handshake. Secret entry stays in supported native user-controlled prompts outside agent observation. Separately approved local exports stay under user custody: verify existence/permissions only, not secret contents.
 
 ## Step 3: Resolve The Bridge Executable
 

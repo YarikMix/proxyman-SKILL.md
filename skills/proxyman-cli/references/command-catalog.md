@@ -35,7 +35,7 @@ Do not copy placeholders literally and do not assume the macOS app-bundle path o
 | `export` | Export Proxyman configuration. | Filesystem write; use an explicit path, confirm before overwrite, and verify the artifact. |
 | `import` | Import Proxyman configuration. | Merge/override may replace state; verify all inventories. |
 | `proxy` | Enable/disable Proxyman system proxy behavior. | Changes routing; record and verify original/current state. |
-| `mcp` | Persistently turn Proxyman MCP server on/off. | Reload agent and launch app before operational MCP use. |
+| `mcp` | Persistently turn Proxyman MCP server on/off. | Saved state is not launch permission; use non-launching readback, then the main skill's startup/access gate before live verification. |
 | `http-version` | `status` or `set <mode>` (`http1_only` or `prefer_http2`). | Running app required; mode changes close HTTP/WS/SSE connections. Verify actual flow protocols. |
 | `network-extension` | `status`, `install`, `uninstall`, `enable`, `disable`, `retry`. | Direct edition, macOS 26+, Pro for install/capture; accepted is not active. Read status and relay OS approval. |
 | `factory-reset` | Reset settings/root certificate; optional `--include-rules`, `--yes`. | Explicit request and scope confirmation; rules normally kept with tools off, license kept. Open app restarts. |
@@ -50,7 +50,7 @@ Do not copy placeholders literally and do not assume the macOS app-bundle path o
 | `network-condition` | Toggle/open throttling. | Affects traffic performance. |
 | `no-caching` | Toggle No Caching (`on`, `off`). | No `open` action. |
 | `dns-spoofing` | Toggle/open DNS Spoofing. | Changes destinations. |
-| `external-proxy` | Manage upstream HTTP/HTTPS/SOCKS/PAC settings. | Credentials/routing; preserve complete prior settings. |
+| `external-proxy` | Manage upstream HTTP/HTTPS/SOCKS/PAC settings. | Nonsecret agent changes only if credentials are provably preserved without exposure; otherwise user-private native entry, never agent-visible password arguments/config. |
 | `export-log` | Export captured flows in supported formats/scopes. | Filesystem write; confirm overwrite and protect original traffic secrets. |
 | `custom-cert` | Add/remove/replace server or client certificates. | Certificate password/trust and replacement risk. |
 | `install-root-cert` | Import a custom root P12 and optionally trust it. | High-impact trust-store change; not default Proxyman CA setup. |
@@ -72,7 +72,7 @@ Verification:
 - file exists and has nonzero expected size;
 - file format opens in the intended consumer.
 
-Never paste the exported payload into chat unless the user explicitly requests it and secret handling is agreed.
+An approved local export does not authorize agent access to secret contents. Verify existence/permissions/size only; share only a separately reviewed sanitized artifact, never raw secrets even with approval.
 
 ## Configuration Export/Import
 

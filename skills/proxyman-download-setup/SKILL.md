@@ -7,6 +7,11 @@ description: "Use when checking for, downloading, installing or starting Proxyma
 
 Use local shell/filesystem discovery first; Proxyman and its MCP bridge may not exist yet. Keep download, installation, startup, MCP configuration and capture as separate outcomes.
 
+## Before Any App Access
+
+First inspect permitted non-launching process and selected bridge/config metadata, without reading secrets. Before any potentially app-needing operation (including MCP connection, resource discovery, help/status calls, CLI app operations or GUI opening), prove the selected instance is running and authorized for reuse, or establish exact startup/recording/listener authority and prove localhost-only or an explicitly approved IP allowlist **before** startup. A closed app behind a `--headless` bridge can start recording and a listener on an apparent read. Unknown running state or unprovable access scope means stop at static findings; never launch first to inspect safety. Reuse an authorized running instance without restarting capture. Non-launching local CLI help and public docs remain independent. Saved `mcp on` is not launch permission; organization locks and host/provider approvals still apply.
+
+
 ## Operation Boundary
 
 Classify explanation, inspection, download, installation and startup before acting. A check authorizes no download, execution or launch. An installation request does not authorize upgrades, launching, Helper Tool, proxy, CA, trust, MCP or network exposure. Reuse an already-correct installation; do not reinstall it. An exact harmless reversible requested change needs no duplicate question, but installer execution, privileges, cross-app launch and system/trust/network changes retain their required approvals.

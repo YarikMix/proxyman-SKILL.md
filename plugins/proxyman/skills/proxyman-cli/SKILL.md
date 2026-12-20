@@ -7,6 +7,11 @@ description: "Use when working with proxyman-cli shell commands, CLI help, scrip
 
 Use the CLI installed with the user's Proxyman build. Never assume a command hierarchy or flags from static documentation.
 
+## Before Any App Access
+
+First inspect permitted non-launching process and selected bridge/config metadata, without reading secrets. Before any potentially app-needing operation (including MCP connection, resource discovery, help/status calls, CLI app operations or GUI opening), prove the selected instance is running and authorized for reuse, or establish exact startup/recording/listener authority and prove localhost-only or an explicitly approved IP allowlist **before** startup. A closed app behind a `--headless` bridge can start recording and a listener on an apparent read. Unknown running state or unprovable access scope means stop at static findings; never launch first to inspect safety. Reuse an authorized running instance without restarting capture. Non-launching local CLI help and public docs remain independent. Saved `mcp on` is not launch permission; organization locks and host/provider approvals still apply.
+
+
 ## Discover Version-Matched Syntax
 
 If Proxyman MCP is connected:
@@ -53,7 +58,7 @@ For actual sends or paused Breakpoints, apply the current `proxyman-traffic-debu
 - Never expose a license key, certificate password, proxy credential, cookie, token, or captured secret in output.
 - Prefer GUI license entry. The reviewed `activate` command accepts the key only as an argument, which can expose it in shell history, process listings, and an agent tool call.
 - Never execute the positional-argument `activate` form with a real key through the agent host. Provide a version-matched command shape with `<LICENSE_KEY>` for the user to substitute and run directly in their own terminal.
-- Avoid embedding certificate passwords in committed scripts or reusable shell history. Use the safest input mechanism supported by current help.
+- Never request, read, receive or pass passwords, proxy credentials or other secrets through agent tools, GUI screenshots, clipboard, shell arguments or config, even with approval. Use supported native user-private prompts outside agent observation; placeholders in user-run commands are not agent execution. Configure only nonsecret fields when existing credentials are provably preserved without being returned; otherwise use the native route. Approved local exports stay under user custody: verify existence/permissions/size, not secret contents.
 - Treat `activate`, `unlink`, `clear-session`, rule delete/remove, configuration import with override, custom/root certificate changes, and proxy routing changes according to their real effect.
 - Do not run a generated shell command merely because MCP returned help. The user request and confirmation still control execution.
 - Use explicit file paths. Verify output paths before exports and input paths before imports/certificate operations.
@@ -78,7 +83,7 @@ The macOS 26.7.0 build 260700 / CLI 1.11.0 snapshot has 26 top-level commands an
 
 ### MCP Server State
 
-Use the version-matched `mcp on`/`mcp off` hierarchy when the user wants to persistently enable or disable Proxyman's MCP server, including when the app is closed. Reload the MCP client after enabling and launch Proxyman before expecting operational tools.
+Use the version-matched `mcp on`/`mcp off` hierarchy when the user wants to persistently enable or disable Proxyman's MCP server, including when the app is closed. Verify saved state through a supported non-launching readback. Enablement does not authorize launch, client reconnection or live verification; apply **Before Any App Access** first and report saved versus active separately.
 
 ### HTTP Policy And Network Extension
 

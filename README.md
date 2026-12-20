@@ -68,7 +68,7 @@ Skills can work together. For example, use HTTPS Capture to configure an Android
 - Discover `get_settings` and `update_settings` for supported preferences; inspect writable/applies metadata before approved changes. Use the installed Settings UI for controls absent from the live API.
 - Network Extension, HTTP/2 policy, paused Breakpoint resolution, Protobuf decoding, and opt-in WebSocket payload scripting depend on the connected build; verify actual results, not just accepted changes.
 - Treat certificate/private-key imports, trust changes, Debug Mode output, and Factory Reset as sensitive; preserve required sources and backups outside Proxyman-managed folders before destructive recovery.
-- Keep **Redact Sensitive Data Before Sending to AI** enabled unless raw data is explicitly required and approved.
+- Keep **Redact Sensitive Data Before Sending to AI** enabled for agent access. Approval never permits raw secrets through the agent; use supported user-private native entry. Separately approved local exports stay under user custody, with metadata-only verification.
 - MCP preview redaction does not sanitize original HAR/Proxyman log exports.
 - Fetch `https://proxyman.com/docs/llms.txt` and its linked Markdown pages when current product behavior matters.
 - License keys, TLS session-key logs, portal access links, proxy credentials, certificate passwords, and captured secrets must not be stored in skills, commands, logs, or reports.
