@@ -2,6 +2,10 @@
 
 Android emulator capture can modify proxy/VPN state, the system CA store, and—for a Google Play AVD—the boot image. Identify the exact active AVD before doing anything.
 
+## Operation Boundary
+
+Inspect target, current proxy/VPN/CA/boot state and existing capture first. Apply the main skill's exact-effect approval procedure; no blanket setup consent, no denial/unknown-outcome retries or bridge bypass. Root/Magisk and revert keep their separate mandatory approvals. Verification requests/triggers follow `proxyman-traffic-debugging`'s authorization contract; without one report setup-only. Revert is not automatic cleanup: do not clear pre-existing proxy/VPN/boot changes or overwrite concurrent changes.
+
 ## Classify The Image
 
 - **Google APIs/AOSP-style image with `adb root`:** Proxyman's automatic path can use `adb root`, install the system CA, and configure proxying.
@@ -26,15 +30,15 @@ Do not continue when multiple active emulators make the target ambiguous.
 2. Discover `run_guided_setup` and the current action schema.
 3. Explain which route the app selected.
 4. For a Google Play AVD, let Proxyman show the Terminal explanation and require explicit consent before Magisk/root work. Never suppress or pre-answer that consent.
-5. Run the override once.
-6. Wait for the exact target to return, generate an HTTPS request, and verify flow client identity and body decryption.
+5. Run the override once after exact target and interruption/root/trust approval.
+6. Inspect the returned target/setup state. On partial failure or unknown completion do not repeat. Observe a separately authorized fresh HTTPS request, verify current launch/client/time and body decryption, or report capture unverified.
 
 ## Revert
 
 Revert is a separate user-authorized action:
 
 1. Identify the same active AVD and record the prior override result.
-2. Explain that generic revert clears Proxyman proxy/VPN changes.
+2. Compare current state with the recorded baseline and explain that generic revert clears Proxyman proxy/VPN changes. If it would remove pre-existing or changed state, stop and agree on an exact restoration plan rather than invoking broad revert as cleanup.
 3. If Proxyman detects its active temporary Magisk session, require the separate Terminal consent that restores the exact Play Store AVD to a stock boot image.
 4. Run the live `android_emulator_revert` action only after confirmation.
 5. Verify boot completion, stock/root state as reported by the workflow, cleared proxy, and normal network access.

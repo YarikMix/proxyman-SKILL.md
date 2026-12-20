@@ -2,6 +2,10 @@
 
 Reviewed against the Proxyman macOS source on 2026-08-21. The live official documentation index currently has no dedicated Debug Mode or Factory Reset page, so verify labels and prompts in the installed Help menu.
 
+## Observation And Ownership
+
+Read current state before escalation; diagnosis does not authorize stopping capture, relaunching, exporting or resetting. Use the main skill's exact-effect approvals and `proxyman-traffic-debugging`'s authorization contract for reproduction traffic, never arbitrary external test hosts. Backups/log copies need an approved destination and data scope; keep secrets under user custody. Unknown completion permits state reconciliation, not retries or another bridge. Cleanup restores only owned unchanged temporary state; pre-existing diagnostics and sessions remain untouched.
+
 ## Start With Copy Debug Info
 
 Before enabling verbose diagnostics, use **Help > Copy Debug Info…** when available:
@@ -19,9 +23,9 @@ Use this read-only snapshot to narrow the reproduction. It is different from Deb
 1. Define the exact symptom and shortest controlled reproduction first.
 2. Open **Help > Advanced > Enable Debug Mode…**. The user's explicit request to enable it is sufficient authorization; confirm the reproduction and output-sharing scope before launching from Terminal or sharing logs.
 3. Record the menu's prior checked state. Enabling persists the setting and shows the current app executable path.
-4. Quit Proxyman normally, then run the exact displayed executable command in Terminal so stdout/stderr remains visible.
+4. Inspect active capture/diagnostic sessions and obtain exact quit/relaunch authority before interrupting them. Then quit normally and run the exact displayed executable command in Terminal; do not stop a pre-existing session to check status.
 5. Reproduce once. Capture only the minimal relevant lines and inspect them for URLs, paths, headers, credentials, certificate names, or other sensitive data before sharing.
-6. Stop the terminal-launched process and disable Debug Mode when finished unless the user explicitly needs it left on.
+6. Stop only the temporary process started for this task when authorized. Restore Debug Mode only if this task changed it temporarily and it remains unchanged since; read back cleanup. Leave pre-existing ON state and other sessions intact, and report any remaining temporary state.
 
 The reviewed production logger emits error/warning messages plus selected production-debug messages when enabled. It does not turn the production app into a full debug build, and many debug-only subsystems remain silent. Do not promise full packet, request-body, WebSocket, or scripting logs.
 
@@ -38,9 +42,9 @@ The reviewed production logger emits error/warning messages plus selected produc
 This action synchronously attempts to revert the macOS system proxy to its prior state. It can interrupt routing.
 
 1. Record HTTP, HTTPS, SOCKS, PAC, bypass, and active network-service state.
-2. Stop or obtain approval to interrupt active captures.
+2. Inspect active captures and obtain exact interruption approval; do not stop them as diagnostic preparation.
 3. Invoke **Help > Advanced > Reset Network Proxy…** once.
-4. Verify the macOS proxy state independently and restore any still-required non-Proxyman proxy/PAC configuration.
+4. Verify macOS proxy state independently. Restore only owned unchanged temporary settings; propose exact restoration authority for any other missing proxy/PAC state rather than overwriting concurrent or foreign configuration.
 
 Do not confuse this recovery action with Factory Reset or the General startup override preference.
 

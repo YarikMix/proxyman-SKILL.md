@@ -1,4 +1,4 @@
 interface:
   display_name: "Proxyman App Settings"
   short_description: "Explain and safely manage every Proxyman Settings tab"
-  default_prompt: "Use $proxyman-app-settings to audit or change this Proxyman App Setting and verify the result."
+  default_prompt: "Use $proxyman-app-settings to inspect this setting, leave correct values alone, apply an exact harmless reversible request without duplicate consent, and verify saved versus active state while preserving specific risk approvals."

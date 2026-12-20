@@ -11,15 +11,16 @@ Use the generated Proxyman CA for ordinary HTTPS interception when the user does
 - Open **Certificate > Install Certificate on this Mac…** and read the status, or use MCP `get_certificate_status` when connected.
 - Distinguish Missing, Installed but Not Trusted, Installed and Trusted, Expired, and Custom Root active.
 - A certificate existing on disk or in Keychain is not proof that macOS trusts it.
+- Preserve a valid working identity for diagnosis. Inspect the exact target's route and trust before proposing any change; an old decrypted flow is not current capture proof. All fresh traffic uses `proxyman-traffic-debugging`'s authorization contract, separately from installation/trust approval.
 
 ### Automatic Install And Trust
 
-1. Open **Certificate > Install Certificate on this Mac… > Automatic**.
-2. Select **Install & Trust**.
-3. Explain and obtain approval for the macOS administrator/root prompt. Automatic mode generates the local CA and adds it as a trusted root in the System keychain.
+1. Inspect current identity/trust and inventory dependent clients. In the reviewed macOS 26.7 path, Automatic always creates a new CA, even if a trusted one exists. Do not select it as a diagnostic repair or routine reinstallation of a working CA.
+2. Explain the exact CA replacement, affected clients and privileged System Keychain trust change; obtain immediate approval for that scope before **Certificate > Install Certificate on this Mac… > Automatic > Install & Trust**.
+3. Let the user handle the administrator/root prompt. Never request the password or approve it for them.
 4. Wait for **Installed & Trusted**.
-5. Enable SSL Proxying only for an approved test host and generate a fresh HTTPS request.
-6. Verify a decrypted response with no TLS handshake error.
+5. Read the new identity/fingerprint and trust independently; update dependent clients only with their exact trust authority. Enable SSL Proxying only for the approved test host.
+6. Verify a fresh independently authorized HTTPS flow from the intended current client/launch/time. Without traffic authority report trusted configuration, not verified decryption.
 
 MCP can perform the same generated-root operation with `install_certificate` in `automatic` mode, but the user still handles the macOS privilege dialog. Inspect the live schema and obtain confirmation before the call.
 
@@ -41,7 +42,7 @@ Public macOS 26.7.0 MCP guidance: read `docs://automation/headless` and `docs://
 
 - `install_certificate` with `mode: "generate_only"` creates the CA if missing/expired and adds it to the login Keychain untrusted, without a dialog. It is still a mutation: require approval. Use returned `certificate_path` for client-specific trust or `spki_sha256` for a supported scoped client; never call generation proof of Mac trust.
 - `automatic` always creates a new CA and requires the user's password. Configure per-client trust after that operation, not before; earlier fingerprints/CA files may no longer match.
-- `list_ios_simulators` lists booted names, UDIDs, and runtimes. `install_ios_simulator_certificate` accepts `destination: "simulators"` or `"xcode_preview"` and optional `restart_simulators` (default false). It installs/trusts on every booted simulator; it has no UDID selector or per-simulator trust-inspection parameter.
+- `list_ios_simulators` lists booted names, UDIDs and runtimes, not per-target trust. `install_ios_simulator_certificate` with `destination: "simulators"` installs/trusts every booted simulator; `destination: "xcode_preview"` targets the separate Xcode Preview environment, not a selected simulator. Optional `restart_simulators` defaults false. There is no UDID selector or per-simulator trust-inspection parameter. Discover the booted set and intended destination before approving trust; never include Preview implicitly.
 - When only one of two booted simulators is authorized, do not call the all-booted installer. Use the official manual Simulator guide for that exact target, or obtain separate approval to change the booted set first. Do not silently shut down another simulator.
 - Running apps need restarting after simulator CA installation; rebooting all booted simulators is a separate disruptive choice. Verify on the intended target with a fresh controlled request.
 - Physical iPhones are not simulator destinations. Use `proxyman-https-capture` for Wi-Fi proxy, profile installation and full trust on the phone; Mac root status proves neither phone nor simulator trust.
@@ -90,9 +91,9 @@ Official docs: [Custom Certificates](https://docs.proxyman.com/advanced-features
 
 ### Rollback
 
-1. Keep the previous approved root source and trust instructions until the new root is proven.
-2. Remove the failed custom root only after identifying the exact item.
-3. Re-import/retrust the previous custom root or regenerate the default Proxyman CA.
-4. Reinstall the restored root on dependent targets and verify a fresh HTTPS connection.
+1. Keep the previous approved root source and trust instructions until the new root is proven; preserve sources in the user's custody, not agent-readable secret copies.
+2. Inspect exact current identity, partial import and trust after failure/timeout. Do not delete, regenerate, reimport or retrust automatically; uncertain completion forbids blind retry.
+3. If restoration is requested, inventory dependent targets and explain whether it removes/replaces an identity or changes trust. Obtain immediate exact approval for each required destructive/trust step; a previous import approval is not rollback authority.
+4. Execute only approved restoration steps once, independently read identity/trust, and verify separately authorized fresh HTTPS. Report partial state and any clients still trusting a different CA.
 
 Do not assume removing custom-root metadata also removes every historical certificate copy from every Keychain or target trust store; inspect and clean exact items deliberately.
