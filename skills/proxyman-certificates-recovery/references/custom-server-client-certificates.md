@@ -11,6 +11,8 @@ Reviewed against the Proxyman macOS source and official documentation on 2026-08
 
 Neither type replaces the root CA. Server/client certificates do not need to be marked as trusted roots in macOS Keychain.
 
+Apply the main skill's read-first and immediate import/deletion/interruption approvals before these procedures; do not stop existing capture to inspect inventory. Test connections, including nonmatching/suffix-like hosts, must be controlled and separately authorized under `proxyman-traffic-debugging`, never arbitrary third-party probes. If no test is authorized, report import/mapping only, not handshake success. On failure or timeout inspect partial state without automatic retry/removal/rollback.
+
 ## Inputs And Validation
 
 - GUI supports a matching private key plus PEM/DER certificate, or a P12 bundle. The certificate chooser accepts common certificate extensions, but the parser must still recognize valid PEM/DER data.

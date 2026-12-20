@@ -1,4 +1,4 @@
 interface:
   display_name: "Proxyman Certificates and Recovery"
   short_description: "Manage certificates, diagnostics, and destructive resets"
-  default_prompt: "Use $proxyman-certificates-recovery to perform this Proxyman certificate or recovery task safely and verify the result."
+  default_prompt: "Use $proxyman-certificates-recovery to inspect current identity, trust and diagnostics, perform only the exact authorized change, and verify partial outcomes without automatic CA rotation, destructive rollback or secret access."

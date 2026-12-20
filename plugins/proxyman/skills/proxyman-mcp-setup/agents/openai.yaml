@@ -1,4 +1,4 @@
 interface:
   display_name: "Proxyman MCP Setup"
   short_description: "Connect an AI coding agent to Proxyman MCP"
-  default_prompt: "Use $proxyman-mcp-setup to connect this coding agent to Proxyman MCP, with windowed or supported headless startup."
+  default_prompt: "Use $proxyman-mcp-setup to inspect and connect the requested client/profile, preserve existing restrictions and verify startup/access scope before any headless app-needing call."

@@ -2,6 +2,8 @@
 
 Reviewed against the Proxyman macOS source on 2026-08-21. Treat the installed UI as authoritative for a newer or differently distributed build.
 
+Use the main skill's procedure: inspect first, skip already-correct values, apply exactly requested harmless reversible preferences without another question, and read back. For verification use existing content where possible; fresh traffic/relaunch needs separate applicable authority. Distinguish saved and active state; no automatic export, CA rotation or interruption.
+
 ## General
 
 ### Proxyman CA
@@ -12,8 +14,8 @@ Reviewed against the Proxyman macOS source on 2026-08-21. Treat the installed UI
 | Generate… | Opens the certificate dashboard when no usable root exists. Installation and trust are separate outcomes; verify both before expecting HTTPS decryption. |
 | Status button | When the certificate is installed but not trusted, opens Keychain Access so the user can change trust. |
 | Preview… | Opens the current certificate for inspection. It is available only while a valid certificate exists. |
-| Private Key… | Exports the generated CA private key. This is a high-value secret; require an approved path and do not read or paste it into the agent conversation. |
-| Root Certificate as P12… | Exports the root certificate plus private key and prompts for a password. Protect both the file and password. |
+| Private Key… | Exports the generated CA private key. Require immediate exact destination/exposure approval, never read/paste the key, and verify existence/permissions only. |
+| Root Certificate as P12… | Exports the root plus private key. Require immediate exact destination/exposure approval; the user enters the password in the native prompt, never through the agent. Verify existence/permissions only. |
 | Root Certificate as PEM… / DER… | Exports the public root certificate in the selected representation. These exports remain trust-sensitive even though they do not contain the private key. |
 | Require trusted Proxyman certificate in Keychain Access | Makes trusted-root state a requirement. Verify a known HTTPS request after changing it. |
 | Delete | Removing the generated root certificate is confirmed as irreversible in the reviewed UI and can break HTTPS capture until regenerated/reinstalled. Removing a custom root stops using that custom root. Inventory dependent devices/apps and retain an approved backup before deletion. |

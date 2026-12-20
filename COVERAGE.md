@@ -17,7 +17,19 @@ See [routing evaluations](EVALS.md) for direct, indirect, incomplete, safety, an
 | License activation, unlink, revoke, transfer, seats, and License Manager | `proxyman-license-management` | GUI/CLI/portal routing, key secrecy, remote-device removal, local-vs-remote verification, corporate proxy, and failure triage. |
 | Complete reviewed `proxyman-cli` use | `proxyman-cli` | Version-matched help, all 26 top-level commands and 11 rule groups, 77 rule action help paths, HTTP policy, Network Extension, Factory Reset, imports/exports, logs, certificates, license, safety, and execution reporting. |
 | HTTPS capture for common devices, runtimes, and frameworks | `proxyman-https-capture` | All 28 indexed device/automatic/Atlantis/Windows setup pages linked in the snapshot; macOS/Windows/Linux, Apple devices/simulators/tvOS/watchOS, Android physical/emulator with adb/Magisk, browsers, Node/Python/Ruby/Go/Java/Rust, React Native/Flutter, Docker/WSL, Electron, Next.js, HTTP clients, VPN/Atlantis, and localhost. |
-| Install and connect prerequisites | `proxyman-download-setup`, `proxyman-mcp-setup` | Desktop installation, bridge discovery/configuration, managed MCP state, handshake lifecycle, verification, and routing into specialist skills. |
+| Install and connect prerequisites | `proxyman-download-setup`, `proxyman-mcp-setup` | Existing/custom installation discovery, verified artifact/install/start boundaries, exact bridge and client/profile scope, non-destructive config merge, headless startup/access gate, organization policy, separate saved/readiness/flow evidence and specialist routing. |
+
+## Personal-Branch Autonomy Instruction Update — 2026-12-20
+
+This is a personal documentation variant on `YarikMix/proxyman-SKILL.md`, branch `personal/26-7`, not an official release. The nine standalone skills and plugin mirrors retain the existing product/CLI snapshot and metadata. The root README documents exact-branch manual installation; historical upstream marketplace material is not a personal-branch installation route.
+
+The instruction changes cover three layers:
+
+- Operations: read-first diagnosis, no redundant questions for exact harmless reversible effects, shared-tool/folder isolation, exact one-safe-send/native-trigger boundaries, bounded response-only Breakpoint consent, owned temporary cleanup and no denial/unknown-result bridge bypass.
+- Capture/trust/settings: distinguish HTTP from current HTTPS evidence, route/client/launch/time verification, Network Extension pending/approval state, all-booted simulator versus Preview scope, CA rotation versus generation/trust, interruption and publication boundaries.
+- Bootstrap/account: discover existing/custom/Setapp/versioned installations, separate verified download/install/start, reconcile ambiguous execution, preserve the named MCP profile and restrictions/encoding, reject malformed-file replacement, gate headless first-call startup/LAN exposure, respect MCP organization policy, protect license keys and reconcile local versus remote activation/seat results.
+
+`EVALS.md` records synthetic regression expectations for all three layers, including missing-capability paths. Source audit RED found hazardous examples and incomplete decision rules; it is not an observed behavioral failure. Fresh-agent behavioral GREEN and integrated checks belong to the controller and remain pending here. No installer, live traffic, app, MCP/trust/profile or license operation was executed for this instruction update. Static mirror/YAML checks alone do not certify runtime behavior or all platforms.
 
 ## Public Evidence Reviewed — 2026-12-17
 

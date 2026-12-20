@@ -16,17 +16,17 @@ Official entry pages: [License](https://docs.proxyman.com/license) and [License 
 | Inspect local Pro/edition/expiry/update window or Free MCP allowance | MCP `get_license_status`, or app GUI | Read-only, no activation or license key disclosure; discover availability. |
 | Inspect account-level purchase/seat/device state | License Manager | Local MCP status is not remote account management. |
 | Renew/extend/manage seats or emails | License Manager/current pricing flow | Terms and options are mutable. |
-| Activation behind corporate proxy | GUI External Proxy, then activation | Routes license traffic through the required upstream. |
+| Activation behind corporate proxy | Diagnose first; approved External Proxy change if required | Preserve existing routing, reconcile prior activation result before another authorized attempt. |
 
 ## Current-Device Activation Checklist
 
-1. Confirm platform, app version, and that Proxyman was launched at least once.
+1. Establish platform/version/running state through permitted metadata. Do not launch a closed app as a status check; headless apparent reads can start recording/listening and need the main skill's launch gate.
 2. Verify the user has an official key without asking them to paste it into chat.
 3. Prefer the in-app activation screen.
 4. If the user requests CLI, read installed `activate --help` and explain that the reviewed positional argument can appear in shell history or process inspection.
 5. Provide a verified command shape containing `<LICENSE_KEY>`. Do not receive the real key or execute the command through the agent host; the user substitutes the key and runs it directly in their terminal.
 6. After successful CLI activation, have the user restart Proxyman. Do not terminate the app without explicit authorization.
-7. Verify licensed state, expected account identity, and any seat count shown by the app/portal after relaunch.
+7. Verify licensed state and expected account identity without disclosing secrets. Local status/allowance does not prove remote seat availability; verify that separately in the authorized portal when needed.
 8. Report only redacted key/account information.
 
 Do not use the deep-link form as the default automation path: placing a key in a URL can expose it through browser history, logs, or inter-process handling.
@@ -59,21 +59,21 @@ Collect the exact sanitized message and classify it before acting:
 - **Format/local validation:** verify the key was entered exactly in the app; do not echo it.
 - **Already active/current state:** inspect current license state before retrying.
 - **No available seat:** use License Manager to identify devices; do not unlink a random device.
-- **Network/timeout:** test general connectivity and corporate proxy requirement.
+- **Network/timeout:** inspect existing connectivity/proxy evidence and permitted local state; a response may have been lost after successful activation. Do not send a connectivity test, retry activation or change upstream routing merely because of a timeout.
 - **TLS/certificate:** inspect system time, corporate interception policy, and upstream proxy trust; do not disable TLS validation.
 - **Account/renewal/expiry:** verify in License Manager/current official terms.
-- **Unknown server result:** stop repeated attempts and direct the user to official support with a sanitized error, app version, platform, and purchase email—not the key.
+- **Unknown server result:** reconcile permitted local status with separately authorized official portal state; do not request the key/access link or infer remote seats from local allowance. If still unknown, stop without reactivation/unlink/restart and give the user a sanitized support summary. The user may provide purchase identity privately to official support, not through the agent transcript.
 
 ## Corporate Proxy
 
 According to the official workflow, Proxyman can route activation through External Proxy on supported macOS versions:
 
-1. Open Tools > Proxy Setting > External Proxy.
-2. Configure required HTTP and HTTPS upstream host/port.
-3. Add authentication only if required and only with the user's approval.
-4. Enable the External Proxy feature.
-5. Retry activation once and capture the sanitized result.
-6. Restore the prior upstream-proxy state if it was temporary.
+1. Establish the corporate-proxy requirement from permitted evidence; a single error is insufficient.
+2. Inspect Tools > Proxy Setting > External Proxy and record only necessary non-secret prior state, exact target and affected capture. Do not dump credentials or export configuration as a status check.
+3. Obtain authority for the precise HTTP/HTTPS upstream, enablement and any interruption. Have the user enter authentication privately in the native prompt when required.
+4. Apply only the missing approved settings and read back their active state.
+5. Reconcile the prior activation's local and authorized remote result before another attempt. If it is still unknown, stop; otherwise a new authorized activation is a separate action, not an automatic retry.
+6. Restore and verify only owned unchanged temporary settings, including after failure. Preserve concurrent edits and pre-existing routing; report any residual effect instead of claiming rollback.
 
 Use the current External Proxy documentation for exact UI and version support.
 

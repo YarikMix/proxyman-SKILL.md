@@ -2,6 +2,10 @@
 
 Fetch the live language/framework page before giving exact commands. Proxy variables, CA options, and runtime behavior change across versions and libraries.
 
+## Authorization And Verification
+
+Inspect the actual client's current HTTP and HTTPS proxy/bypass and trust configuration before asking for changes. Use the main skill's exact-effect approval procedure for injection, process/profile/container launches, restarts and shared trust. Keep approved changes process-local where possible; do not rotate a working Mac CA or stop previous capture to check status. Fresh requests/triggers follow `proxyman-traffic-debugging`'s authorization contract, not an unconditional test command. Verify current launch/client/time and readable fresh HTTPS separately from setup; if unavailable report unverified capture. Restore only owned unchanged temporary state, never concurrent changes or pre-existing environment.
+
 ## Common Runtime Model
 
 For a terminal/runtime process:

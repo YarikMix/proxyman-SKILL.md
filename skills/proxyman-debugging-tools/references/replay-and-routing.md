@@ -12,6 +12,10 @@ These features all send requests, but they are not interchangeable:
 
 The exact GUI Repeat action is documented at [Repeat](https://proxyman.com/docs/advanced-features/repeat). It is HTTP/HTTPS-oriented; do not promise WebSocket replay.
 
+### Send Authority
+
+Use the main skill's operation contract regardless of interface. Inspection, rules, drafts and documentation are not sends. Only the exact current one-safe-GET instruction meeting every condition permits one autonomous send; all others need fresh exact approval. Re-read the unchanged current source/draft and launch, method/destination/content/purpose and matching routes/rules immediately before sending; use explicit IDs, never GUI selection. Incomplete evidence means no autonomous send. A UI instruction is not permission to substitute replay. Respect stricter installed and host/provider policy. Denied/unknown means permitted reads, not retry or another bridge.
+
 ### GUI
 
 - Repeat: select the intended flow or flows and use the Flow/context-menu Repeat action. Inspect method, host, body, and credentials before resending a state-changing or production request.
@@ -24,13 +28,13 @@ Matching Breakpoint, Map Local, and Scripting rules can affect a repeated reques
 
 Discover the live tools first. In macOS 26.7.0:
 
-- **Repeat:** inspect exact source IDs with `get_flow_detail`, then use `repeat_flows` with explicit `flow_ids` after authorization. Omitting IDs uses the GUI selection: do not rely on an unknown selection. It resends HTTP/HTTPS through Proxyman, skips WebSocket requests, and returns source/new flow IDs. The limit is 20 requests, sequentially, with a 150-second starting window; retry only entries reported as not sent, never already-sent checkout requests.
+- **Repeat:** inspect exact source IDs with `get_flow_detail`, then use `repeat_flows` with explicit `flow_ids` after authorization. Omitting IDs uses the GUI selection: do not rely on an unknown selection. It resends HTTP/HTTPS through Proxyman, skips WebSocket requests, and returns source/new flow IDs. The limit is 20 requests, sequentially, with a 150-second starting window; report sent, sent without capture, skipped, not sent and unknown separately; never automatically retry, including explicitly not-sent entries.
 - **Edit & Repeat:** `create_compose_http_from_flow` creates an in-memory draft, not a send. Inspect with `get_compose_http`, edit with `update_compose_http`, then call `send_compose_http` only when authorized.
 - **Compose:** `create_compose_http` creates a blank draft or imports `curl` when supported by the discovered schema. Draft creation/import is not network execution.
 
 Before sending a state-changing request, confirm the exact destination, method, body, credentials and duplicate-operation risk. “Repeat my checkout POST” without a target and permission is not permission to choose and send one.
 
-If `repeat_flows` is absent, offer GUI Repeat. Compose is an alternative only if the user accepts its semantics; do not silently substitute it. HTTP Compose does not provide WebSocket replay or the full GUI editor/history.
+If `repeat_flows` is unavailable (not denied/unknown), use an exact supported permitted equivalent only when method is unrestricted and effect/scope/rights are unchanged. Compose changes semantics and needs agreement; never silently substitute it or fall back after denial. HTTP Compose does not provide WebSocket replay or the full GUI editor/history.
 
 ### Verification
 

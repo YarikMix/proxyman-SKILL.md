@@ -1,7 +1,7 @@
 interface:
   display_name: "Proxyman Traffic Debugging"
   short_description: "Debug captured traffic and operate Proxyman via MCP"
-  default_prompt: "Use $proxyman-traffic-debugging to inspect captured traffic and safely operate Proxyman through MCP."
+  default_prompt: "Use $proxyman-traffic-debugging to inspect current traffic and perform only the requested effect, separating configuration, sends and verified runtime results while preserving consent and foreign state."
 
 dependencies:
   tools:

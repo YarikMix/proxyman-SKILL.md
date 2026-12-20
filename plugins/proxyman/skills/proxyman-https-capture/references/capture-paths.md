@@ -53,7 +53,7 @@ Use discovery, then read only what the target needs:
 
 ### Apple Simulator Versus Physical iPhone
 
-`list_ios_simulators` is read-only discovery, not trust inspection. `install_ios_simulator_certificate` accepts `destination` (`simulators` or `xcode_preview`) and `restart_simulators` (default false). It installs/trusts every booted simulator and has no UDID argument. When only one of several running simulators is approved, use the official manual guide or obtain separate approval to adjust the booted set; never silently affect all targets. Already-running apps need restarting; rebooting simulators is separately disruptive.
+`list_ios_simulators` is read-only discovery, not trust inspection. `install_ios_simulator_certificate` accepts `destination` and `restart_simulators` (default false). `destination: "simulators"` installs/trusts every booted simulator, with no UDID argument; `destination: "xcode_preview"` targets the separate Xcode Preview environment, not one selected simulator. Discover the current booted set and intended destination before trust approval. When only one of several running simulators is approved, use a verified exact-target official manual route or obtain separate approval to adjust the booted set; never silently shut down another target or include Preview. Already-running apps need restarting; app/simulator restart is separately disruptive. Reconcile partial/unknown installation state without blind retries.
 
 Physical iPhones require profile installation and full trust on the phone plus Wi-Fi proxy routing (`proxyAddressForDevices` from `get_proxy_status`). Neither Mac CA trust nor simulator automation establishes phone trust. Atlantis is separate controlled-app instrumentation without proxy/CA setup; it does not enable modifying traffic with debugging rules.
 
@@ -69,4 +69,4 @@ Physical iPhones require profile installation and full trust on the phone plus W
 
 ## Verification Request
 
-Use a request the target already makes or a user-approved deterministic endpoint. Avoid relying on a third-party service whose availability or TLS policy can change. Verify flow client/source, URL, status, and readable HTTPS content.
+Follow `proxyman-traffic-debugging`'s authorization contract for any send or native trigger; permission to configure an endpoint is not permission to request it. Observe already-authorized traffic where possible, never probe arbitrary third-party hosts. Verify fresh HTTPS method/URL, status, readable content and client/source in the current launch/time window. Old decryption or HTTP visibility alone proves neither the current HTTPS route nor capture. Report setup-only when no runtime test is authorized.

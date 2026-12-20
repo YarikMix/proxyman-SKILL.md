@@ -2,6 +2,10 @@
 
 Use Atlantis when the user controls an app and wants its traffic to appear in Proxyman without routing the device through Proxyman's HTTP proxy or installing the Proxyman CA. It is especially useful when an iOS VPN or managed-network stack bypasses the normal proxy.
 
+## Operation Authority
+
+Explanation/inspection does not authorize project edits, dependency installation, app launch or new traffic. Inspect the controlled build/current source first; obtain the specific project, launch, network-disclosure and interruption authority before integration. Requests/native triggers follow `proxyman-traffic-debugging`'s authorization contract; setup is not send permission. Bind runtime evidence to a fresh current launch/client/time, not an old Atlantis flow. Preserve pre-existing instrumentation/capture; automatically restore only owned unchanged temporary edits. On denial or unknown completion, inspect permitted state without retry or another bridge.
+
 ## Establish The Boundary First
 
 Atlantis is an instrumentation library that sends captured request/response data to Proxyman over the local connection. It is not a transparent system proxy.

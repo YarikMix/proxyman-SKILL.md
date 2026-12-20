@@ -2,6 +2,8 @@
 
 Reviewed against the Proxyman macOS source on 2026-08-21. The Advanced tab includes privileged and routing-related controls; distinguish an observed current value from a desired value.
 
+Apply the main skill's no-op, exact-effect approval and owned-temporary cleanup procedure. Discover current settings and affected capture before asking about disruption; a status check never authorizes quitting, closing connections, privileged installation or traffic. Saved values are not proof of active behavior.
+
 ## Proxy Helper Tool
 
 The status can be Installed, Needs Update, Not Installed, or Permission Required.
@@ -36,7 +38,7 @@ Verify against a visible flow timestamp. These controls change presentation, not
 | Hide Unnecessary Apple Requests from iOS Simulators | Hides `*.apple.com` and `*.icloud.com` simulator traffic in the reviewed UI and immediately closes existing live connections so the setting takes effect. Warn about that disruption; verify with new simulator traffic. |
 | Stay on Top | Makes Proxyman windows float above other app windows. |
 | Show Invisible Characters | Displays whitespace/newline/tab/nonspacing characters. It shares the same stored setting as Appearance > Show Invisibles; treat them as two controls for one value. |
-| Clean Up Resources When Memory Usage Is High | When Proxyman RAM reaches at least 2 GB, the reviewed behavior cleans half of retained requests/responses. This can discard body data needed for later inspection; export important traffic first and prefer narrowing broad SSL Proxying scope when memory pressure is caused by capturing everything. |
+| Clean Up Resources When Memory Usage Is High | When Proxyman RAM reaches at least 2 GB, the reviewed behavior cleans half of retained requests/responses. Explain potential body-data eviction and obtain exact authority before enabling. If retention matters, offer an independently approved export to a reviewed safe destination; never export automatically. Inspect broad SSL scope before proposing a separate narrowing change. |
 
 Relevant docs: [High memory usage troubleshooting](https://docs.proxyman.com/troubleshooting/proxyman-consumes-too-much-ram-and-unresponsive).
 
@@ -52,8 +54,8 @@ Before changing or testing it:
 
 1. Record the current HTTP, HTTPS, SOCKS, and PAC state for the active network service.
 2. Change only the requested preference.
-3. If end-to-end verification is required, avoid doing it during an active capture, launch Proxyman, observe its proxy state, then quit normally and compare the restored state.
-4. Restore the prior preference and proxy values if the test fails.
+3. Read back the preference without interrupting capture. For end-to-end launch/quit verification, first obtain exact interruption and proxy-change authority; then compare the observed restoration to the recorded baseline.
+4. If the test fails, inspect current ownership/state. Restore only owned unchanged temporary values; do not overwrite another app's proxy/PAC or concurrent edits. Report residual differences and obtain required authority for any other restoration.
 
 The helper-tool path is designed to persist/restore previous proxy settings and to recover more gracefully from app crashes, but do not promise recovery without observing the installed helper state.
 

@@ -23,6 +23,8 @@ Do not reach for Scripting merely because it can imitate the other tools. Prefer
 
 ## Shared Prerequisites And Matching
 
+Apply the main skill's explanation/operation contract throughout: a guide is not execution authority. Each “send,” “resend,” positive or negative test below requires separate send authority and a safe controlled target; no negative production probe. Inspect global tools, all ancestor folders and dormant matches before activation or Scripting auto-enable; do not awaken foreign behavior. Stored, effective and runtime results are distinct. Clean up only own unchanged temporary changes, normally disable rather than delete, and verify even after errors.
+
 1. Confirm Proxyman captures the target traffic. For HTTPS body/header changes, confirm the target host is decrypted through SSL Proxying.
 2. Use the normal proxy path. Atlantis traffic is inspection-oriented and these debugging tools do not modify it.
 3. Start from a representative captured flow when possible so the URL, method, response type, and GraphQL operation are known.
@@ -54,16 +56,16 @@ Current official documentation exposes Raw HTTP Message editing on macOS 6.12.0 
 
 ### Interface Boundary
 
-MCP supports rule CRUD plus paused messages in macOS 26.7.0. Check `list_tool_status` and enable the Breakpoint tool with `toggle_tool` only when authorized: an enabled rule alone does not pause traffic while the tool is off. Use `list_pending_breakpoints`, then `resolve_breakpoint` on the exact returned `id` with `action: execute|cancel|abort`. Execute can edit request URL/method, response status, headers and body; multipart/form-data request bodies cannot be edited. `cancel` sends the original, not a network cancellation. Avoid `all: true` unless the user authorizes resolving every paused item. Identify side effects and obtain permission before sending a state-changing message. Inspect the completed flow afterwards and leave no unintentionally stalled clients.
+MCP supports rule CRUD plus paused messages in macOS 26.7.0. Check `list_tool_status` and enable the Breakpoint tool with `toggle_tool` only when authorized: an enabled rule alone does not pause traffic while the tool is off. Use `list_pending_breakpoints`, then `resolve_breakpoint` on the exact returned `id` with `action: execute|cancel|abort`. Execute can edit request URL/method, response status, headers and body; multipart/form-data request bodies cannot be edited. `cancel` sends the original, not a network cancellation. Never bulk-resolve. Apply the current traffic-debugging bounded response-only consent contract when accessible, including pre-interception isolation, fresh owned response/current flow/client/launch, exact step/action/edits and expiry; otherwise preserve strict immediate exact approval. Manual inspection holds wait. Inspect the completed flow and report unresolved pauses/wait risk; do not resolve foreign items to clear a queue.
 
-If these tools are absent, use the GUI paused editor. CLI rule CRUD does not resolve paused messages; do not invent a CLI Execute command.
+If resolution capability is unavailable, an exact supported GUI route requires the same permissions; headless has no editor. On denial, timeout or unknown outcome, no retry, alternate bridge/GUI, replay, cancel fallback or toggle to release pauses. Read permitted state; promptly disable and verify only own unchanged temporary rule to prevent further pauses, not to resolve existing ones. CLI CRUD is not Execute.
 
 ### Troubleshooting
 
 - No pause: verify a fresh request, global Breakpoint state, individual rule state, method, URL/subpaths, regex/wildcard syntax, GraphQL operation, and normal-proxy rather than Atlantis capture.
 - Too many pauses: narrow the host/path/method before continuing; a broad breakpoint can stall unrelated traffic.
 - Wrong edit surface: request URL/method/query changes belong to the request breakpoint; status changes belong to the response breakpoint.
-- Repeated pause after testing: disable the rule or the global feature instead of deleting it unless removal was requested.
+- Repeated pause after testing: disable and verify only own unchanged temporary rule, never a shared global feature or foreign rule. Disabling is not resolution; report outstanding pauses.
 
 ## Map Local
 
@@ -180,7 +182,7 @@ Use Mock Response mode when the script should synthesize the response without co
 
 ### Interface Boundary
 
-The reviewed MCP can create/update a script and Mock Response setting and validates syntax, handler arguments/order, and final returns. It cannot prove runtime semantics, grant file/environment access, install npm packages, or inspect every GUI console error. Always exercise the rule on a fresh matching flow.
+The reviewed MCP can create/update a script and Mock Response setting and validates syntax, handler arguments/order, and final returns. It cannot prove runtime semantics, grant file/environment access, install npm packages, or inspect every GUI console error. Observe a fresh matching flow only with separate send authority; otherwise report runtime unverified. Diagnose exact owned code through a permitted get/readback route: installed macOS 26.7 / CLI 1.11 help confirms `rules scripting get <id> --json` through the host shell, not the MCP help tool. Check leaf help first, compare content locally without dumping raw script, then phases/types/returns/matching/prerequisites and available diagnostic facts. MCP has no console-read guarantee; ask only for a minimal sanitized error when permitted diagnostics are exhausted.
 
 ### Troubleshooting
 
