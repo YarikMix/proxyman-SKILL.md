@@ -1,6 +1,6 @@
 # Proxyman MCP Workflows
 
-Use the connected tool schemas for inputs. These workflows define sequencing, evidence, and rollback.
+Use the connected tool schemas for inputs and the main skill's operation/consent contract for every step below. “Generate,” “test,” or “verify” never grants send authority or shared-tool activation. These workflows define sequencing, evidence, and rollback; report configuration-only success when runtime traffic is not authorized.
 
 ## Inspect A Feature Or Regression
 
@@ -68,7 +68,7 @@ Use [request and response rules](request-response-rules.md#scripting-workflow) f
 
 ## Compose, Edit & Repeat, And Replay HTTP
 
-Use `repeat_flows` for Repeat or `create_compose_http_from_flow` for an editable draft. Preparing a draft does not send it. Without explicit approval to send, stop after inspection/preparation, especially for checkout, payment, account changes or other non-idempotent requests. Explain destination, method, count and side effects before approval.
+Use `repeat_flows` for Repeat or `create_compose_http_from_flow` for an editable draft. Preparing a draft does not send it. Apply the main skill's exact one-safe-send exception; otherwise without fresh exact send approval stop after inspection/preparation, especially for checkout, payment, account changes or other non-idempotent requests. Explain destination, method, count and side effects before approval.
 
 1. Create a blank draft or seed from a confirmed flow.
 2. Read it back before edits.
@@ -79,7 +79,7 @@ Use `repeat_flows` for Repeat or `create_compose_http_from_flow` for an editable
 
 `QUERY` can carry `body_text`. HTTP Compose does not send WebSocket URLs.
 
-For Repeat, pass confirmed current IDs (max 20), inspect source/new flow IDs and compare with `diff_flows`. Requests run sequentially for at most 150 seconds per call; retry only the items explicitly reported not sent. WebSocket requests are skipped. Never automatically retry a failed or timed-out checkout: it may already have reached the server.
+For Repeat, pass confirmed current IDs (max 20), inspect source/new flow IDs and compare with `diff_flows`. Requests run sequentially for at most 150 seconds per call. Report sent, sent without capture, skipped, not sent and unknown separately; never automatically retry even explicitly not-sent items. WebSocket requests are skipped. A timeout may follow upstream completion; use permitted reads, not replay.
 
 ## Resolve One Paused Response
 
@@ -107,7 +107,7 @@ On denial, timeout, unknown outcome or missing capability, stop without retry, r
 
 - Discover folders with `list_rule_folders` for `maplocal`, `mapremote`, `breakpoint` or `scripting`, including empty/nested folders. Create/rename by returned identity. A folder toggle gates its contents without changing individual rule flags or the global tool switch; verify all three levels.
 - `delete_rule_folder` on a nonempty folder requires an explicit mode: `keep_rules` promotes contents to the parent; `delete_rules` deletes the whole subtree. Confirm exact folder, descendants and mode; never infer deletion permission from a request to organize rules.
-- `export_rules` backs up all tool families; `import_rules` `append` preserves existing rules, `override` replaces all families. Export a restorable backup and obtain approval before override.
+- `export_rules` backs up all tool families; `import_rules` `append` preserves existing rules, `override` replaces all families. Approve backup path/data scope, create and verify a restorable copy before immediate exact override approval; do not export automatically for an inspection.
 - `annotate_flows` supports comment, color or strikethrough (one style at a time). `pin_flows` pins domains; `save_flows` persists requests. These are mutations, not diagnostic reads.
 - `get_flow_as` returns redacted text when MCP redaction is on; `query_flow_body` runs jq over JSON (max 100 results); `diff_flows` compares raw requests/responses and flags `approximate` for very large changed blocks. Treat truncation/approximation as a limitation.
 - `save_flow_body`, `save_session` and `export_rules` never overwrite. Paths must be new files or folders within supported home (not Library), temporary, Shared or Volumes locations; no hidden components, resolving symlinks. Approve sensitive writes.

@@ -1,4 +1,4 @@
 interface:
   display_name: "Proxyman CLI"
   short_description: "Operate Proxyman safely through its versioned CLI"
-  default_prompt: "Use $proxyman-cli to discover the installed Proxyman CLI syntax and perform this automation task safely."
+  default_prompt: "Use $proxyman-cli to discover installed leaf help, inspect current state and execute only the authorized effect through the host shell, with independent readback and no denial or unknown-result retries."

@@ -18,12 +18,12 @@ If the user asks for a local file/directory, Breakpoint template, npm installati
 
 1. Call `get_version`, `get_proxy_status`, `list_tool_status`, and `list_rules` for the relevant family.
 2. Locate and inspect a representative flow with `get_flows`/`filter_flows` and `get_flow_detail` where one exists.
-3. Record the exact URL, method, client, GraphQL operation, existing matched tools, and the feature/rule enabled state.
-4. Explain the proposed rule scope and effect. Use the exact live schema and the smallest mutation.
-5. Re-list the returned ID, confirm global feature state, send a fresh positive request, and inspect its detail.
-6. Test a nearby negative URL when a broad wildcard, regex, or Include subpaths setting could affect unrelated traffic.
+3. Record current launch, exact URL/method/client, GraphQL operation, existing matched tools, global state, rule ownership/content and all ancestor folder gates. Inspect dormant competing matches before any auto-enable; never awaken foreign rules or enable shared folders just to test.
+4. Apply the main skill's operation contract: smallest isolated change, exact reversible consent without duplicate questions, bounded lifetime/step count and cleanup. A synthetic fixed 503 on a verified isolated test GET needs no interactive Breakpoint; choose a declarative response rule when sufficient.
+5. Re-list the returned ID, compare exact response/script content and effective rule/folder/tool state. Stored, active and observed are separate facts.
+6. Observe fresh positive/nearby negative traffic only when separately authorized under the send contract. Never send to production merely to test a miss; if no send is authorized report configuration verified, runtime unverified.
 
-Do not create a duplicate rule merely because an existing rule is disabled. Update or enable the exact existing ID when it represents the requested behavior.
+Do not create a duplicate merely because a rule is disabled. Reuse the exact existing ID only when ownership, unchanged content and requested scope are verified; never enable or rewrite a foreign dormant rule.
 
 ## Shared Matching Semantics
 
@@ -38,14 +38,14 @@ Set method, URL, subpaths, wildcard/regex mode, and optional GraphQL operation d
 
 Treat this table as a reviewed snapshot. Set `include_paths` explicitly whenever it changes the requested scope. Use uppercase `QUERY` only for an exact GraphQL-over-HTTP query method rule; use `ANY` only when all methods should match.
 
-Creating Scripting rules auto-enables the global Scripting feature in the reviewed server. Breakpoint, Map Local, and Map Remote creation may leave their global feature disabled, so read `list_tool_status` and enable only the requested feature when needed.
+Creating Scripting rules auto-enables global Scripting in the reviewed server. Inspect its dormant rules first; do not create if it would activate foreign behavior. Breakpoint, Map Local and Map Remote creation may leave their tool disabled. A test alone does not authorize global OFF→ON: use a verified isolated equivalent when method is unrestricted, or resolve that specific effect. An exactly ordered permitted activation needs no repeated consent; never turn an already-ON shared tool OFF for cleanup.
 
 ## Breakpoint Workflow
 
 1. Use Breakpoint when explicitly requested; for automatic response regressions prefer Scripting. Confirm the requested phases and manual inspection versus an exact bounded response scenario. Under [bounded response consent](../SKILL.md#bounded-response-consent), the operator may be offline and future per-step pause IDs need no new approval; otherwise preserve immediate approval.
 2. Inspect existing rules, global state, baseline pauses and current launch. Before unattended creation, prove an exclusive controlled route/client for the whole run or a rule predicate excluding others before interception, plus a working resolution route. A dedicated tab, PID, quiet baseline or post-pause filtering is not isolation. If proof is missing, do not create unattended pauses; unclear targets must not be paused at all.
 3. Call `create_breakpoint` with a narrow URL and explicit method/subpath scope. Set `enable_request` and `enable_response` to the requested phases; do not rely on both defaulting on.
-4. Verify the returned ID with `list_rules` and enable the global feature only if necessary.
+4. Verify the returned ID, all folder gates and global state; enable only under the operation contract, never merely because the test needs it.
 5. Trigger fresh traffic only with permission to send it. Call `list_pending_breakpoints`; select the exact request or response item, checking method, URL and response `flow_id`.
 6. Follow [Resolve One Paused Response](mcp-workflows.md#resolve-one-paused-response): revalidate one fresh owned response pause and its flow/client/launch at each authorized step, use its pause `id` (not rule/flow ID), and never `all: true`. Execute only specified edits; cancel only an explicitly authorized original; abort only when verified `breakpoint.abort_behavior` matches the requested effect. Do not improvise fallback actions.
 7. Re-list pending items and inspect the resulting flow before advancing. Promptly disable and verify only the owned temporary rule after the last step, expiry or failure to prevent further pauses; never auto-delete. This does not resolve existing pauses. Rule creation alone is not completion.
@@ -61,13 +61,13 @@ If the request never pauses, verify normal-proxy rather than Atlantis traffic, g
 1. Confirm the flow ID is current and inspect its request plus response metadata/body preview. The app-side create operation reuses the full in-memory response even when MCP preview text is truncated.
 2. Use `create_map_local_from_flow`. By default it reuses the flow URL, method, response headers/body/type, and GraphQL operation where available.
 3. Provide URL/method/subpath overrides only when the user wants a broader or different match. Pass an empty GraphQL operation only when intentionally clearing it.
-4. Re-list the rule, confirm global Map Local state, resend, and compare status, headers, body type/content, and Debugging Tools metadata with the source flow.
+4. Re-list and verify effective state; on separately authorized fresh traffic compare status, headers, body type/content and Debugging Tools metadata with the source flow.
 
 ### From Literal Content
 
 1. Confirm exact status, Content-Type, and response body. Do not silently treat arbitrary text as JSON.
 2. Use `create_map_local` with all three response fields explicit even when values match defaults.
-3. Re-list, confirm global state, resend, and verify client decoding as well as visible body text.
+3. Re-list and confirm effective state; on separately authorized fresh traffic verify client decoding as well as visible body text.
 
 For a literal-response update, send `response_body`, `status_code`, and `content_type` together. The reviewed implementation rebuilds the response file and omitted response fields can fall back to defaults. Matching-only updates may omit unchanged response fields.
 
@@ -79,7 +79,7 @@ The reviewed MCP does not configure a local file or directory path. If the user 
 2. Inspect existing Map Remote rules and global state to avoid an overlapping redirect.
 3. Use `create_map_remote` with explicit `from_url` and `to_url`. Set method, `include_paths`, `preserve_host`, `preserve_original_url`, and GraphQL operation deliberately.
 4. Default `preserve_host` to false unless the target upstream explicitly expects the original Host. Routing to one host while sending another Host can be intentional virtual-host behavior, but it can also cause rejection.
-5. Re-list, confirm global Map Remote state, and send a fresh request.
+5. Re-list and confirm effective state; observe a fresh request only with separate send authority.
 6. Inspect the flow's Debugging Tools/Map URL, final request URL and Host, connection destination, TLS/certificate details, and response.
 
 Both `create_map_remote` and `update_map_remote` expose `preserve_original_url`. Set it to true to retain the original URL in captured flows and subsequent rule matching while routing traffic to `to_url`. It defaults to false on creation; omit it on update to preserve the current setting. `preserve_host` separately retains the original HTTP Host header and does not substitute for URL preservation. Discover both fields in the connected schema; if `preserve_original_url` is absent, use the exact supported GUI option or consult version-matched CLI help instead of approximating the requested behavior.
@@ -105,7 +105,9 @@ For HTTP-to-HTTPS, HTTPS-to-HTTP, or WebSocket mapping, confirm the live schema 
 4. Keep `context` and `url` read-only. Mutate `request`/`response`, use fields from the live resource, and return the correct object on every normal path.
 5. Match body changes to Content-Type: JSON/form objects, text strings, and binary `Uint8Array` are not interchangeable. Use `rawBody` for diagnosis, not as a writable replacement.
 6. Call `create_scripting_rule` with explicit phase booleans, match scope, and Mock Response state. Fix validation errors rather than weakening the script contract.
-7. Re-list the rule, confirm global state, send a fresh matching request, inspect the result, and ask the user to check the Proxyman Scripting console when runtime behavior differs.
+7. Re-list the owned ID, compare exact content and phase/match/mock settings, all folder gates and global state. Observe separately authorized traffic and inspect matched tools, runtime body types, returns, prerequisites and available diagnostic facts before requesting help.
+
+If list output is metadata-only, use a permitted current get/readback route. Installed macOS 26.7 / CLI 1.11 leaf help confirms `rules scripting get <id> --json`; execute through the authorized host shell for only this current owned ID, without another question for the harmless read. Discover installed leaf help first; MCP help itself does not execute. Compare code locally, do not dump raw script or secrets. No MCP console-read or full-content readback guarantee exists. If remaining evidence is unavailable, request only the minimal sanitized runtime error, not operator diagnosis that permitted reads can perform.
 
 Successful creation or validation does not prove runtime data shapes, file availability, async results, addon compatibility, or intended upstream behavior. Verify on authorized traffic.
 
@@ -129,7 +131,7 @@ Do not infer a fixed multi-rule chain from matching patterns or rule creation or
 - Use `toggle_rule` to preserve a rule while testing it off. Verify the individual state and global feature state separately.
 - Record the original rule before update so rollback can restore its fields. Do not assume a second update with omitted fields restores defaults.
 - Obtain immediate confirmation before `delete_rule`, pass the exact live `rule_type`, call it once, and verify absence.
-- After cleanup, send another request to ensure the temporary behavior is gone and adjacent traffic is unaffected.
+- Clean up only own unchanged temporary changes, normally disable rather than delete; read back state even after an error. Do not overwrite changed/foreign objects or assume atomic rollback. Another cleanup test request needs separate send authority; report residual effects and unverified runtime explicitly.
 
 ## Failure Triage
 
@@ -140,4 +142,4 @@ Do not infer a fixed multi-rule chain from matching patterns or rule creation or
 | Map Local returns defaults | Literal update field group, Content-Type/body, or stale captured-flow ID. |
 | Map Remote returns TLS/host error | Destination scheme/port, Host preservation, connected IP, SNI/certificate, upstream availability. |
 | Script validates but does nothing | Enabled phase, return path, runtime body type, Scripting console, Mock Response state, file/env/addon prerequisite. |
-| Breakpoint rule created but task is unfinished | Check global/rule state, trigger authorized traffic, list pending items and resolve only the approved target; use GUI if resolution tools are absent. |
+| Breakpoint rule created but task is unfinished | Check global/rule state, trigger authorized traffic, list pending items and resolve only the approved target; use only a permitted exact equivalent if capability is absent, never on denial/unknown outcome; manual holds wait. |

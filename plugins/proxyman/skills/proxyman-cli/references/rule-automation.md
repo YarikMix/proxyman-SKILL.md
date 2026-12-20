@@ -20,6 +20,8 @@ Folder-backed groups (`map-local`, `map-remote`, `breakpoint`, `scripting`) supp
 
 ## Safe CRUD Sequence
 
+Apply the main skill's operation contract to every example: rule creation/verification is not send permission. Inspect global state, all ancestor folder gates and dormant competing rules before activation or auto-enabling creation. Preserve foreign state and ON tools. Every runtime/negative test below requires separate send authority and a safe controlled target; configuration-only verification must say runtime unverified. On denial or unknown completion, no retry or alternate-interface bypass.
+
 1. **List** the family and preserve exact IDs.
 2. **Get** the selected ID before update/delete when supported.
 3. Define URL/method/path/GraphQL/client scope deliberately.
@@ -70,8 +72,8 @@ For Breakpoint, Map Local, Map Remote, and Scripting, distinguish rule configura
 
 - Confirm whether request, response, or both should pause.
 - Avoid broad wildcards that can stop unrelated traffic.
-- Ensure the GUI/session is available for interactive edits. CLI rule CRUD does not perform the paused edit or Execute/Cancel/Abort action.
-- After creation, trigger a fresh request and wait for the user to complete the paused GUI interaction before reporting success.
+- CLI CRUD does not perform Execute/Cancel/Abort. Discover a permitted completion route before creating pauses; current `proxyman-traffic-debugging` bounded response consent applies across interfaces when accessible, otherwise retain strict immediate exact consent. Never bulk-resolve or bypass denied/unknown completion through GUI/MCP.
+- Manual inspection waits for the user. A valid bounded response-only run may complete through discovered permitted MCP resolution without a GUI/operator; revalidate each owned response pause, current flow/client/launch, exact step/action/edits and expiry. Cancel forwards the original; abort must match verified behavior. On expiry/failure disable only own unchanged temporary rule, verify, and report unresolved wait risk; disabling does not resolve pauses.
 - Raw-message editing and Breakpoint templates are GUI capabilities; do not invent CLI subcommands for them.
 
 ### Scripting
@@ -81,7 +83,7 @@ For Breakpoint, Map Local, Map Remote, and Scripting, distinguish rule configura
 - Validate input script path/content handling from help.
 - The unified CLI accepts `--script-file`, `--phase`, `--mock-response`, and `--modify-websocket-messages` on create/update. Read leaf help for their values. Default WebSocket hooks are read-only; opt-in modification affects new connections and requires reconnecting. The canonical hook is `async function onWebsocket(context, url, request, response, message)`: return the edited message, null to drop, or no return for original; injection uses `sendToClient`/`sendToServer`. Ping/pong/close always forward. Read `docs://scripting/snippet-code` and the public Scripting docs for limits, WSS prerequisites, and verification; do not treat this as a fail-closed filter.
 - Match body code to Content-Type: JSON/form objects, text strings, and binary data are different runtime types. Treat `rawBody` as read-only diagnosis.
-- A stored script is not a runtime pass. Send a fresh matching request and inspect the result and Proxyman Scripting console.
+- A stored script is not a runtime pass. Inspect only separately authorized matching traffic. For metadata-only lists, discover installed `rules scripting get` leaf help, then execute `rules scripting get <id> --json` through the host shell for only the current owned ID. Compare exact code without disclosing it; inspect phases, matching, types/returns, prerequisites and available diagnostics first. MCP has no console-read guarantee; only then ask for a minimal sanitized error if necessary.
 - Mock Response should be verified to avoid upstream contact. File paths, environment permission, addons, and npm installation are separate host/GUI prerequisites.
 - Current async helper and package behavior differs by platform. Fetch current docs before using `$http`, Axios, multipart, WebSocket, environment, or npm functionality.
 - Test on a narrow URL before broadening the match.
