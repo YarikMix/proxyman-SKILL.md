@@ -49,18 +49,25 @@ Diagnose in this order:
 
 Do not treat certificate installation as proof that routing works, or SSL Proxying as proof that the target trusts the CA.
 
+## Existing Dedicated Browser Route
+
+A dedicated browser/profile may already use an explicit localhost proxy with no DIRECT fallback while system proxy and Network Extension are OFF. Treat this as a separate valid route, not incomplete system-proxy setup. Verify the intended client/document/origin and a fresh harmless decrypted flow in the current launch through the actual listening port; leave working routing and trust unchanged. Do not enable system capture, inject/relaunch the browser or transfer the assumption to another browser merely to verify it.
+
+The route is not a tab/PID lock or independent proof of no upstream contact. For exact temporary substitutions and conflict handling use `proxyman-traffic-debugging`'s contract; harmless capture explanation does not require installing it. Read [capture paths](references/capture-paths.md) for the route checks. A missing automation field at 26.7.0/260700 is not a reason to reinstall, purchase, reset trust or change proxy settings.
+
 ## Choose A Path
 
 Read [capture paths](references/capture-paths.md) for the decision matrix and official page links. Read [Atlantis capture](references/atlantis.md) when the user asks what Atlantis is, needs capture while a VPN blocks the normal proxy, or wants to integrate Atlantis into an app.
 
-- Desktop browser/app honoring system proxy: use system proxy plus host certificate trust.
+- Already configured dedicated browser/profile with explicit proxy: preserve that route and verify its fresh flow as above, even with system proxy and Network Extension OFF.
+- Desktop browser/app actually relying on system proxy: use system proxy plus host certificate trust.
 - macOS app ignoring system proxy: consider the Network Extension on direct-edition macOS 26+ with Pro. Read the workflow below; enabled/awaiting approval is not active capture.
 - iOS/iPadOS/Vision Pro device: use Wi-Fi manual proxy and device certificate trust; for a supported app that can include an instrumentation library, consider Atlantis when proxy/certificate setup is undesirable or a VPN blocks the normal route.
 - Apple simulator: discover `list_ios_simulators`; `install_ios_simulator_certificate` installs/trusts on every booted simulator, not a selected UDID. If only one is authorized, use a target-specific manual path instead. See [capture paths](references/capture-paths.md).
 - tvOS/watchOS: follow the physical/simulator-specific official path.
 - Android physical device: manual Wi-Fi proxy plus user/system CA strategy appropriate to OS and app policy.
 - Android emulator: prefer Proxyman's guided automation for an active compatible AVD; read [Android emulator safety](references/android-emulator.md).
-- Terminal runtime or browser: prefer Automatic Setup/injection when supported; otherwise use explicit proxy variables/options and the runtime CA bundle/store from [runtime capture](references/runtime-capture.md).
+- Terminal runtime or browser without an existing working explicit route: prefer Automatic Setup/injection when supported and authorized; otherwise use explicit proxy variables/options and the runtime CA bundle/store from [runtime capture](references/runtime-capture.md).
 - Localhost: use explicit proxy configuration or Reverse Proxy; many clients intentionally bypass the system proxy.
 - Docker/VM/subsystem: use the host address reachable from that network namespace, not blindly `127.0.0.1`.
 
@@ -105,6 +112,8 @@ Read `docs://network-extension/overview`, discover the live schema, and inspect 
 - **Nothing appears:** recording/routing/reachability/client-source problem.
 - **HTTP appears, HTTPS does not:** only the HTTP route is established. Inspect the target's HTTPS route/bypass separately, then trust, SSL includes/excludes, pinning, HTTP3/QUIC or custom CA stores before asking for a change.
 - **TLS error:** verify the correct CA, full trust, host include/exclude, app pinning, and date/time. Do not disable TLS verification as the default fix.
+- **Current HTTPS is readable but the response rule is wrong:** inspect method/URL/query, rule content and global/ancestor gates, then the specific live automation fields. A rule miss or absent field is not a CA/trust failure; do not reset certificates, system proxy or the app.
+
 - **Only some libraries missing:** the library likely bypasses environment/system proxy or uses a separate trust store.
 - **Device cannot connect:** verify same network or routable host address, firewall/access control, current port, and VPN/Private Relay behavior.
 - **Localhost missing:** use Reverse Proxy or explicit proxy settings with a non-loopback target address.

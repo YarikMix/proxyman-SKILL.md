@@ -253,13 +253,21 @@ Verification sequence, only after the startup/access gate in Step 2:
 
 1. Read back the exact config and saved MCP enablement; distinguish saved from active.
 2. Confirm the authorized app/bridge is running without an organization lock.
-3. Discover tools/resources/prompts when supported; do not invent discovery or claim it from a config entry alone.
+3. Discover tools/resources/prompts when supported, including the input schema of each required method; neither a config entry nor an unchanged version number proves those fields exist.
 4. Call `get_version` to prove bridge-to-app response.
 5. Call `get_proxy_status` to distinguish readiness, listening/recording and SSL state. Use `get_settings` only now if allowed to verify access scope.
 
 Successful connection means discovery and app response are verified, not that the target has captured/decrypted traffic. A real flow requires separately authorized capture/test scope and fresh client/launch/time evidence through the capture/traffic skills. Report static config, enablement, discovery, version, proxy readiness and actual flow evidence separately, including any unverified layer.
 
 Tool availability can vary by platform and build. Treat the live tool list as authoritative. In particular, macOS system proxy control, Apple Terminal/iTerm/Ghostty injection, `.app` Electron injection, and bridge app-control tools are macOS-oriented; do not offer them on Windows or Linux unless that server exposes an applicable schema.
+
+## Same Version, Different Rule Schema
+
+The stable 119-tool MCP snapshot and separate Rule Automation +4 overlay (123 total) can both report 26.7.0/260700. A tool name, working HTTPS, PRO or an installed CLI does not prove a particular MCP field. Inspect the required create/update/read/toggle methods individually, including disabled creation, content readback and TTL; do not infer one method's fields from another.
+
+After an explicitly authorized build change, discard cached capability assumptions and rediscover tools and their schemas on the selected permitted connection. Reload only that connection when supported and authorized; preserve client configuration, restrictions and grants. Revalidate current launch/source before an operation. Do not install a beta, restart capture, broaden grants or change system proxy, certificates or license merely because a field is missing. An unchanged version response is not a reason to reuse the previous schema.
+
+For exact temporary tests, use `proxyman-traffic-debugging`'s admission and lifecycle: missing wait/batch alone allows supported observation/ordered toggles, whereas missing disabled creation or automatic TTL needs legacy admission or skipping the dependent case. Harmless setup/docs reads do not require installing that skill. Missing capability permits only an equivalent authorized path; denial or unknown mutation outcome never permits reconnecting, replaying the mutation or switching bridges to bypass it.
 
 ## Troubleshooting
 
@@ -274,6 +282,7 @@ Discover read-only `get_license_status` only after the startup/access gate: it r
 | `Cannot connect to Proxyman` | App may be closed, stopped or unreachable. | Read permitted local state without blind calls/retry; distinguish enablement from readiness. |
 | Linux bridge path is missing | AppImage may not have prepared it. | Verify selected AppImage, authorized startup and MCP state; inspect `${XDG_CONFIG_HOME:-$HOME/.config}/Proxyman/bin/mcp-server` without automatic restart. |
 | Agent has no Proxyman tools | Config/scope/reload or policy may block discovery. | Re-check exact bridge and target config; reload only the authorized affected connection, never broaden grants. |
+| A rule method/field is absent at 26.7.0/260700 | Stable, Rule Automation and partial schemas may share that metadata. | Inspect the specific permitted live schema, rediscover after an authorized build change, and use the common capability fallback; do not diagnose license/trust/proxy failure or install/reset automatically. |
 | User sees no traffic after setup | MCP is connected but target capture is not configured. | Use `proxyman-https-capture`, then inspect with `proxyman-traffic-debugging`. |
 
 ## Next Step

@@ -40,6 +40,13 @@ Do not generalize this macOS trust/Keychain workflow to Windows, Linux, mobile d
 
 If the user says only “add a certificate,” inspect permitted context/metadata first, then ask only for unresolved TLS direction or goal. Choosing the wrong role can break handshakes or widen trust unnecessarily.
 
+## A Rule Miss Is Not A Trust Failure
+
+A fresh readable HTTPS flow from the intended client/origin in the current launch and route establishes decryption for that flow, not response-rule capability. If its response substitution is missing or wrong, inspect exact method/URL/query, rule content and match, global/ancestor gates and the live method's fields. Do not regenerate/retrust the CA, reinstall certificates, Reset Network Proxy or Factory Reset to fix a rule miss or absent automation field.
+
+Stable and Rule Automation builds can share 26.7.0/260700. Working HTTPS, PRO or CLI availability does not prove that an MCP method exposes a new field. Use `proxyman-traffic-debugging` for the temporary-rule contract and supported capability fallback; harmless certificate explanations/status reads do not require installing it. Preserve an already working explicit browser route, including system proxy and Network Extension intentionally OFF. Diagnosis grants no new send, trust, reset or routing authority.
+
+
 ## Safe Operating Workflow
 
 1. Classify explanation, diagnosis, setup or recovery. Read current certificate identity/fingerprint, trust, target, diagnostics and relevant capture state before asking. Leave correct state alone: a working trusted CA is not a reason to install again. macOS automatic installation always creates a new CA; inventory dependent clients and obtain exact replacement/trust approval before selecting it.

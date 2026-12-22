@@ -41,6 +41,13 @@ Low allowance appears as a Free notice in tool results; exhaustion returns an ex
 
 If the tool is unavailable, use the app's license screen and current official guidance; do not invent quota values. This local status lookup cannot activate, revoke another device, manage seats remotely, or replace License Manager.
 
+## Missing Rule Fields Are Not A License Diagnosis
+
+A missing automation method or field is not evidence that the license needs purchase, activation, unlinking or renewal. The stable 119-tool MCP snapshot and Rule Automation +4 overlay can both report 26.7.0/260700. Inspect the actual required method's schema under the app-access gate; PRO, a working CLI and decrypted HTTPS do not prove optional MCP fields.
+
+Only an explicit allowance/entitlement result supports that diagnosis; keep it separate from missing-schema and connection findings. Do not restart, reinstall, reset certificates or change system proxy to expose a field. Route temporary-rule admission and a supported fallback to `proxyman-traffic-debugging`, preserving CLI-only/GUI-only requirements and denials/unknown outcomes. Harmless license explanations and supported status reads do not require installing it or performing an account action.
+
+
 ## Protect The License Key
 
 Treat a Proxyman license key, purchase email, activation response, and License Manager access link as secrets.
