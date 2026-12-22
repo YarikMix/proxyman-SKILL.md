@@ -24,6 +24,13 @@ Use `proxyman-traffic-debugging` for the operation/send contract and `proxyman-h
 
 Inspect known locations and local metadata without executing discovered binaries. Record the exact app path, edition, version metadata and running process if present. Do not launch merely to determine whether it is installed. Multiple editions/candidates need target resolution, not arbitrary first-match selection.
 
+### Identical Version Numbers Do Not Select Capabilities
+
+The stable 119-tool MCP snapshot and separate Rule Automation +4 overlay (123 total) can share 26.7.0/260700. Bundle metadata alone does not identify the available methods or fields. After the app-access gate permits a connection, inspect each required live schema through `proxyman-mcp-setup`; PRO, CLI availability or working HTTPS is not evidence for those fields.
+
+An absent method/field does not diagnose a damaged installation or authorize a beta download, upgrade, replacement or reinstall. For an authorized temporary test, use the supported fallback/admission in `proxyman-traffic-debugging` or skip only the dependent case; static findings and documentation remain available without installing that skill. Change the build only when explicitly authorized, then rediscover its schema. Preserve a working explicit browser route with system proxy/Network Extension OFF; missing automation is not a reason for proxy, trust, reset or license changes.
+
+
 ### macOS
 
 Check `/Applications/Proxyman.app`, user Applications and any task-provided location. Spotlight can find regular and Setapp builds:

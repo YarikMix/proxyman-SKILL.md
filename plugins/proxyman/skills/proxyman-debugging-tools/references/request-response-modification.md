@@ -17,7 +17,7 @@ This reference covers Proxyman's four main request/response modification tools. 
 | Pause one request or response and edit it manually | Breakpoint | The user decides what to send while the flow is paused. |
 | Return a fixed response, captured response, file, or directory tree | Map Local | The matched request can be answered locally without waiting for the upstream. |
 | Send the original request to another server | Map Remote | The method/body can stay intact while selected URL components change. |
-| Apply repeatable conditional logic, transform structured data, keep state, or synthesize a response | Scripting | JavaScript can express behavior that is awkward as one GUI rule. |
+| Apply conditional logic, transform structured data, keep state, or return a dynamic/sequenced mock | Scripting | Use Mock Response for synthesized results; static responses belong to Map Local when its fields suffice. |
 
 Do not reach for Scripting merely because it can imitate the other tools. Prefer the declarative tool when it completely describes the behavior; it is easier to inspect, disable, and explain.
 
@@ -25,12 +25,14 @@ Do not reach for Scripting merely because it can imitate the other tools. Prefer
 
 Apply the main skill's explanation/operation contract throughout: a guide is not execution authority. Each “send,” “resend,” positive or negative test below requires separate send authority and a safe controlled target; no negative production probe. Inspect global tools, all ancestor folders and dormant matches before activation or Scripting auto-enable; do not awaken foreign behavior. Stored, effective and runtime results are distinct. Clean up only own unchanged temporary changes, normally disable rather than delete, and verify even after errors.
 
+For an exact temporary substitution, use `proxyman-traffic-debugging`'s temporary-test admission and lifecycle, not a second profile-specific protocol. Reading this guide does not require installing that skill. Honor GUI-only/CLI-only scope: do not borrow MCP-only disabled creation, TTL or match checks as if the chosen interface exposed them. If required safety capabilities are absent, use the common legacy admission or skip only the dependent case; no manual-timer substitute for missing automatic TTL under relaxed admission.
+
 1. Confirm Proxyman captures the target traffic. For HTTPS body/header changes, confirm the target host is decrypted through SSL Proxying.
 2. Use the normal proxy path. Atlantis traffic is inspection-oriented and these debugging tools do not modify it.
 3. Start from a representative captured flow when possible so the URL, method, response type, and GraphQL operation are known.
 4. Scope the rule by URL, method, subpaths, wildcard/regex mode, and optional GraphQL operation. Use the narrowest rule that exercises the intended case.
-5. Confirm both the individual rule and its global feature are enabled. A newly created rule is not proof that the feature is active.
-6. Generate a fresh request. Rules are not retroactive to an already completed flow.
+5. Verify individual, global and every ancestor-folder gate. A matching pattern is not effective applicability, and a newly created rule is not proof that its response will apply. Do not awaken foreign/shared gates to fix a miss.
+6. Observe a fresh separately authorized request. Rules are not retroactive to an already completed flow; match tests need no negative send.
 7. In the new flow, inspect **Summary > Debugging Tools** and the final request/response. Do not infer a match from the rule list alone.
 
 Default subpath behavior differs across rule types and interfaces. Read the live MCP schema or installed CLI help and set it explicitly whenever matching scope matters.
@@ -74,7 +76,7 @@ Use Map Local when the expected result is a local response rather than a request
 ### Choose The Response Source
 
 - **Captured response:** fastest way to reproduce a real response with its headers and body type.
-- **Literal HTTP response:** explicit status, headers/content type, and body for an edge case.
+- **Literal HTTP response:** explicit status, safe headers/content type, body and supported per-response delay. Prefer it for static 429 + synthetic X-Challenge and static dependencies rather than generating a script.
 - **Local file:** text, JSON, binary, and image files are supported by the GUI.
 - **Directory:** maps subpaths into a selected directory. If the resolved file does not exist, Proxyman falls back to the real server.
 - **`<FILE_URL>` body:** keeps status and headers in the HTTP message while loading the body from a file. Set the correct Content-Type.
@@ -84,23 +86,25 @@ Use Map Local when the expected result is a local response rather than a request
 1. Start from a flow that already has a response and choose **Tools > Map Local**.
 2. Decide whether to keep the generated HTTP response, select a local file, or configure directory mapping.
 3. Review status, headers, Content-Type, body/file, method, matching mode, subpaths, and GraphQL scope.
-4. Add and enable the rule, then resend the request.
-5. Verify the returned status, headers, body type/content, and Debugging Tools summary.
+4. For temporary tests apply the common admission before creating/enabling; use disabled creation when supported by the permitted interface. Observe only an authorized fresh request, never an implicit resend.
+5. Verify the returned status, headers, body type/content, measured delay when requested, and Debugging Tools summary.
 
 For directory rules, test one file that exists and one that does not. Confirm the existing file resolves under the intended directory and the missing file deliberately falls through to the real server. Regex directory rules need a capture group that identifies the relative path.
 
 ### Interface Boundary
 
-The reviewed MCP creates either a literal response or a rule seeded from an in-memory captured flow. It does not select arbitrary local files or directories. The reviewed unified CLI can accept a Map Local path; discover current nested help and validate whether that build accepts a file or directory for the requested rule.
+The reviewed MCP creates either a literal response or a rule seeded from an in-memory captured flow, not arbitrary local files/directories. Stable and Rule Automation schemas can both report 26.7.0/260700: discover `response_headers`, `response_delay_ms` and disabled creation on the actual method rather than assuming them from the version. The unified CLI has its own leaf-help contract for a host-local path; do not infer MCP field parity.
+
+Keep header constraints from the common literal-response contract: no Content-Length, Transfer-Encoding or Content-Encoding; Content-Type must agree with `content_type`. Supplied `response_headers` replaces the extra-header set, not content type. Omitting the field preserves extras only under documented patch semantics; legacy response rebuilds need the verified body/status/type group and supported extras/delay preserved explicitly. Never reconstruct an update from masked/truncated content or treat it as verified equality.
 
 Local paths resolve on the computer running Proxyman, not on a remote MCP client. Confirm the file exists, is readable, and is approved before using it. Do not expose private repository files or secret-bearing fixtures accidentally.
 
 ### Troubleshooting
 
-- Wrong/default body after update: send body, status, and Content-Type together when the interface rebuilds a literal response.
+- Wrong/default body after update: distinguish an omission-preserving patch from a legacy literal-response rebuild; follow that method's verified content/header/delay semantics, not guessed defaults.
 - Wrong client decoding: verify Content-Type matches JSON, text, image, or binary content.
 - Directory unexpectedly reaches upstream: inspect the resolved relative path, wildcard/regex capture, filename case, and file existence.
-- Rule listed but response unchanged: verify global Map Local state, individual state, method/subpaths, and a fresh flow.
+- Rule listed but response unchanged: verify global, individual and ancestor-folder state, method/path/query, complete safe content and a fresh flow. Pattern matched does not mean applies, and a rule miss on already decrypted traffic is not a trust failure.
 
 ## Map Remote
 
@@ -137,7 +141,7 @@ If the requested behavior cannot be represented by the live MCP schema, route to
 
 ## Scripting
 
-Use Scripting for repeatable logic: conditional request/response changes, structured body transformations, mock responses, local-file selection, shared state, async lookup, or behavior that spans several endpoints.
+Use Scripting for required logic: conditional request/response changes, structured transformations, dynamic/sequenced mock responses, local-file selection, shared state, async lookup, or behavior spanning several endpoints. A missing exact Map Local capability can justify Scripting Mock when permitted; static headers/delay alone do not if Map Local supports them.
 
 ### GUI And Code Workflow
 
@@ -168,7 +172,7 @@ Use Scripting for repeatable logic: conditional request/response changes, struct
 
 `rawBody` is for reading incorrectly typed content and is not written back. When changing a body representation, keep Content-Type and body type consistent. Use `bodyFilePath` for an approved local file and remember that the path is local to the Proxyman host.
 
-Use Mock Response mode when the script should synthesize the response without contacting the upstream. Verify this independently from a normal response script; a successful rule creation does not prove that the upstream was bypassed.
+Use Mock Response mode when the script should synthesize the response without contacting the upstream. Ordinary onResponse is only appropriate when upstream contact is allowed; it is not a no-upstream substitute. Verify behavior independently; successful rule creation does not prove bypass, and an explicit prohibition still needs the common contract's independent isolation.
 
 ### Advanced Boundaries
 
@@ -182,7 +186,9 @@ Use Mock Response mode when the script should synthesize the response without co
 
 ### Interface Boundary
 
-The reviewed MCP can create/update a script and Mock Response setting and validates syntax, handler arguments/order, and final returns. It cannot prove runtime semantics, grant file/environment access, install npm packages, or inspect every GUI console error. Observe a fresh matching flow only with separate send authority; otherwise report runtime unverified. Diagnose exact owned code through a permitted get/readback route: installed macOS 26.7 / CLI 1.11 help confirms `rules scripting get <id> --json` through the host shell, not the MCP help tool. Check leaf help first, compare content locally without dumping raw script, then phases/types/returns/matching/prerequisites and available diagnostic facts. MCP has no console-read guarantee; ask only for a minimal sanitized error when permitted diagnostics are exhausted.
+The reviewed MCP can create/update a script and Mock Response setting and validates syntax, handler arguments/order, and final returns. It cannot prove runtime semantics, grant file/environment access, install npm packages, or inspect every GUI console error. Observe a fresh matching flow only with separate send authority; otherwise report runtime unverified.
+
+Diagnose the exact owned code through the permitted interface. When MCP exposes `get_rule`, use `include_content` for own safe code and require complete unmasked/untruncated comparison before activation or overwrite. Otherwise use a permitted complete safe readback; list metadata is not content verification. Installed macOS 26.7 / CLI 1.11 leaf help confirms `rules scripting get <id> --json` through the host shell, not the MCP help tool, but CLI is not a GUI-only/MCP-only bypass. Check leaf help, compare locally without dumping raw code, then phases/types/returns/matching/prerequisites and available diagnostics. No MCP console-read guarantee exists; ask only for a minimal sanitized error after permitted diagnostics are exhausted.
 
 ### Troubleshooting
 
@@ -195,11 +201,11 @@ The reviewed MCP can create/update a script and Mock Response setting and valida
 
 ## Interaction And Ordering
 
-Avoid overlapping rules unless the user needs a chain. Map Local and Scripting Mock Response can bypass the upstream; Map Remote connects to a different upstream. Do not promise a private rule-selection priority or that every overlapping rule runs. Use current public docs and a fresh flow's ordered Debugging Tools summary, final URL and response to establish the observed chain. Record and restore each changed rule/tool state.
+Avoid overlapping rules unless the user needs a chain. Map Local and Scripting Mock Response can bypass the upstream; Map Remote connects to a different upstream. Do not promise a private rule-selection priority or that every overlapping rule runs. Use current public docs and a fresh flow's ordered Debugging Tools summary, final URL and response to establish the observed chain. For temporary rules use the common dependency/trigger lifecycle and preserve shared tool/folder state.
 
 ## Verification And Cleanup
 
-For every rule change, record the rule ID/state first, exercise one positive and one negative URL where practical, and inspect a fresh flow. Verify:
+Record each rule ID/state first. When exposed, use non-sending match checks for the target and nearby method/path/query misses; saved-ID pattern matching is not applicability or script execution. Observe fresh runtime traffic only with send authority, then verify:
 
 - expected rule names in Debugging Tools and their order;
 - final URL, method, Host, connection destination, and TLS behavior;

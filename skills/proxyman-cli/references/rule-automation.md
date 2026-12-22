@@ -18,23 +18,29 @@ CLI 1.11.0 exposes `list`, `get`, `create`, `update`, `delete`, `enable`, and `d
 
 Folder-backed groups (`map-local`, `map-remote`, `breakpoint`, `scripting`) support `--folder <name-or-id>` on create/update/list and nested `folders list|create|rename|delete|enable|disable`. Unknown names on rule create/update create root folders; empty selects root. List includes descendants; empty lists root only. Folder create accepts `--parent`. Nonempty delete requires either `--keep-rules` (promote contents) or `--delete-rules` (delete subtree); confirm exact scope and IDs. Names are exact literals, not slash paths; prefer IDs for duplicates. Discover each leaf help before using these options.
 
+## MCP Rule Automation Is Not CLI Syntax
+
+Stable and Rule Automation MCP schemas can share 26.7.0/260700; that says nothing about installed CLI leaf options. Discover each required CLI create/update/get/enable leaf. Do not turn MCP headers/delay, disabled creation, TTL, `test_rule_match`, `get_rule`, `toggle_rules` or `wait_for_flow` into imagined CLI commands or flags. A working CLI, PRO or decrypted HTTPS does not prove those MCP capabilities either.
+
+For temporary response tests use `proxyman-traffic-debugging`'s exact temporary-test contract and lifecycle, not a duplicate CLI protocol; standalone help needs no second installed skill. CLI-only stays CLI-only, including reads and verification. For those temporary tests, if automatic TTL or disabled creation is absent on that route, use the common legacy admission or skip only the dependent case. Missing batch/wait alone does not tighten temporary-test admission. Use another supported interface only when method choice is unrestricted; absent capability is not denial/unknown completion, and none authorizes installation, trust, reset or proxy changes.
+
 ## Safe CRUD Sequence
 
 Apply the main skill's operation contract to every example: rule creation/verification is not send permission. Inspect global state, all ancestor folder gates and dormant competing rules before activation or auto-enabling creation. Preserve foreign state and ON tools. Every runtime/negative test below requires separate send authority and a safe controlled target; configuration-only verification must say runtime unverified. On denial or unknown completion, no retry or alternate-interface bypass.
 
 1. **List** the family and preserve exact IDs.
 2. **Get** the selected ID before update/delete when supported.
-3. Define URL/method/path/GraphQL/client scope deliberately.
-4. **Create** or **update** with version-matched flags.
-5. List/get again and verify stable ID, values, and enabled state.
-6. Generate traffic and confirm behavior in Proxyman.
+3. Define URL/method/path/query/GraphQL scope deliberately, and verify client/route evidence without assuming a CLI client-match field exists.
+4. **Create** or **update** with version-matched flags under the operation contract. For temporary response tests, first satisfy temporary-test admission and create disabled when supported. For other create/update operations, preserve the explicitly authorized persistence and enabled state; temporary-test admission and cleanup do not apply. An authorized persistent SSL Proxying rule can be configured before decrypted target traffic exists; runtime verification remains separate.
+5. List/get again and verify stable ID, complete safe content, enabled state and global/ancestor gates. Masked/truncated content is not equality evidence and must not be written back.
+6. Observe only separately authorized fresh traffic through a permitted route. If runtime evidence is unavailable within CLI-only scope, report stored state and runtime unverified rather than using MCP/GUI or sending implicitly.
 7. For **delete**, confirm the exact ID immediately before execution and verify absence.
 
 Never infer an ID from list order or display name.
 
 ## Rule-Specific Checks
 
-For Breakpoint, Map Local, Map Remote, and Scripting, distinguish rule configuration from runtime behavior. A successful JSON response proves the rule was stored; generate fresh traffic and inspect the completed flow before claiming the debugging task works.
+For Breakpoint, Map Local, Map Remote, and Scripting, distinguish stored configuration, effective activation and observed behavior. A successful JSON response alone proves neither applicability nor runtime; inspect a separately authorized fresh completed flow through a permitted route before claiming the debugging task works.
 
 ### SSL Proxying
 
@@ -46,12 +52,13 @@ For Breakpoint, Map Local, Map Remote, and Scripting, distinguish rule configura
 ### Map Local
 
 - Distinguish a file/directory-backed rule from a literal response or captured-flow response.
+- Prefer Map Local for a static status/body/type, safe response headers and fixed delay only when its installed leaf help supports the exact requested contract, including static 429 + synthetic X-Challenge or a static dependency. Otherwise use a permitted exact fallback, not invented MCP-equivalent flags. Scripting Mock is for required dynamics/conditions/sequences or an absent exact static capability; ordinary onResponse requires allowed upstream contact.
 - In the reviewed unified CLI, Map Local exposes a host-local `path` and optional delay in addition to common URL/method/matching fields. Discover current help before deciding whether the installed build accepts the requested file or directory form.
 - Validate every local path before execution.
 - Paths resolve on the Proxyman computer. Confirm readability and avoid mapping secret-bearing repository or user files unintentionally.
-- Preserve status/content type when changing response content.
+- Discover update semantics and preserve the intended status, content type, headers and delay; do not rebuild from masked/truncated readback or assume omitted fields survive.
 - For a directory rule, test both an existing resolved file and an intentional miss; current GUI behavior falls through to the real server when the file is absent.
-- Verify the response and matched-tool evidence on a new flow.
+- Verify the response, matched-tool evidence and requested delay on an authorized new flow. Do not change default delay, shared Network Condition or system routing for one exact response.
 
 ### Map Remote
 

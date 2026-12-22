@@ -11,6 +11,19 @@ Use the connected tool schemas for inputs and the main skill's operation/consent
 5. Compare request order, status, timing, payload, client metadata, and matched debugging tools.
 6. Report passed, suspicious, failed, or inconclusive. State missing capture or truncated previews explicitly.
 
+## Observe One Authorized Trigger
+
+Observation is not send permission. Use this after the [temporary rule lifecycle](request-response-rules.md#temporary-rule-lifecycle) has verified activation, or for another separately authorized native action. Keep the existing send and no-retry contracts.
+
+1. Confirm current `launch_id`, live source, recording and expected client route. Record a pre-action `after_id` boundary from the current source; retain both identities with the precise target method/URL/query/client and time window. Never use an imported archive as current live evidence.
+2. If present, discover `wait_for_flow` filters and completion/continuation schema. Its bounded wait is 0–120000 ms; choose a timeout within the approved run and TTL window, not an unbounded loop. Use the narrow supported filters and validate remaining exact criteria from returned detail. Do not assume a wait filter binds to a browser tab or isolates matching rules.
+3. Either arm a wait before the action using a supported concurrent execution path, or call it immediately after the action with the **pre-action** launch/boundary. Do not block the action behind a wait that requires that action to complete. Never start with a post-action latest-ID cursor that could skip the very flow sought. Perform the authorized action once; a missing capture does not authorize another send.
+4. Interpret the returned status, not merely call success. A completed match still needs detail/source/rule/HTTP verification. `pending` is not a completed response: retain the returned flow/continuation and inspect or continue only as the live schema supports within the same bounded window. `timeout` means no completed match was established within that wait, not proof the client did nothing. `recording_off` means missing capture evidence, not permission to enable recording. `cursor_reset` invalidates the old boundary/identity: reject stale IDs, safely rediscover current launch/source and report the resulting coverage gap. Do not silently relabel reset data as “new since trigger.”
+5. A terminal wait status ends that wait, not the test's evidence obligations. Use only supported continuations and permitted detail/list reads to reconcile an in-flight response or unknown observation; never repeat the action. Stop on changed launch/route/source or a matching competitor and clean up the owned unchanged rules. Report incomplete evidence honestly.
+6. One returned flow is not all flows. Independently paginate the bounded target window with `get_flows`/`filter_flows` and launch-bound cursors to inspect background/retries and unexpected matches. Verify actual response source, status/headers/body/type/delay and UI behavior separately. Restoration and absence of residual rules require separate reads, not the wait result.
+
+If `wait_for_flow` is absent, use bounded current-source list/filter/detail observation with the same pre-action launch/cursor boundary and no resend. Missing wait or batch switching does not by itself remove safe temporary-rule admission. Missing disabled creation or activation TTL does; use the stricter legacy admission in the rule reference.
+
 ## Diagnose Missing Traffic
 
 1. Call `answer_setup_question` with the exact target and symptom.
@@ -24,7 +37,7 @@ Use the connected tool schemas for inputs and the main skill's operation/consent
 
 ## Create A Rule From Traffic
 
-For Breakpoint, Map Local, Map Remote, or Scripting, follow the deeper matching, interface-boundary, composition, and failure guidance in [request and response rules](request-response-rules.md).
+For Breakpoint, Map Local, Map Remote, or Scripting, follow the deeper matching, interface-boundary, composition, and failure guidance in [request and response rules](request-response-rules.md). For temporary substitutions use its disabled-create/readback/TTL lifecycle; the steps below do not authorize immediate active creation or a send.
 
 1. Find and inspect the target flow.
 2. Choose the narrowest matching URL, method, paths, and optional GraphQL operation.
@@ -38,8 +51,8 @@ For Breakpoint, Map Local, Map Remote, or Scripting, follow the deeper matching,
 
 1. List the correct family; Reverse Proxy has a separate list.
 2. Select the exact returned ID and confirm ambiguous names with the user.
-3. For update, send only documented patch fields. Map Local literal responses are the exception: send body, status, and content type together.
-4. For toggle, preserve the rule and verify its enabled state.
+3. For update, send only documented patch fields. Discover the Map Local method: patch preserves omissions; legacy response rebuilding needs verified body/status/type together and preservation of supported extras/delay. Follow the [literal update paths](request-response-rules.md#from-literal-content).
+4. For toggle, preserve the rule and verify its enabled, expiry, folder and global states. For temporary substitutions follow the rule lifecycle's finite TTL, dependency-first activation, non-atomic batch reconciliation and trigger-first readback/teardown.
 5. For delete, obtain immediate confirmation, delete once, and verify it is absent.
 
 Typical `rule_type` values include `breakpoint`, `maplocal`, `mapremote`, `blacklist`, `scripting`, `whitelist`, `reverse_proxy`, `network_condition`, and `dns_spoofing`. Use the live schema for the current enum.

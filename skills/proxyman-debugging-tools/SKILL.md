@@ -24,6 +24,15 @@ Unavailable is not denied. A verified equivalent permitted interface may preserv
 
 For sends and actual paused Breakpoints, use the current `proxyman-traffic-debugging` consent contract when accessible, regardless of GUI/CLI/MCP. Without it preserve strict fresh exact consent and manual holds, never infer advance consent. Its only Repeat/Compose exception is one current directly ordered proven harmless non-production GET with explicit method/destination/content/purpose, unchanged current exact source/draft/launch, and no secrets, session data, body, side effects, redirects or unclear routes/rules. Honor any specified interface, revalidate immediately and use explicit IDs, not GUI selection; otherwise no autonomous send. An expressly ordered single safe native trigger in an already available own client also needs the controlling host/browser's permission, without launch/injection/login/configuration or foreign sessions. No automatic retries or silent replay substitute.
 
+## Temporary Response Tests
+
+For a static status/body/type, safe response headers or fixed response delay, prefer Map Local when the actual interface supports the contract. This includes static 429 with a synthetic X-Challenge and a static iframe dependency; it is not blanket Scripting work. Use Scripting Mock for required dynamics, conditions, sequences or an absent exact static capability. Ordinary onResponse requires permitted upstream contact. Honor an explicitly requested tool and GUI-only or CLI-only scope.
+
+For execution, use `proxyman-traffic-debugging`'s exact temporary response-test contract and lifecycle; documentation-only guidance does not require installing another skill. That contract distinguishes a verified dedicated browser route without matching competitors from genuine pre-interception isolation for real pauses or an explicit no-upstream requirement. Do not demand a unique marker or proof of future silence for the admitted temporary substitution, and do not extend its authority to sends, shared gates or system changes.
+
+The stable 119-tool MCP snapshot and separate Rule Automation +4 overlay (123 total) can both report 26.7.0/260700. Discover the fields on each required method, not merely its name or version. Partial schemas use the common contract's capability fallback, not a reinstall, purchase, CA reset or system-proxy change. Missing batch/wait is different from missing disabled creation/TTL.
+
+
 ## Private Data Boundary
 
 Never request, read, receive or pass secrets through agent tools, screenshots, clipboard, shell or config, even with approval. Keep agent-visible data redacted. Use supported native user-private prompts outside agent observation for credential entry; agent updates may touch nonsecret fields only when credentials are provably preserved without exposure. Separately approved local exports stay under user custody: verify existence/permissions/size only, never secret contents. An authenticated External Proxy guide must not turn its password example into an agent-visible command or configuration.

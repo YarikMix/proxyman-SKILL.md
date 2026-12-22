@@ -14,19 +14,19 @@ First inspect permitted non-launching process and selected bridge/config metadat
 
 ## Discover Version-Matched Syntax
 
-If Proxyman MCP is connected:
+If Proxyman MCP is already connected and permitted by the requested interface:
 
 1. Call `get_proxyman_cli_help` with an empty command path for top-level help.
 2. Call it again with command names only, for example `export-log` or `rules map-local create`.
 3. Never include flags, values, pipes, redirects, or shell syntax in `command_path`.
 4. Use the returned syntax, then execute an authorized operational command through the agent host's shell. The MCP helper never performs the command. If the command's only supported secret input is an argument, as with the reviewed `activate` command, provide a placeholder command for the user to run instead.
 
-If MCP is unavailable:
+For CLI-only work, or when MCP is unavailable or prohibited:
 
 1. Resolve the actual executable without changing shell profiles.
 2. Run that executable with `--help`.
 3. Run nested `--help` until every required argument and option is known.
-4. If the CLI is missing, route to app installation/update or the GUI; do not substitute guessed syntax.
+4. If the CLI is missing, report the limitation and continue harmless static findings. Installation, an update or a different interface needs its own authority; never substitute guessed syntax or silently leave a CLI-only task.
 
 The official command-line page is useful background, but installed help wins for exact syntax. Read [command catalog](references/command-catalog.md) to choose a hierarchy, then discover it live.
 
@@ -41,7 +41,7 @@ For actual sends or paused Breakpoints, apply the current `proxyman-traffic-debu
 ## Plan Before Execution
 
 1. Translate the user's intent to one command hierarchy.
-2. Inspect current state through MCP, CLI list/get, or the GUI when possible.
+2. Inspect current state through the permitted interface. CLI-only means installed CLI help/list/get, not MCP discovery or GUI access; use those alternatives only when the task permits them.
 3. Classify the command:
    - read-only: help, list, get, status;
    - filesystem write: export and export-log; use an explicit destination and confirm before overwriting an existing file;
@@ -77,9 +77,16 @@ The installed build may expose:
 - debugging tools: Breakpoint, Map Local, Map Remote, Scripting, Block List, Allow List, Reverse Proxy, Network Condition, No Caching, DNS Spoofing, External Proxy;
 - unified rule operations under `rules`.
 
-The macOS 26.7.0 build 260700 / CLI 1.11.0 snapshot has 26 top-level commands and 11 `rules` groups. Treat this as routing, not syntax. Read [rule automation](references/rule-automation.md) for the rule workflow. If installed help lacks a command, state that limitation and offer documented GUI/MCP or an update; do not guess aliases.
+The macOS 26.7.0 build 260700 / CLI 1.11.0 snapshot has 26 top-level commands and 11 `rules` groups. Treat this as routing, not syntax. Read [rule automation](references/rule-automation.md) for the rule workflow. If installed help lacks a command, state the limitation; offer a verified GUI/MCP equivalent only when the method is unrestricted. Do not guess aliases, install/update automatically or substitute another interface for CLI-only work.
 
 ## Important Workflows
+
+### Temporary Response Rules
+
+Use the exact temporary response-test admission and lifecycle in `proxyman-traffic-debugging` for operation; standalone CLI help and explanation do not require installing it. Honor CLI-only throughout. Inspect each required create/update/get/enable leaf: the MCP Rule Automation methods and fields are not CLI commands or flags, even when both builds report 26.7.0/260700. Do not assume CLI parity for headers/delay, disabled creation, TTL, match tests, batch switching or flow waits.
+
+Choose Map Local for a static response only when installed help supports the full requested contract; choose Scripting Mock for required dynamic behavior or an absent exact static capability when that route is permitted. One response's delay is not a reason to change global preferences or routing. If disabled creation or automatic TTL is absent on the permitted route, use the common contract's legacy admission or skip only the dependent case; missing batch/wait alone does not tighten admission. No invented timer/flag or MCP/GUI detour may rescue a CLI-only task.
+
 
 ### MCP Server State
 

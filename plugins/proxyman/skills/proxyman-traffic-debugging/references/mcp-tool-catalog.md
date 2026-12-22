@@ -1,6 +1,6 @@
 # Proxyman MCP Tool Catalog
 
-Public contract snapshot: macOS 26.7.0 build 260700 (CLI 1.11.0). Discover tools live: these 119 names are a routing map, not permission or a substitute for exact input schemas.
+Stable public contract snapshot: macOS 26.7.0 build 260700 (CLI 1.11.0). Discover tools live: these 119 names are a routing map, not permission or a substitute for exact input schemas. The same version/build can expose the separate MCP Rule Automation beta overlay below; version numbers alone do not distinguish them. The stable table and its annotations remain unchanged.
 
 R/D/I/O columns are explicit annotation flags: R = readOnlyHint, D = destructiveHint, I = idempotentHint, O = openWorldHint; yes means explicitly true, no means absent or false. No D does not mean safe: replay sends requests, exports disclose original data, and settings/rules alter behavior. Confirm exact target, scope and values before consequential operations. `filter_flows`, `export_flow_curl`, and `generate_code` are non-mutating but not advertised R. Only `report_bug` advertises O; it sends immediately and requires the user’s explicit report request and approved sanitized text/email.
 
@@ -125,6 +125,19 @@ R/D/I/O columns are explicit annotation flags: R = readOnlyHint, D = destructive
 | `update_protobuf_rule` | no | no | yes | no | Change a Protobuf rule. |
 | `decode_protobuf_body` | yes | no | no | no | Decode a flow's Protobuf or gRPC body to JSON text, like the Protobuf tab. |
 | `list_devices` | yes | no | no | no | List where the selected tab's traffic comes from: apps on this Mac, iOS Simulators, remote devices (iPhone, Android, other computers using the proxy over Wi-Fi) and Atlantis devices, each with a flow count. |
+
+## MCP Rule Automation Beta Overlay (+4; 123 Total)
+
+Separate from the stable 119-name table above. Check each method/field live; partial availability is possible. These names carry no inferred annotation flags, CLI parity, license entitlement or permission grant:
+
+- `get_rule`: inspect one saved rule; use `include_content` only for owned safe response/script data. Redaction or truncation at 256 KB can prevent complete equality verification. Never write a masked/truncated value back or activate unverified content.
+- `test_rule_match`: dry-run 1–50 samples without sending; check target plus neighboring method/path/query misses. For saved IDs distinguish `matched` from effective `applies` (including rule, ancestor-folder and global gates); not script execution or proof of isolation/HTTP behavior.
+- `toggle_rules`: validates all entries before switching them in supplied order, non-atomically. Verify each ID/state/expiry; failure or unknown outcome is not permission to repeat or assume rollback. Use dependency-first activation and trigger-first disable with readback before removing dependencies.
+- `wait_for_flow`: bounded 0–120000 ms observation using current launch and pre-action cursor plus exact supported filters. Handle completion, timeout, pending, recording_off and cursor_reset from the live result; never resend or treat one result as the complete window. See [observation workflow](mcp-workflows.md#observe-one-authorized-trigger).
+
+The overlay also extends existing methods when their schemas expose the fields: Map Local `response_headers` and `response_delay_ms` (0–600000 ms), owned rule creation with `enabled:false`, and activation with `ttl_seconds` (1–604800 seconds). Re-enabling without TTL clears expiry. Discover Map Local patch versus legacy rebuild semantics rather than inferring them from the shared version number. Header replacement/restrictions, complete content verification and the admission/cleanup protocol are defined once in [request and response rules](request-response-rules.md#temporary-rule-lifecycle).
+
+Missing wait/batch does not itself block an otherwise safe temporary test. Missing disabled creation or TTL requires old exclusive-route/pre-interception-discriminator admission and a finite window with verified cleanup, not a manual-timer substitute under relaxed admission. Capability absence is not denial or unknown completion; never work around either through another bridge, trust/routing changes or installation.
 
 ## Verification and scope
 
