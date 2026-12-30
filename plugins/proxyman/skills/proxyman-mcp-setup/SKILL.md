@@ -270,7 +270,11 @@ Independent supported operations retain their own approvals; denied or unknown o
 
 After an explicitly authorized build change, discard cached capability assumptions and rediscover tools and their schemas on the selected permitted connection. Reload only that connection when supported and authorized; preserve client configuration, restrictions and grants. Revalidate current launch/source before an operation. Do not install a beta, restart capture, broaden grants or change system proxy, certificates or license merely because a field is missing. An unchanged version response is not a reason to reuse the previous schema.
 
-For temporary substitutions use `proxyman-traffic-debugging`'s current admission and lifecycle: pre-interception discrimination or whole-window exclusivity, disabled creation, complete safe `get_rule` content, positive/negative `test_rule_match`, finite activation TTL and required batch/wait capabilities
+For temporary substitutions follow [the conditional route admission in `proxyman-traffic-debugging`](../proxyman-traffic-debugging/SKILL.md#exact-temporary-response-tests)
+A verified dedicated explicit localhost-proxy Chrome with no DIRECT fallback, system proxy and Network Extension confirmed OFF, current route/client/document/launch evidence, exact safe method/path/query and background/retry contract, and no observed matching competitors retains ordinary temporary-test admission without a unique marker, exhaustive foreign-tab inventory or proof of exclusive future silence
+With simultaneous shared sources, require a reliable discriminator excluding the second source before interception or proven exclusive control for the entire window; otherwise allow only authorized observation
+An observed indistinguishable competitor or overlapping rule invalidates either route's admission; actual Breakpoint pauses and explicit no-upstream requirements retain their separate stricter isolation requirements
+Both routes require disabled creation, complete safe `get_rule` content, positive/negative `test_rule_match`, finite activation TTL and required batch/wait capabilities
 Missing required capability stops the dependent step, even on an exclusive route; do not invent CLI parity or rescue it through GUI/MCP, manual timers or broader routing
 Preserve explicit interface requirements and all send, shared-state, trust, export and destructive approvals
 
