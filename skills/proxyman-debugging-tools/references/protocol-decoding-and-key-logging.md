@@ -38,7 +38,11 @@ Discover the tools first. The macOS 26.7.0 MCP supports:
 4. `update_protobuf_rule` edits one rule. Generic `list_rules`, `toggle_rule`, and `delete_rule` use `rule_type: protobuf`; `delete_protobuf_schema` removes a schema and can leave existing rules unable to decode.
 5. `decode_protobuf_body` with `flow_id` and `side` returns JSON text. It uses the rule/content-type message type or an explicit override. `missing_schema` means fields may be numeric. `get_flow_detail` alone does not decode Protobuf.
 
-With only `.proto` files, first compile a descriptor as above; do not import source files directly. If tools are absent, use GUI schema import/decoding. CLI `rules protobuf` configures rules, not schema compilation/import; discover leaf help and satisfy descriptor prerequisites separately. Verify actual decoded fields, not just stored rule state.
+With only `.proto` files, first compile a descriptor as above; do not import source files directly
+Under the current #2840 contract, if a required Protobuf MCP method or field is absent, stop the dependent step and state exactly which capability is missing; do not substitute GUI schema import/decoding or CLI
+The independent current GUI procedure above remains available within its own authorized scope, not as a missing-MCP fallback
+CLI `rules protobuf` configures rules, not schema compilation/import; discover leaf help and satisfy descriptor prerequisites separately
+Verify actual decoded fields, not just stored rule state
 
 ## TLS Key Logging
 
@@ -63,7 +67,10 @@ Do not claim this logs unrelated system-wide TLS sessions; verify which connecti
 - Use an explicit approved destination. Do not store the file in a repository, shared folder, issue attachment, or chat transcript.
 - Disable TLS Key Logging after the diagnostic window unless the user wants it to persist.
 - Deleting or truncating a key file is destructive; do it only when requested and after confirming the exact path.
-- MCP `get_settings` exposes `tls_key_logging.*`; change only discovered writable keys with `update_settings` when explicitly requested, then verify the file without printing secrets. If unavailable, guide the GUI. There is no dedicated CLI key-logging command in CLI 1.11.0.
+- MCP `get_settings` exposes `tls_key_logging.*`; change only discovered writable keys with `update_settings` when explicitly requested, then verify the file without printing secrets
+- Under the current #2840 contract, if a required TLS Key Logging MCP method or field is unavailable, stop the dependent step and state exactly which capability is missing; do not substitute GUI or CLI
+- The independent current macOS GUI workflow above remains available within its own authorized scope, not as a missing-MCP fallback
+- There is no dedicated CLI key-logging command in CLI 1.11.0
 
 ### Troubleshooting
 

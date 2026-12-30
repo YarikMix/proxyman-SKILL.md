@@ -51,7 +51,12 @@ Do not treat certificate installation as proof that routing works, or SSL Proxyi
 
 ## Existing Dedicated Browser Route
 
-A dedicated browser/profile may already use an explicit localhost proxy with no DIRECT fallback while system proxy and Network Extension are OFF. Treat this as a separate valid route, not incomplete system-proxy setup. Verify the intended client/document/origin and a fresh harmless decrypted flow in the current launch through the actual listening port; leave working routing and trust unchanged. Do not enable system capture, inject/relaunch the browser or transfer the assumption to another browser merely to verify it.
+On current #2840 with Rule Automation, an already configured dedicated Chrome Beta agent browser with an explicit localhost proxy and no DIRECT fallback remains valid when Network Extension is confirmed disabled and system proxy is OFF
+It also remains compatible with the verified Safari-only extension scope below, but both browsers then supply traffic to shared rules
+For an already configured `chrome-agents` Chrome Beta session, preserve its existing CDP 9333 and explicit proxy route; do not launch or reconfigure it merely to satisfy this description
+Verify each browser independently with its own fresh harmless decrypted HTTPS flow for the current client, document, origin and launch
+Flags, PAC, CONNECT, an arbitrary PID, another client's flow or past capture do not establish this evidence
+Leave working routing and trust unchanged; do not enable system capture, inject/relaunch, substitute browsers or transfer one browser's proof to another
 
 The route is not a tab/PID lock or independent proof of no upstream contact. For exact temporary substitutions and conflict handling use `proxyman-traffic-debugging`'s contract; harmless capture explanation does not require installing it. Read [capture paths](references/capture-paths.md) for the route checks. A missing automation field at 26.7.0/260700 is not a reason to reinstall, purchase, reset trust or change proxy settings.
 
@@ -59,7 +64,8 @@ The route is not a tab/PID lock or independent proof of no upstream contact. For
 
 Read [capture paths](references/capture-paths.md) for the decision matrix and official page links. Read [Atlantis capture](references/atlantis.md) when the user asks what Atlantis is, needs capture while a VPN blocks the normal proxy, or wants to integrate Atlantis into an app.
 
-- Already configured dedicated browser/profile with explicit proxy: preserve that route and verify its fresh flow as above, even with system proxy and Network Extension OFF.
+- Already configured dedicated browser/profile with explicit proxy: preserve that route and verify its fresh flow as above, with Network Extension confirmed disabled or the verified Safari-only scope below
+- Safari explicitly selected through Safari MCP: use the selected-app route below, not a system-proxy replacement
 - Desktop browser/app actually relying on system proxy: use system proxy plus host certificate trust.
 - macOS app ignoring system proxy: consider the Network Extension on direct-edition macOS 26+ with Pro. Read the workflow below; enabled/awaiting approval is not active capture.
 - iOS/iPadOS/Vision Pro device: use Wi-Fi manual proxy and device certificate trust; for a supported app that can include an instrumentation library, consider Atlantis when proxy/certificate setup is undesirable or a VPN blocks the normal route.
@@ -88,13 +94,44 @@ If the MCP setup index has no exact match, fetch the current official page throu
 
 ## Network Extension: Apps Ignoring Proxy Settings
 
-Read `docs://network-extension/overview`, discover the live schema, and inspect `get_network_extension_status` without changing state. Requires direct edition, macOS 26+, and Pro for installation/capture; unsupported hosts return `supported: false`. Use explicit client proxy/injection or GUI guidance when unavailable.
+Read `docs://network-extension/overview`, discover `get_proxy_status`, `get_network_extension_status` and `set_network_extension_scope` in the live schema without changing state
+The operative contract is current #2840 with Rule Automation, not compatibility with older builds
+Network Extension installation/capture requires direct edition, macOS 26+ and Pro; unsupported hosts do not establish this route
+A missing required method or field stops the dependent step with the exact limitation; do not replace it with CLI, GUI, a timer, installation or routing changes
+Independent supported platform/setup operations remain available under their own approvals
+
+### Verified Safari-Only Scope
+
+For simultaneous selected Safari and explicit Chrome capture, require the existing localhost listener at `127.0.0.1:9090`, live source and recording, target CA trust and SSL Proxying, and all of these observed fields
+Unknown or absent values are not false
+
+- `systemProxyEnabled:false`
+- `captureEnabled:true`, `captureActive:true`, `scopeApplied:true`
+- `captureMode:"selected"`, `activeCaptureMode:"selected"`
+- `selectedApps:["com.apple.Safari"]`, `activeApps:["com.apple.Safari"]` as arrays of bundle ID strings, with no additional app
+- `selectedDomains:[]`, `activeDomains:[]`, `capturesSystemProcesses:false`
+- `operationPending:false`, `approvalRequired:false`, `restartRequired:false`
+
+Saved selection is not active selection; app and domain selection are not an intersection, and empty selection captures nothing
+All apps, an additional domain, system processes or unknown scope does not establish this route
+No `HTTPSEnable=1` or PAC change is required; never turn on All apps first to configure scope
+`set_network_extension_scope` is a management capability, not permission to change it for a test
+
+When the user explicitly selects Safari MCP, open an owned new tab and retain its receipt plus exact URL/document identity
+Revalidate ownership before action and cleanup, and correlate WebKit to Safari rather than treating every WebKit process as Safari
+App selection does not isolate tabs
+If the receipt or binding is lost, do not repeat the action, choose a positional tab or close an unknown tab; report the remaining tab while still cleaning up verified own unchanged rules
+A route, client, VPN, launch, document or capture-scope change invalidates prior flow evidence and requires fresh verification
+Do not replace an unproved route with All apps, DIRECT, another browser or system proxy
 
 - `captureEnabled` is saved intent; only `captureActive: true` acknowledges provider capture. Inspect `installed`, `approvalRequired`, `restartRequired`, `operationPending`, and `nextStep`.
 - No changes authorized: report status/prerequisites and stop before installation, enabling, retry, trust, restart or test traffic.
 - With exact approval, `install_network_extension` installs/updates without enabling. Relay `nextStep`; the user must approve in System Settings or restart when required. MCP cannot approve for them.
 - `set_network_extension_enabled` with `enabled: true` needs a listening proxy and installs if needed. It turns the system proxy off; they cannot run together. An accepted request is not completed installation or capture.
-- Read status immediately before and after every install, enable, retry, disable or uninstall operation, and again after user action. If `operationPending`, approval or restart is outstanding, relay `nextStep` and wait; do not retry, switch modes or stop existing capture for a status check. Use `retry_network_extension` only for a known completed failure after resolving its cause and obtaining exact retry approval, never for unknown completion.
+- Read status immediately before and after every scope, install, enable, retry, disable or uninstall operation, and again after user action, distinguishing saved, accepted and active state including scope
+- If `operationPending`, approval or restart is outstanding, relay `nextStep` and wait; do not retry, switch modes or stop existing capture for a status check
+- Use `retry_network_extension` only for a known completed failure after resolving its cause and obtaining exact retry approval, never for unknown completion
+- After disabling, re-read capture and proxy status; do not assume active capture stopped or system proxy remained OFF
 - HTTPS still needs the client's CA trust and matching SSL Proxying. Generate-only CA is not trusted by Mac apps. Only new connections are redirected: reconnect a controlled client only with interruption authority, then verify an authorized fresh flow's app/PID, host, response and readable HTTPS body.
 - Capture persists across launches. For rollback, record prior state; disabling with `enabled: false` closes provider connections but retains installation. System proxy then follows Auto Override at Launch, never enabled automatically headless. Uninstall is a separate approved removal and may need approval/restart.
 

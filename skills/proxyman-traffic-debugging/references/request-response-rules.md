@@ -12,15 +12,18 @@ Use this reference when the user wants the agent to operate these rule families 
 | Route a request to another server | `create_map_remote` | Confirm destination, TLS, and Host behavior; this changes which system receives the request. |
 | Apply conditional or repeatable JavaScript | `create_scripting_rule` | Read the Scripting resource first and verify runtime behavior on traffic. |
 
-If the user asks for a local file/directory, Breakpoint template, npm installation, environment permission, or an option absent from the live schema, route to the exact GUI operation or supported version-matched CLI instead of approximating it. Discover pause resolution tools before deciding whether MCP can finish a paused message.
+If a required MCP method or field is absent, stop the dependent step without GUI/CLI substitution, including content readback
+Independent current-version file/directory mapping, Breakpoint templates, npm installation and environment-permission management may be explained or performed only as their own explicitly scoped supported GUI/CLI operations, not as missing-MCP compatibility
+Discover required pause-resolution tools before creating a pause; permission for an independent operation is not authority to resume the blocked MCP step
 
 ## Establish State Before Any Mutation
 
 1. Call `get_version`, `get_proxy_status`, `list_tool_status`, and `list_rules` for the relevant family.
 2. Locate and inspect a representative flow with `get_flows`/`filter_flows` and `get_flow_detail` where one exists.
 3. Record current launch, exact URL/method/client, GraphQL operation, existing matched tools, global state, rule ownership/content and all ancestor folder gates. Inspect dormant competing matches before any auto-enable; never awaken foreign rules or enable shared folders just to test.
-4. Apply the main skill's [exact temporary response test admission](../SKILL.md#exact-temporary-response-tests): confirmed dedicated route without matching competitors can suffice without a marker when disabled creation, complete safe readback and automatic TTL exist. For actual pauses retain the stricter Breakpoint contract. A synthetic fixed 503 needs no interactive pause.
-5. Read back the returned ID, compare exact response/script content and effective rule/folder/tool state. Use `get_rule` when available as described below. Stored, active and observed are separate facts.
+4. Apply the main skill's authoritative [exact temporary response test admission](../SKILL.md#exact-temporary-response-tests), distinguishing dedicated Chrome-only from simultaneous sources
+Do not add whole-window exclusivity to Chrome-only admission; the dual-source gate applies symmetrically to either browser, and actual pauses retain the stricter Breakpoint contract
+5. Require `get_rule` and compare complete safe response/script content, identity and effective rule/folder/tool state; stored, active and observed are distinct
 6. Observe fresh positive/nearby negative traffic only when separately authorized under the send contract. Never send to production merely to test a miss; if no send is authorized report configuration verified, runtime unverified.
 
 Do not create a duplicate merely because a rule is disabled. Reuse the exact existing ID only when ownership, unchanged content and requested scope are verified; never enable or rewrite a foreign dormant rule.
@@ -42,18 +45,41 @@ Creating Scripting rules auto-enables global Scripting in the reviewed server. I
 
 ## Temporary Rule Lifecycle
 
-Apply this to exact temporary substitutions admitted by the main skill. It does not relax unattended Breakpoint consent or the independent isolation required by an explicit upstream prohibition. Discover fields on each create/update/toggle method. Stable 26.7.0/260700 and the Rule Automation beta can have the same version; partial schemas are possible. Neither PRO, working HTTPS nor CLI availability proves MCP fields. Absence permits an authorized equivalent path, not installation/trust/routing changes; denial or unknown outcome never permits a retry/bypass.
+Apply this to exact temporary substitutions admitted by the main skill on current #2840 with Rule Automation
+Discover every required create/update/read/match/toggle/wait field; missing required capability stops the dependent step without old-version, CLI/GUI or timer fallback
+This does not relax Breakpoint consent or explicit upstream prohibitions, and never permits routing/trust changes or bypass of denied/unknown outcomes
 
 1. **Plan the window and match.** Verify current launch/live source/recording/route, own harmless decrypted target-origin flow, method, exact URL/query, background and retries. Inspect active and dormant overlaps, all ancestor folders and global tools. Do not broaden scope to evade a missing field. Nonmatching traffic is harmless regardless of client; an indistinguishable competitor must be excluded before interception or the dependent case skipped. Do not read unrelated tabs/bodies or demand exhaustive client inventory.
-2. **Dry-run without sending.** When available, `test_rule_match` accepts 1–50 samples. Use the live candidate-pattern form before creation and saved-ID form afterward where supported; cover the target and neighboring method, path and query misses. A candidate match checks a predicate, not isolation. For a saved rule, distinguish `matched` (pattern) from `applies` (effective rule/folder/tool gates); a disabled rule or OFF parent can match but not apply. It does not execute a script or prove the resulting HTTP response. If absent, narrowly compare the exact supported matcher and inventory; do not send negative requests just to test a miss.
-3. **Create disabled and inspect.** Use `enabled:false` on each owned create method only when exposed. Record returned ID, intended safe content and settings, ownership, gates and current launch. Use `get_rule` with `include_content` for own safe response/script data; check metadata, full body/code, headers, delay, match and phase/mock settings against the intended artifact. Content may be redacted or truncated at 256 KB. Masked/truncated content is not equality evidence: never write it back, overwrite on that basis, or activate an unverified rule. Seek a permitted complete safe readback; otherwise skip the dependent case. Without get_rule use an available permitted narrow readback, not a claimed full-content guarantee from list metadata.
-4. **Activate dependencies, then trigger.** Use finite `ttl_seconds` in the live enabling schema: 1–604800 seconds, sized for the actual window plus retries, delays and cleanup. Dependencies must outlive the trigger. TTL is a crash backstop, not a one-use limit; do not extend it implicitly. Re-enabling without TTL clears the expiry; never do that accidentally. Prefer `toggle_rules` for an eligible safe group when present: all entries are validated before switching, then applied in supplied order, non-atomically. Validation is not a transaction/rollback guarantee. Without batch, use individual `toggle_rule` calls in the same safe order.
-5. **Read activation before action.** Independently read every ID, enabled state, expected `expires_at`, unchanged complete content, global and ancestor gates; re-test saved-ID applicability. A matching pattern in an OFF folder is not an effective response. Never awaken foreign rules or turn on shared gates to fix it. Only after verified activation establish the observation boundary and perform the authorized trigger. Check actual source/matched tools, HTTP status/headers/body/decoding/delay, UI, background and extra retries separately.
+2. **Dry-run without sending.** Require `test_rule_match` and test the candidate before creation and saved ID afterward
+Use 1–50 samples covering the exact method/path/query and neighboring wrong method, path and query variants
+When the target requires a query, different, extra and absent query are negatives
+When the exact target has no query, that queryless URL is the positive sample and an added query is a negative
+Literal Map Local may ignore a required query distinction even for an exact-looking URL
+If it fails these negatives, use a permitted Scripting Mock with an exact anchored regex only when supported and proven to exclude mismatches before interception, otherwise skip
+A condition inside an already-triggered mock is not pre-interception selection
+For saved IDs distinguish `matched` from effective `applies`; dry run does not execute code or prove HTTP behavior, and negative probes must not be sent
+3. **Create disabled and inspect.** Require `enabled:false` and record the returned owned ID, current launch, intended content, match and gates
+Require `get_rule` with `include_content` to compare complete safe body/code, headers, delay and phase/mock settings
+Redaction or 256 KB truncation is not equality evidence: do not write it back, overwrite or activate; stop the dependent step without alternate CLI/GUI content readback
+4. **Activate dependencies, then trigger.** Require finite `ttl_seconds` (1–604800 seconds), sized for the authorized window including retries, delays and cleanup; dependencies outlive the trigger
+TTL is a crash backstop, not a one-use limit; re-enabling without TTL clears expiry and is forbidden for this lifecycle
+Use the required `toggle_rules` schema for ordered dependency-first activation: validation precedes switching but switching is non-atomic, not a rollback guarantee
+Missing required activation capability stops this step, without individual-toggle compatibility or manual timers
+5. **Read activation before action.** Independently verify every ID, enabled state, expected `expires_at`, unchanged complete content, global and ancestor gates, and saved-ID applicability
+Immediately before the single authorized native trigger re-check capture scope and competing clients/rules, preserving the applicable route admission from the main skill
+Never awaken shared/foreign gates to fix a miss
+Verify proxy HTTP status/headers/body/decoding/delay separately from browser UI, background and extra retries
 6. **Trigger-first teardown.** On completion, expiry or failure, re-read each ID and verify ownership/content unchanged before disabling. Disable the trigger first and read back that it is OFF before disabling necessary dependencies; preserve dependencies while a trigger might still need them. Do not put trigger and necessary dependencies in a single disable batch: that would omit the intervening readback. Disable, do not delete. Never modify changed/foreign objects or shared gates as rollback. Read residue and expiry state even after automatic expiry; elapsed time is not verified cleanup. Verify recovery on traffic only if a further action is separately authorized.
 
 If batch activation fails or outcome is unknown, do not reissue it or assume none/all switched. Use permitted per-ID reads to reconcile content, enabled/expiry and gate states. Do not trigger without known activation. Perform only verified own unchanged cleanup in trigger-first order and report partial/unknown state, remaining dependencies and client risk if trigger disable cannot be verified. A competitor discovered during testing invalidates the result: stop and use this same cleanup, without claiming the observed response proves the requested regression.
 
-**Legacy admission:** If disabled creation or automatic TTL is unavailable on a required method, relaxed no-marker admission is unavailable. Use the old exclusive controlled route or a discriminator excluding other requests before interception, a finite test window and verified disable/cleanup. A manual timer does not supply missing TTL for relaxed admission. If the old conditions cannot be established, skip only the dependent case. Missing `test_rule_match`, `get_rule`, batch or wait methods allows permitted equivalent narrow verification/observation, not unverified activation or broader permissions.
+**Missing capability:** Stop the dependent step and report the missing method or field
+No legacy admission, alternate readback, timer or broader permissions may replace required disabled creation, complete content verification, exact match tests, activation TTL or the required batch/wait operation
+
+Cleanup is independent of browser attachment: on any failure, including lost Safari receipt/document binding, promptly disable and verify only owned unchanged rules in trigger-first order
+Do not repeat the browser action or close a positional/unknown tab
+Where separately permitted, verify the safe original response is restored and close only the confirmed owned tab; otherwise report residual rules, dependencies, tab and unverified recovery
+Successful Safari capture does not prove every other application bypasses Proxyman
 
 ## Breakpoint Workflow
 
@@ -84,10 +110,12 @@ If the request never pauses, verify normal-proxy rather than Atlantis traffic, g
 2. Use `create_map_local` with explicit `response_body`, `status_code` and `content_type`. Discover `response_headers`, `response_delay_ms` (0–600000 ms) and `enabled:false` on the actual method. Apply the temporary lifecycle above rather than creating an active unverified response.
 3. `response_headers` accepts extra response headers except `Content-Length`, `Transfer-Encoding` and `Content-Encoding` (case-insensitive). A supplied `Content-Type` must agree with `content_type`; do not provide conflicting values. Use synthetic nonsecret headers only within the authorized scenario; header support does not grant auth/sensitive-header permission.
 4. On a patch-preserving `update_map_local`, omit unchanged fields: a body-only patch keeps status/type, extras and delay. Supplying `response_headers` replaces the extra-header set, not the content type; an empty set clears extras while retaining content type. Do not merge mentally or assume omitted headers inside a supplied set survive. Omission of the whole field preserves extras only under documented patch semantics.
-5. On the legacy response-rebuild update, send verified `response_body`, `status_code` and `content_type` together when changing response content; otherwise omitted fields can fall back to defaults. Preserve supported extra headers/delay explicitly if that method rebuilds them. Matching-only updates may omit response fields where documented. Never copy redacted/truncated content back as a complete payload.
-6. Read the exact saved response and state after either update path. On separately authorized fresh traffic verify status, headers, body/type, client decoding and delay independently; a stored delay is not a measured end-to-end timing guarantee.
+5. If the current patch schema is absent, stop the dependent update; never reconstruct an older response or write masked/truncated content back
+6. Read the exact saved response and state after the patch through `get_rule`
+On separately authorized fresh traffic verify status, headers, body/type, client decoding and delay independently; stored delay is not measured end-to-end timing
 
-The reviewed MCP does not configure a local file or directory path. If the user needs file/directory mapping, use current GUI guidance or `proxyman-cli rules map-local` help and verify that the path exists on the Proxyman host.
+Current MCP literal/captured-flow Map Local does not configure an arbitrary file or directory path
+Independent explicitly selected current GUI/CLI file mapping may use its own documented operation and verified host-local path; this is not a substitute for absent required MCP content/match/TTL fields
 
 ## Map Remote Workflow
 
@@ -98,7 +126,9 @@ The reviewed MCP does not configure a local file or directory path. If the user 
 5. Re-list and confirm effective state; observe a fresh request only with separate send authority.
 6. Inspect the flow's Debugging Tools/Map URL, final request URL and Host, connection destination, TLS/certificate details, and response.
 
-Both `create_map_remote` and `update_map_remote` expose `preserve_original_url`. Set it to true to retain the original URL in captured flows and subsequent rule matching while routing traffic to `to_url`. It defaults to false on creation; omit it on update to preserve the current setting. `preserve_host` separately retains the original HTTP Host header and does not substitute for URL preservation. Discover both fields in the connected schema; if `preserve_original_url` is absent, use the exact supported GUI option or consult version-matched CLI help instead of approximating the requested behavior.
+Both current Map Remote create/update methods expose `preserve_original_url`, retaining the original captured/matching URL while routing to `to_url`
+Creation defaults false and update omission preserves it; `preserve_host` separately retains the HTTP Host header
+Missing required fields stops the dependent operation without old GUI/CLI compatibility or Host substitution
 
 For HTTP-to-HTTPS, HTTPS-to-HTTP, or WebSocket mapping, confirm the live schema accepts the URL forms and verify the actual connection. A rule-list entry alone does not prove protocol, SNI, certificate, or WebSocket handshake success.
 
@@ -123,7 +153,9 @@ For HTTP-to-HTTPS, HTTPS-to-HTTP, or WebSocket mapping, confirm the live schema 
 6. Call `create_scripting_rule` with explicit phase booleans, match scope, and Mock Response state. Fix validation errors rather than weakening the script contract.
 7. Re-list the owned ID, compare exact content and phase/match/mock settings, all folder gates and global state. Observe separately authorized traffic and inspect matched tools, runtime body types, returns, prerequisites and available diagnostic facts before requesting help.
 
-If `get_rule` is present, use `include_content` for this owned safe script and verify complete content under the temporary lifecycle; redaction or 256 KB truncation is not a successful comparison. Otherwise, if list output is metadata-only, use a permitted current get/readback route. Installed macOS 26.7 / CLI 1.11 leaf help confirms `rules scripting get <id> --json`; execute through the authorized host shell for only this current owned ID, without another question for the harmless read. Discover installed leaf help first; MCP help itself does not execute. Compare code locally, do not dump raw script or secrets. No MCP console-read or unconditional full-content readback guarantee exists. If remaining evidence is unavailable, request only the minimal sanitized runtime error, not operator diagnosis that permitted reads can perform.
+Require `get_rule` with `include_content` for own safe scripts and compare complete unmasked/untruncated content before activation or overwrite
+Absent capability or incomplete content stops the dependent step; do not substitute CLI/GUI readback or infer code from list metadata
+No MCP console-read guarantee exists; request only a minimal sanitized runtime error after permitted diagnostics
 
 Successful creation or validation does not prove runtime data shapes, file availability, async results, addon compatibility, or intended upstream behavior. Verify on authorized traffic.
 
@@ -143,7 +175,7 @@ Do not infer a fixed multi-rule chain from matching patterns or rule creation or
 
 ## Update, Disable, Delete, And Roll Back
 
-- Use `list_rules` and the exact ID, with `get_rule` safe content readback when available. Follow the discovered patch or legacy Map Local update path above.
+- Use `list_rules` and the exact ID, with required `get_rule` safe content verification and the current Map Local patch update path
 - Use `toggle_rule` or an eligible ordered `toggle_rules` group to preserve rules while testing them off. Apply the temporary lifecycle's TTL and trigger-first teardown, verifying individual, folder and global states separately.
 - Record the original rule before update so rollback can restore its fields. Do not assume a second update with omitted fields restores defaults.
 - Obtain immediate confirmation before `delete_rule`, pass the exact live `rule_type`, call it once, and verify absence.
@@ -158,4 +190,4 @@ Do not infer a fixed multi-rule chain from matching patterns or rule creation or
 | Map Local returns defaults | Literal update field group, Content-Type/body, or stale captured-flow ID. |
 | Map Remote returns TLS/host error | Destination scheme/port, Host preservation, connected IP, SNI/certificate, upstream availability. |
 | Script validates but does nothing | Enabled phase, return path, runtime body type, Scripting console, Mock Response state, file/env/addon prerequisite. |
-| Breakpoint rule created but task is unfinished | Check global/rule state, trigger authorized traffic, list pending items and resolve only the approved target; use only a permitted exact equivalent if capability is absent, never on denial/unknown outcome; manual holds wait. |
+| Breakpoint rule created but task is unfinished | Verify global/rule state and a separately authorized fresh flow; resolve only the approved current owned pause, stop on missing capability without another bridge, and preserve manual holds and denial/unknown restrictions |

@@ -17,7 +17,8 @@ Follow the root [manual installation instructions](../../README.md#installation-
 - The plugin itself contains skills and static references only.
 - Proxyman remains a separately installed desktop application.
 - Operational MCP workflows use the stdio bridge bundled with the user's local Proxyman installation, with windowed or supported headless startup.
-- The stable macOS 26.7.0/260700 public-contract snapshot covers 119 tools, 19 resources, one resource template and five prompts. A separate MCP Rule Automation beta overlay adds four names (123 total) and fields on existing methods with the same version/build; discover each method's schema. Live discovery and installed CLI help take precedence, with no inferred CLI parity. Capability review is not runtime testing of every operation.
+- The operative contract is current #2840 with Rule Automation and selected-app capture
+  Discover each required method and field, not tool counts, version labels or CLI parity; missing required capability stops the dependent step without old compatibility paths
 - The package does not contain the Proxyman application, a license, credentials, captured traffic, or a hosted MCP server.
 
 ## Included skills
@@ -40,6 +41,14 @@ Captured traffic can contain credentials and personal data. Keep Proxyman MCP re
 
 Inspection does not authorize configuration or sends; exact harmless reversible requests need no redundant question. Preserve required system/trust/account/provider approvals. Never retry or switch bridges after denial/unknown completion; clean up only owned unchanged temporary state and distinguish saved, active and observed results. Preserve MCP client restrictions, discover existing app paths, reconcile ambiguous installers/activation and gate headless auto-launch/listener exposure before apparent read calls. Actual sends and bounded response-only Breakpoints follow the traffic skill's narrow contracts, not blanket setup permission.
 
-For exact authorized safe temporary substitutions, the traffic skill admits a confirmed dedicated proxy route without a unique marker or repeated consent when no matching competitor is observed and disabled creation, complete safe content readback and automatic activation TTL are available. Disjoint traffic is not a blocker. Missing disabled creation/TTL requires old exclusive-route or pre-interception-discriminator admission, not a manual timer; missing wait/batch alone does not. Verify content/applicability/expiry before triggering and disable unchanged owned triggers with readback before dependencies. Real pauses, explicit no-upstream isolation, sends, production/auth/secret cases and global OFF→ON retain their separate boundaries.
+Explicit Chrome remains valid with Network Extension disabled and system proxy OFF, and can coexist with verified Safari-only selected-app capture
+Use `proxyman-https-capture` for complete saved/active scope, receipt/document checks and each browser's fresh flow; compatible capture does not isolate shared rules
+
+For exact authorized safe temporary substitutions follow `proxyman-traffic-debugging`'s authoritative route admission
+Dedicated Chrome-only retains ordinary admission without a marker or proof of future exclusivity; simultaneous sources require pre-interception discrimination or whole-window exclusivity for either browser
+Disabled creation, complete safe content, exact match/miss tests and finite activation TTL are mandatory
+Re-check scope/competitors before one trigger and disable verified own unchanged rules on every outcome, including lost tab receipt
+Missing required capability stops the step without old admission, CLI/GUI readback, timers or alternate bridges
+Production/auth/secret, real pauses, sends and shared OFF→ON retain their stricter boundaries
 
 The repository's `SUBMISSION.md` is the unchanged historical upstream marketplace worksheet, not proof of personal-branch publication. See the root `EVALS.md` and `COVERAGE.md` for synthetic expectations and verification limits.

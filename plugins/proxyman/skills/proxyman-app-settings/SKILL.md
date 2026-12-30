@@ -25,7 +25,8 @@ Read more than one reference only when the request spans those tabs.
 This skill's bundled catalog is a reviewed macOS snapshot. Before giving exact current instructions:
 
 1. Identify the installed Proxyman version, distribution, and platform when available.
-2. Discover the live MCP tools. When available, use read-only `get_settings` (optional `category` or `keys`) before opening the Settings window; use the GUI for missing or unsupported controls.
+2. For a selected MCP workflow discover and use required read-only `get_settings` before mutation; a missing required field stops that dependent step
+   Independent current-version GUI preference management remains available when selected in its own scope, not as a missing-MCP substitute
 3. When product behavior or documentation may have changed, fetch `https://docs.proxyman.com/llms.txt`, follow the selected `.md` link, and cite the corresponding public page. Do not invent a documentation URL.
 4. Account for build differences. The reviewed Setapp build omits Workspace and changes some Products destinations.
 
@@ -39,7 +40,10 @@ Never request, read, receive or pass secrets through agent tools, screenshots, c
 
 A fixed delay, status, body or safe header on one exact response belongs to a rule, not App Settings. Use Map Local when its discovered fields express the static contract; use Scripting Mock only for required dynamics or a missing exact static capability. Do not change the default Map Local delay/folder, a shared Network Condition, proxy port or system routing to implement one endpoint's delay. An explicit request to change a default remains a Settings task.
 
-For operation, use the exact temporary response-test contract in `proxyman-traffic-debugging`; explanation and preference reads do not require installing it. A dedicated browser/profile with an explicit localhost proxy and no DIRECT fallback can work with system proxy and Network Extension OFF. Verify its current flow through `proxyman-https-capture`, leave that routing unchanged, and do not transfer the assumption to another browser.
+For operation use `proxyman-traffic-debugging`'s temporary-rule contract
+Explicit Chrome remains valid with system proxy OFF and Network Extension confirmed disabled or verified Safari-only scope; use `proxyman-https-capture` for full route predicates and independent fresh flows
+Do not change valid routing, transfer proof across browsers or mistake compatible observation for isolation of shared rules
+Harmless preference reads require no additional skill installation
 
 A missing rule method/field is not a preference fault. Stable and Rule Automation builds can both report 26.7.0/260700: inspect the specific live method, not the number. Do not reinstall, purchase, reset, rotate trust or change system proxy to supply a missing field.
 
@@ -50,7 +54,9 @@ A missing rule method/field is not a preference fault. Stable and Rule Automatio
 2. Read the current value and desired target before changing it. Leave already-correct state unchanged; execute an exact harmless reversible request once without another approval question. For audits, report current, recommended target, consequence and restart requirement separately; do not apply recommendations.
 3. Check whether the control is unavailable because of license, build, organization/CLI policy, current certificate state, or a genuinely disabled/coming-soon implementation.
 4. Explain material side effects before the change. Obtain confirmation immediately before certificate/private-key export or deletion, trust-store changes, helper-tool install/removal, GitHub authorization/removal, public sharing, disabling AI redaction, or exposing script environment variables.
-5. Before applying, inspect `applies`, affected clients/capture, restart/connection-loss and retained-data eviction risks. Obtain exact authority for interruption/eviction, not blanket settings consent. Apply only requested values through a supported permitted interface. Unavailable may allow a verified equivalent route with the same scope/permissions; denial or unknown completion never permits retry or bridge switching. Read current state instead.
+5. Before applying inspect `applies`, affected clients/capture, restart/connection-loss and retained-data eviction risks; obtain exact interruption/eviction authority, not blanket settings consent
+   Apply only requested values through the selected supported interface
+   Missing required capability stops the dependent step without an equivalent GUI/CLI route; denial or unknown completion forbids retry or bridge switching, so read permitted state instead
 6. Read back the saved value and inspect the independent effect described in the reference. Do not restart, quit, send or publish just to verify a checkbox. Use `proxyman-traffic-debugging`'s authorization contract for fresh traffic/native triggers; without it, continue harmless reads but infer no broader send permission. Report saved, active and observed behavior separately when restart/traffic is not authorized.
 7. Record old values before changing them and explain restoration. Automatically restore only owned unchanged temporary changes and read them back; preserve pre-existing state/concurrent edits. Permanent requested settings stay set. Report residual effects and limitations; destructive/trust restoration needs its own approval.
 
@@ -58,7 +64,8 @@ Ordinary reversible display preferences do not need extra confirmation when the 
 
 ## Interface Boundary
 
-The macOS 26.7.0 public MCP contract exposes `get_settings` and `update_settings`. Read `docs://automation/agent-control` and discover the live schema first; older/missing tools require GUI fallback, not guessed keys.
+Read `docs://automation/agent-control` and discover current #2840 `get_settings` / `update_settings` fields
+Missing required tools/fields stops that dependent step, without old GUI fallback or guessed keys
 
 - `get_settings` returns each key's value, type, allowed values, `writable`, and `applies`. Read-only discovery does not authorize a write.
 - `update_settings` takes `{"settings": {"key": value}}`. It validates the whole batch before writing and reverts earlier writes if a write fails: the batch applies fully or not at all. This does not eliminate side effects: proxy-port changes restart the proxy, network changes close connections, and `next_launch` settings require an approved restart.
@@ -72,7 +79,7 @@ Specialized overlaps remain:
 - MCP can read system/proxy status and change current system-proxy or External Proxy state; use discovered settings for startup preferences and proxy-port changes.
 - `proxyman-cli mcp on|off` controls the MCP organization/CLI lock and persisted server state; discover installed help before use.
 - `proxyman-cli export` and `import` operate only on the configuration scope documented by the installed command. Do not assume they serialize every tab.
-- Use GUI for preferences not returned as writable by `get_settings`; do not assume every tab/control has an MCP equivalent.
+- Independently selected GUI preference management may use current native controls without claiming MCP parity; missing required MCP fields do not authorize switching the blocked operation to GUI
 
 Route generated/custom certificate lifecycle, Debug Mode, Reset Network Proxy, and Factory Reset to `proxyman-certificates-recovery`; live traffic/rule operations to `proxyman-traffic-debugging`; exact shell automation to `proxyman-cli`; MCP client connection work to `proxyman-mcp-setup`; and per-rule feature guidance to `proxyman-debugging-tools`.
 

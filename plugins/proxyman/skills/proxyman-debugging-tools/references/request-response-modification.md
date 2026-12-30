@@ -25,7 +25,10 @@ Do not reach for Scripting merely because it can imitate the other tools. Prefer
 
 Apply the main skill's explanation/operation contract throughout: a guide is not execution authority. Each “send,” “resend,” positive or negative test below requires separate send authority and a safe controlled target; no negative production probe. Inspect global tools, all ancestor folders and dormant matches before activation or Scripting auto-enable; do not awaken foreign behavior. Stored, effective and runtime results are distinct. Clean up only own unchanged temporary changes, normally disable rather than delete, and verify even after errors.
 
-For an exact temporary substitution, use `proxyman-traffic-debugging`'s temporary-test admission and lifecycle, not a second profile-specific protocol. Reading this guide does not require installing that skill. Honor GUI-only/CLI-only scope: do not borrow MCP-only disabled creation, TTL or match checks as if the chosen interface exposed them. If required safety capabilities are absent, use the common legacy admission or skip only the dependent case; no manual-timer substitute for missing automatic TTL under relaxed admission.
+For temporary substitutions use the authoritative route admission in `proxyman-traffic-debugging`: dedicated Chrome-only and simultaneous sources have different gates
+Retain disabled creation, complete safe `get_rule` content, positive/negative `test_rule_match`, finite activation TTL and required batch/wait capabilities
+Missing required capability stops the dependent step, even on an exclusive route; do not invent CLI parity or rescue it through GUI/MCP, manual timers or broader routing
+Preserve explicit interface requirements and all send, shared-state, trust, export and destructive approvals
 
 1. Confirm Proxyman captures the target traffic. For HTTPS body/header changes, confirm the target host is decrypted through SSL Proxying.
 2. Use the normal proxy path. Atlantis traffic is inspection-oriented and these debugging tools do not modify it.
@@ -60,7 +63,9 @@ Current official documentation exposes Raw HTTP Message editing on macOS 6.12.0 
 
 MCP supports rule CRUD plus paused messages in macOS 26.7.0. Check `list_tool_status` and enable the Breakpoint tool with `toggle_tool` only when authorized: an enabled rule alone does not pause traffic while the tool is off. Use `list_pending_breakpoints`, then `resolve_breakpoint` on the exact returned `id` with `action: execute|cancel|abort`. Execute can edit request URL/method, response status, headers and body; multipart/form-data request bodies cannot be edited. `cancel` sends the original, not a network cancellation. Never bulk-resolve. Apply the current traffic-debugging bounded response-only consent contract when accessible, including pre-interception isolation, fresh owned response/current flow/client/launch, exact step/action/edits and expiry; otherwise preserve strict immediate exact approval. Manual inspection holds wait. Inspect the completed flow and report unresolved pauses/wait risk; do not resolve foreign items to clear a queue.
 
-If resolution capability is unavailable, an exact supported GUI route requires the same permissions; headless has no editor. On denial, timeout or unknown outcome, no retry, alternate bridge/GUI, replay, cancel fallback or toggle to release pauses. Read permitted state; promptly disable and verify only own unchanged temporary rule to prevent further pauses, not to resolve existing ones. CLI CRUD is not Execute.
+If required resolution capability is unavailable, stop the dependent step without GUI/CLI compatibility
+On denial, timeout or unknown completion do not retry, replay, cancel as fallback or toggle to release a pause
+Read permitted state, promptly disable verified own unchanged temporary rules to prevent further pauses and report unresolved waits; CLI CRUD is not Execute
 
 ### Troubleshooting
 
@@ -93,15 +98,19 @@ For directory rules, test one file that exists and one that does not. Confirm th
 
 ### Interface Boundary
 
-The reviewed MCP creates either a literal response or a rule seeded from an in-memory captured flow, not arbitrary local files/directories. Stable and Rule Automation schemas can both report 26.7.0/260700: discover `response_headers`, `response_delay_ms` and disabled creation on the actual method rather than assuming them from the version. The unified CLI has its own leaf-help contract for a host-local path; do not infer MCP field parity.
+Current #2840 MCP creates literal or captured-flow responses, not arbitrary local file/directory rules
+Discover the required response headers, delay and disabled-create fields; missing required capability stops the step
+Independent CLI file mappings retain their own installed leaf-help contract without inferred MCP parity
 
-Keep header constraints from the common literal-response contract: no Content-Length, Transfer-Encoding or Content-Encoding; Content-Type must agree with `content_type`. Supplied `response_headers` replaces the extra-header set, not content type. Omitting the field preserves extras only under documented patch semantics; legacy response rebuilds need the verified body/status/type group and supported extras/delay preserved explicitly. Never reconstruct an update from masked/truncated content or treat it as verified equality.
+Keep header constraints from the current literal-response patch contract: no Content-Length, Transfer-Encoding or Content-Encoding; Content-Type agrees with `content_type`
+Supplied `response_headers` replaces extras; omission preserves the field under the current schema
+Absent patch capability stops the update; never reconstruct from masked/truncated content
 
 Local paths resolve on the computer running Proxyman, not on a remote MCP client. Confirm the file exists, is readable, and is approved before using it. Do not expose private repository files or secret-bearing fixtures accidentally.
 
 ### Troubleshooting
 
-- Wrong/default body after update: distinguish an omission-preserving patch from a legacy literal-response rebuild; follow that method's verified content/header/delay semantics, not guessed defaults.
+- Wrong/default body after update: verify the current patch, saved content, headers and delay without a legacy response-rebuild path
 - Wrong client decoding: verify Content-Type matches JSON, text, image, or binary content.
 - Directory unexpectedly reaches upstream: inspect the resolved relative path, wildcard/regex capture, filename case, and file existence.
 - Rule listed but response unchanged: verify global, individual and ancestor-folder state, method/path/query, complete safe content and a fresh flow. Pattern matched does not mean applies, and a rule miss on already decrypted traffic is not a trust failure.
@@ -128,9 +137,11 @@ Discover `create_map_remote` and `update_map_remote`. Both expose `preserve_orig
 - **`preserve_host`:** keep the original HTTP Host header while routing to another server.
 - **`preserve_original_url`:** keep the original URL in captured flows and subsequent rule matching while traffic still routes to `to_url`.
 
-To route to staging but retain original-URL capture/matching, set `preserve_original_url: true` on the approved create/update; keep `preserve_host` independent according to staging's Host requirements. If the discovered schema lacks this field, use the documented GUI or installed CLI `--preserve-original-url` after leaf-help discovery; do not substitute Host preservation.
+For the selected current MCP Map Remote route set `preserve_original_url:true` only when the required schema supports it, keeping `preserve_host` independent
+Missing required fields stops that dependent step without GUI/CLI substitution; do not use Host preservation as an approximation
+Independent current-version GUI/CLI mapping remains a separate explicitly selected operation
 
-If the requested behavior cannot be represented by the live MCP schema, route to the GUI or version-matched CLI help instead of approximating it.
+If a required behavior cannot be represented by the selected live MCP schema, stop the dependent step with the exact limitation without GUI/CLI compatibility
 
 ### Troubleshooting
 
@@ -177,7 +188,7 @@ Use Mock Response mode when the script should synthesize the response without co
 ### Advanced Boundaries
 
 - Async HTTP: current docs use `$http` on macOS and built-in Axios on Windows/Linux, with a documented ten-second timeout. The inline request does not pass through Proxyman and is not affected by other debugging tools.
-- WebSocket: macOS 26.7.0 supports `async function onWebsocket(context, url, request, response, message)`. It is read-only after forwarding by default: edits/returns cannot modify traffic. With explicit `modify_websocket_messages: true` on create/update, text/binary messages wait for the hook: `return message` applies edits (`message.data` for text, `message.rawData` as `Uint8Array` for binary), `return null` drops, no return sends the original; `sendToClient`/`sendToServer` inject and `abort()` closes the socket. Ping/pong/close always forward. Reconnect after adding the hook or changing the option; keep at least one handshake phase enabled and Mock Response off. WSS needs trust and SSL Proxying. Atlantis and RFC 8441 H2 WebSockets do not run this proxy hook. Errors/timeouts/oversize messages can forward originals: this is not a fail-closed security filter. Verify fresh socket `get_websocket_messages` (`script_action`) and GUI Console Log; MCP has no console-read tool. If the option/hook is absent, offer documented GUI/build alternatives; never promise payload edits from handshake-only scripting.
+- WebSocket: macOS 26.7.0 supports `async function onWebsocket(context, url, request, response, message)`. It is read-only after forwarding by default: edits/returns cannot modify traffic. With explicit `modify_websocket_messages: true` on create/update, text/binary messages wait for the hook: `return message` applies edits (`message.data` for text, `message.rawData` as `Uint8Array` for binary), `return null` drops, no return sends the original; `sendToClient`/`sendToServer` inject and `abort()` closes the socket. Ping/pong/close always forward. Reconnect after adding the hook or changing the option; keep at least one handshake phase enabled and Mock Response off. WSS needs trust and SSL Proxying. Atlantis and RFC 8441 H2 WebSockets do not run this proxy hook. Errors/timeouts/oversize messages can forward originals: this is not a fail-closed security filter. Verify fresh socket `get_websocket_messages` (`script_action`) and GUI Console Log; MCP has no console-read tool. If the required option/hook is absent, stop that dependent step without GUI/build compatibility or claiming payload edits from handshake-only scripting
 - Multipart: current docs expose multipart mutation on supported macOS versions; read the versioned snippet before generating code.
 - Shared state persists across scripts in current builds until Proxyman quits or `clearSharedState()` is called. Avoid unbounded or secret-bearing state.
 - Environment variables require the user to allow script access in Proxyman. Never log secret environment values or include them in agent-visible output.
@@ -188,7 +199,9 @@ Use Mock Response mode when the script should synthesize the response without co
 
 The reviewed MCP can create/update a script and Mock Response setting and validates syntax, handler arguments/order, and final returns. It cannot prove runtime semantics, grant file/environment access, install npm packages, or inspect every GUI console error. Observe a fresh matching flow only with separate send authority; otherwise report runtime unverified.
 
-Diagnose the exact owned code through the permitted interface. When MCP exposes `get_rule`, use `include_content` for own safe code and require complete unmasked/untruncated comparison before activation or overwrite. Otherwise use a permitted complete safe readback; list metadata is not content verification. Installed macOS 26.7 / CLI 1.11 leaf help confirms `rules scripting get <id> --json` through the host shell, not the MCP help tool, but CLI is not a GUI-only/MCP-only bypass. Check leaf help, compare locally without dumping raw code, then phases/types/returns/matching/prerequisites and available diagnostics. No MCP console-read guarantee exists; ask only for a minimal sanitized error after permitted diagnostics are exhausted.
+Diagnose owned safe code through required `get_rule` with `include_content` and complete unmasked/untruncated comparison
+Absent capability or incomplete content stops activation/overwrite without CLI/GUI readback substitution
+Inspect phases/types/returns/matching and supported diagnostics, then request only a minimal sanitized error; no MCP console-read guarantee
 
 ### Troubleshooting
 

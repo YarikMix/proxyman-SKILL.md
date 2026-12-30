@@ -19,17 +19,32 @@ Classify the request as explanation, observation/diagnosis, configuration, tempo
 
 An exact request authorizes its harmless reversible effect without another consent question; leave already-correct state alone. Before changing anything, verify the current object/launch, ownership, exact content, scope, affected clients, lifetime/step limit and rollback. Check global tools, every ancestor folder and dormant matching rules, including Scripting's creation-time auto-enable. A test request alone does not authorize OFF→ON shared state or awakening foreign rules. Keep ON state ON; do not change foreign rules/folders to make a test work. Choose a verified equivalent isolated permitted effect if method is unrestricted, otherwise ask about that specific unresolved effect.
 
-Use current schemas and installed leaf help over snapshots. An unavailable capability is not a denied one: a proven equivalent interface may preserve the same effect, scope and permissions when the user did not restrict the method. Never silently substitute a different action (for example Compose for Repeat). On denial or unknown outcome, do not retry or switch bridges to bypass it; read permitted state only. System, host and provider approvals and stricter installed rules always apply.
+Use current #2840 schemas and installed leaf help over historical snapshots
+A missing required capability stops the dependent step without CLI/GUI or other-bridge compatibility
+Never silently substitute another action such as Compose for Repeat
+On denial or unknown outcome read permitted state only, without retry or bridge switching; system, host, provider and stricter installed approvals remain mandatory
 
 Verify stored configuration, effective activation and observed traffic separately. Clean up only your own unchanged temporary changes, normally disabling rather than deleting, and read back cleanup even after errors. If ownership/content changed, stop instead of rolling it back. Report partial results, unresolved pauses and residual effects; multi-step work is not atomic. Secrets, exports, destructive/system/trust/network/account/cross-app actions retain their specific approval boundaries; never request secret values through the agent.
 
 ### Exact Temporary Response Tests
 
-For an already authorized safe test (or explicitly accepted bounded reversible consequences), use the smallest exact temporary substitution without another consent question when the dedicated client route and current run are verified and there are no observed matching competitors. A dedicated browser with an explicitly configured localhost proxy and no DIRECT fallback is route evidence, not a tab/PID lock. Do not demand a unique marker, an inventory of foreign tabs, or proof of future silence.
+For an already authorized safe test (or explicitly accepted bounded reversible consequences), use the smallest exact temporary substitution without another consent question under the applicable route admission below and the current capability/lifecycle checks
+
+- **Dedicated Chrome-only:** an already configured dedicated explicit localhost-proxy Chrome with no DIRECT fallback, system proxy and Network Extension confirmed OFF, current route/client/document/launch evidence, exact safe method/path/query and background/retry contract, and no observed matching competitors retains ordinary temporary-test admission
+  Do not require a unique marker, exhaustive foreign-tab inventory or proof of exclusive future silence for this route
+- **Simultaneous sources:** explicit Chrome can coexist with verified Safari-only active Network Extension, but either browser can hit the same shared rule
+  For a temporary rule in either browser require a reliable discriminator excluding the second source before interception, or proven exclusive control for the entire window
+  Without that proof, allow only authorized observation and skip the dependent substitution
+- An observed indistinguishable competitor or overlapping rule invalidates admission on either route; narrow before interception or skip the dependent case, and stop/clean up if discovered during the run
+- Actual Breakpoint pauses and explicit no-upstream requirements retain their separate stricter isolation requirements, including on Chrome-only
+
+A flow filter, PID, app name, tab, sequential launches or quiet baseline is not pre-interception isolation; TTL is not a one-use discriminator
+Do not inspect foreign tabs or change a working URL to invent a marker without a confirmed safe contract
 
 1. Verify current launch, live source, recording, expected localhost port/route and a fresh decrypted harmless flow from the own client/target document and origin. Do not generate a potentially writing baseline. Establish exact method, URL/query, background/retry contract and active/dormant rule plus ancestor-folder scope.
 2. Choose Map Local for static status/body/type, safe headers and delay (including static 429 + synthetic X-Challenge and a static dependency). Use Scripting Mock for required dynamics/conditions/sequences or an absent exact static capability; use ordinary onResponse only when upstream is allowed. Honor an explicitly requested interface.
-3. Discover each method's fields, not just the version: relaxed admission requires disabled creation, verified complete safe content and automatic activation TTL. If disabled creation or TTL is absent, require an exclusive route or pre-interception discriminator plus a finite window and verified cleanup; do not replace TTL with a manual timer. Missing batch/wait alone does not tighten admission.
+3. Use current #2840 with Rule Automation and discover each required method/field, not a build number or tool count: disabled creation, `get_rule` complete safe content, `test_rule_match`, finite activation TTL, `toggle_rules` and `wait_for_flow` where the step requires them
+Missing required capability stops that step with the exact reason, without old admission, CLI/GUI readback, individual-toggle compatibility, manual timers or another bridge
 4. Follow [temporary rule lifecycle](references/request-response-rules.md#temporary-rule-lifecycle): test target and nearby misses before triggering, create disabled, verify content/ID/gates, activate dependencies before trigger with finite TTLs, then verify expiry and actual applicability. Never activate an unverified or overlapping rule.
 5. Capture the pre-action launch/cursor boundary; use [bounded flow observation](references/mcp-workflows.md#observe-one-authorized-trigger) and perform only the authorized action, once. Verify source, HTTP, UI and extra retries separately. Immediately disable only unchanged own rules, trigger first with readback before dependencies; verify residue even after expiry.
 
@@ -126,7 +141,7 @@ Use an explicit approved destination for exports. Do not claim an export is reda
 2. Refresh live discovery after an app update or a `tool not found` result.
 3. Re-list flows or rules when an ID is stale.
 4. Correct the smallest invalid field; do not weaken the user's requested scope.
-5. Distinguish unavailable from denied/unknown. Only the former permits a verified equivalent route under the operation contract; do not retry an uncertain mutation or bypass a denial.
+5. Stop the dependent step on missing required capability, denial or unknown completion; inspect permitted state without retry or an alternate bridge
 
 ## Critical Semantics
 
@@ -140,9 +155,13 @@ Use an explicit approved destination for exports. Do not claim an export is reda
 - Creating Scripting, Allow List, Network Condition, DNS Spoofing, or Reverse Proxy enables the associated feature. Verify other feature state with `list_tool_status`.
 - Only one Network Condition can be active at a time.
 - Network Condition profile names and supported scope come from the live schema. Do not invent custom bandwidth values when it exposes presets only.
-- Discover Map Local update semantics per method: patch-preserving fields may be omitted; legacy response rebuilds require verified `response_body`, `status_code`, and `content_type` together. See [literal content](references/request-response-rules.md#from-literal-content) for headers/delay and safe readback.
+- Use the current Map Local patch schema, preserving unchanged fields and verifying the exact saved response through `get_rule`; if the required schema/readback is absent, stop the dependent update rather than rebuilding an old response
+See [literal content](references/request-response-rules.md#from-literal-content) for headers/delay and safe readback
 - Discover `list_pending_breakpoints` and `resolve_breakpoint`: target one current pause ID and phase, never `all: true` for a single response. `execute` sends with edits; `cancel` sends the original; `abort` drops/errors. “Without sending the original” must never become `cancel`. See the [pause workflow](references/mcp-workflows.md#resolve-one-paused-response).
-- The reviewed MCP Map Local surface creates literal or captured-flow responses, not arbitrary file/directory rules. Both `create_map_remote` and `update_map_remote` expose `preserve_original_url`: keep the original URL in captured flows and subsequent rule matching while traffic still goes to `to_url`. Creation defaults to false; omit on update to keep the current setting. This differs from `preserve_host`, which retains the HTTP Host header. Discover the fields live; if absent, use the exact supported GUI or version-matched CLI option rather than substituting Host preservation.
+- Current MCP Map Local creates literal/captured-flow responses, not arbitrary file/directory rules
+Both Map Remote create/update expose `preserve_original_url`, retaining original captured/matching URL while routing to `to_url`; creation defaults false and update omission preserves it
+This differs from `preserve_host`, which retains the HTTP Host header
+Missing required fields stops the dependent step without GUI/CLI compatibility or substituting Host preservation
 - For overlapping Map Local, Map Remote, Scripting, and Breakpoint rules, verify the ordered Debugging Tools summary instead of assuming every matching rule runs.
 - External proxy omitted values are not reliably patch-preserved. Agent changes may contain nonsecret fields only when the supported operation provably preserves existing credentials without exposing them; otherwise let the user complete the supported native prompt privately. Never pass a password through MCP, CLI, GUI automation or config, even with approval. Verify sanitized nonsecret state, not credential values.
 - Compose IDs are in-memory. `send_compose_http` is HTTP-only; WebSocket URLs are rejected.
