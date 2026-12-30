@@ -20,9 +20,15 @@ Folder-backed groups (`map-local`, `map-remote`, `breakpoint`, `scripting`) supp
 
 ## MCP Rule Automation Is Not CLI Syntax
 
-Stable and Rule Automation MCP schemas can share 26.7.0/260700; that says nothing about installed CLI leaf options. Discover each required CLI create/update/get/enable leaf. Do not turn MCP headers/delay, disabled creation, TTL, `test_rule_match`, `get_rule`, `toggle_rules` or `wait_for_flow` into imagined CLI commands or flags. A working CLI, PRO or decrypted HTTPS does not prove those MCP capabilities either.
+The operative contract is current #2840 with Rule Automation
+Discover each required live method and field, not a version number, tool count, license or working HTTPS/CLI
+Missing required capability stops the dependent step with its exact reason; no old-version admission, CLI/GUI substitute readback, timer or alternate bridge
+Independent supported operations retain their own approvals; denied or unknown outcomes never permit a fallback
+MCP fields are not CLI flags; inspect each required installed leaf without assuming parity
 
-For temporary response tests use `proxyman-traffic-debugging`'s exact temporary-test contract and lifecycle, not a duplicate CLI protocol; standalone help needs no second installed skill. CLI-only stays CLI-only, including reads and verification. For those temporary tests, if automatic TTL or disabled creation is absent on that route, use the common legacy admission or skip only the dependent case. Missing batch/wait alone does not tighten temporary-test admission. Use another supported interface only when method choice is unrestricted; absent capability is not denial/unknown completion, and none authorizes installation, trust, reset or proxy changes.
+For temporary substitutions use `proxyman-traffic-debugging`'s current admission and lifecycle: pre-interception discrimination or whole-window exclusivity, disabled creation, complete safe `get_rule` content, positive/negative `test_rule_match`, finite activation TTL and required batch/wait capabilities
+Missing required capability stops the dependent step, even on an exclusive route; do not invent CLI parity or rescue it through GUI/MCP, manual timers or broader routing
+Preserve explicit interface requirements and all send, shared-state, trust, export and destructive approvals
 
 ## Safe CRUD Sequence
 
@@ -125,6 +131,8 @@ Avoid overlapping rules when one is sufficient. Use current public docs and orde
 - Validate local descriptor/schema files and treat internal schemas as sensitive.
 - Verify decoded request/response content on a fresh flow in Proxyman, not only CLI rule state.
 
-## Legacy Versus Unified Commands
+## Independent Tool Toggles And Rule CRUD
 
-Top-level `breakpoint`, `maplocal`, `map-remote`, and `scripting` toggle/open tools in CLI 1.11.0; `rules` performs CRUD. No CLI command in this snapshot sends Repeat/Compose requests, resolves paused Breakpoints, or imports Protobuf descriptors. Use discovered MCP or GUI for those actions with authorization. Never mix legacy toggle arguments and unified field flags, or invent unsupported operations.
+Top-level `breakpoint`, `maplocal`, `map-remote`, and `scripting` toggle/open tools; `rules` performs CRUD
+These are independent commands, not an older-build compatibility path
+Do not invent Repeat/Compose, pause-resolution or descriptor-import CLI operations, or substitute another interface when CLI-only is required

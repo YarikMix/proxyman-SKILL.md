@@ -28,9 +28,15 @@ For sends and actual paused Breakpoints, use the current `proxyman-traffic-debug
 
 For a static status/body/type, safe response headers or fixed response delay, prefer Map Local when the actual interface supports the contract. This includes static 429 with a synthetic X-Challenge and a static iframe dependency; it is not blanket Scripting work. Use Scripting Mock for required dynamics, conditions, sequences or an absent exact static capability. Ordinary onResponse requires permitted upstream contact. Honor an explicitly requested tool and GUI-only or CLI-only scope.
 
-For execution, use `proxyman-traffic-debugging`'s exact temporary response-test contract and lifecycle; documentation-only guidance does not require installing another skill. That contract distinguishes a verified dedicated browser route without matching competitors from genuine pre-interception isolation for real pauses or an explicit no-upstream requirement. Do not demand a unique marker or proof of future silence for the admitted temporary substitution, and do not extend its authority to sends, shared gates or system changes.
+For execution use `proxyman-traffic-debugging`'s exact temporary response-test admission and lifecycle
+Every substitution requires pre-interception discrimination or proven whole-window exclusivity, including explicit Chrome and selected Safari sharing the proxy
+Route verification alone admits observation, not a shared rule; documentation-only guidance needs no additional skill installation
+Sends, shared gates, pauses and system changes retain their separate approvals
 
-The stable 119-tool MCP snapshot and separate Rule Automation +4 overlay (123 total) can both report 26.7.0/260700. Discover the fields on each required method, not merely its name or version. Partial schemas use the common contract's capability fallback, not a reinstall, purchase, CA reset or system-proxy change. Missing batch/wait is different from missing disabled creation/TTL.
+The operative contract is current #2840 with Rule Automation
+Discover each required live method and field, not a version number, tool count, license or working HTTPS/CLI
+Missing required capability stops the dependent step with its exact reason; no old-version admission, CLI/GUI substitute readback, timer or alternate bridge
+Independent supported operations retain their own approvals; denied or unknown outcomes never permit a fallback
 
 
 ## Private Data Boundary
@@ -72,7 +78,8 @@ For a product-wide feature question, fetch the public index even if `search_docs
 5. Include a concrete verification: expected flow, rule inventory, status field, response change, or exported artifact.
 6. Include rollback for persistent rules, proxy changes, certificate trust, or capture automation.
 
-If the discovered interface lacks an operation, say so and offer the documented GUI or version-matched CLI alternative. Never invent parity or silently substitute Compose for Repeat. The macOS 26.7.0 (build 260700), CLI 1.11.0 snapshot supports `diff_flows`, `repeat_flows`, paused breakpoint resolution, Protobuf schema/rule operations, and opt-in WebSocket message modification; older inventories may not.
+If a required operation is absent, report the precise limitation and stop its dependent step without old-build CLI/GUI compatibility
+Keep independently supported GUI/CLI operations separate and never silently substitute Compose for Repeat
 
 ## Guide Shape
 

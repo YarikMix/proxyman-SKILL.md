@@ -16,13 +16,16 @@ Use the connected tool schemas for inputs and the main skill's operation/consent
 Observation is not send permission. Use this after the [temporary rule lifecycle](request-response-rules.md#temporary-rule-lifecycle) has verified activation, or for another separately authorized native action. Keep the existing send and no-retry contracts.
 
 1. Confirm current `launch_id`, live source, recording and expected client route. Record a pre-action `after_id` boundary from the current source; retain both identities with the precise target method/URL/query/client and time window. Never use an imported archive as current live evidence.
-2. If present, discover `wait_for_flow` filters and completion/continuation schema. Its bounded wait is 0–120000 ms; choose a timeout within the approved run and TTL window, not an unbounded loop. Use the narrow supported filters and validate remaining exact criteria from returned detail. Do not assume a wait filter binds to a browser tab or isolates matching rules.
+2. Require `wait_for_flow` filters and completion/continuation schema for bounded flow observation
+Its wait is 0–120000 ms; choose a timeout within the authorized run and TTL window
+Validate exact criteria from detail; a wait filter does not bind a browser tab or isolate rules
 3. Either arm a wait before the action using a supported concurrent execution path, or call it immediately after the action with the **pre-action** launch/boundary. Do not block the action behind a wait that requires that action to complete. Never start with a post-action latest-ID cursor that could skip the very flow sought. Perform the authorized action once; a missing capture does not authorize another send.
 4. Interpret the returned status, not merely call success. A completed match still needs detail/source/rule/HTTP verification. `pending` is not a completed response: retain the returned flow/continuation and inspect or continue only as the live schema supports within the same bounded window. `timeout` means no completed match was established within that wait, not proof the client did nothing. `recording_off` means missing capture evidence, not permission to enable recording. `cursor_reset` invalidates the old boundary/identity: reject stale IDs, safely rediscover current launch/source and report the resulting coverage gap. Do not silently relabel reset data as “new since trigger.”
 5. A terminal wait status ends that wait, not the test's evidence obligations. Use only supported continuations and permitted detail/list reads to reconcile an in-flight response or unknown observation; never repeat the action. Stop on changed launch/route/source or a matching competitor and clean up the owned unchanged rules. Report incomplete evidence honestly.
 6. One returned flow is not all flows. Independently paginate the bounded target window with `get_flows`/`filter_flows` and launch-bound cursors to inspect background/retries and unexpected matches. Verify actual response source, status/headers/body/type/delay and UI behavior separately. Restoration and absence of residual rules require separate reads, not the wait result.
 
-If `wait_for_flow` is absent, use bounded current-source list/filter/detail observation with the same pre-action launch/cursor boundary and no resend. Missing wait or batch switching does not by itself remove safe temporary-rule admission. Missing disabled creation or activation TTL does; use the stricter legacy admission in the rule reference.
+If required `wait_for_flow` or batch capability is absent, stop that dependent step and report the limitation without old list/filter polling or individual-toggle compatibility
+Missing disabled creation, complete content readback, match testing or TTL also stops the dependent temporary test
 
 ## Diagnose Missing Traffic
 
@@ -51,7 +54,8 @@ For Breakpoint, Map Local, Map Remote, or Scripting, follow the deeper matching,
 
 1. List the correct family; Reverse Proxy has a separate list.
 2. Select the exact returned ID and confirm ambiguous names with the user.
-3. For update, send only documented patch fields. Discover the Map Local method: patch preserves omissions; legacy response rebuilding needs verified body/status/type together and preservation of supported extras/delay. Follow the [literal update paths](request-response-rules.md#from-literal-content).
+3. For update use the current patch schema, preserving omitted fields and verifying exact saved body/status/type, safe extras and delay through `get_rule`
+If required fields or readback are absent, stop rather than rebuilding an older response
 4. For toggle, preserve the rule and verify its enabled, expiry, folder and global states. For temporary substitutions follow the rule lifecycle's finite TTL, dependency-first activation, non-atomic batch reconciliation and trigger-first readback/teardown.
 5. For delete, obtain immediate confirmation, delete once, and verify it is absent.
 
@@ -104,7 +108,8 @@ For Repeat, pass confirmed current IDs (max 20), inspect source/new flow IDs and
 6. Re-list pending items and inspect the corresponding resulting flow before advancing the step. Verify only the target resolved and the intended response effect occurred; rediscover new flows where execution creates them. A created rule or successful call alone is not completion.
 7. Promptly disable the verified owned temporary rule after the last step, expiry or failure, and read back its disabled state to prevent more pauses. Never auto-delete, disable shared/global state as cleanup, or claim this resolves an existing pause.
 
-On denial, timeout, unknown outcome or missing capability, stop without retry, replay, another bridge or tool/rule toggling to release the affected pause. Read state through permitted tools; report any unresolved ID, uncertainty and client-wait risk. A supported exact GUI route may be used only when separately permitted, never to bypass denial; headless has no breakpoint window. Preserve provider approvals and stricter installed/tool/host policy.
+On denial, timeout, unknown outcome or missing required capability, stop without retry, replay, alternate GUI/CLI bridge or toggling to release the pause
+Read permitted state and report unresolved ID, uncertainty and client wait risk; preserve provider and stricter installed/tool/host approvals
 
 ## Page, Rediscover, And Select A Source
 

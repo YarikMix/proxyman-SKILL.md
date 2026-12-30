@@ -34,11 +34,14 @@ Discover the live tools first. In macOS 26.7.0:
 
 Before sending a state-changing request, confirm the exact destination, method, body, credentials and duplicate-operation risk. “Repeat my checkout POST” without a target and permission is not permission to choose and send one.
 
-If `repeat_flows` is unavailable (not denied/unknown), use an exact supported permitted equivalent only when method is unrestricted and effect/scope/rights are unchanged. Compose changes semantics and needs agreement; never silently substitute it or fall back after denial. HTTP Compose does not provide WebSocket replay or the full GUI editor/history.
+If required `repeat_flows` is absent, stop the dependent send without an alternate GUI/CLI bridge or silent Compose substitution
+Denial or unknown completion never permits fallback; HTTP Compose is not WebSocket replay or the full GUI editor/history
 
 ### Verification
 
-Compare the original and new flow IDs, request method/URL/body, matched tools, response status/body, and timing. Use `diff_flows` with exactly two IDs (old, new) and `side: "response"` to compare responses; it includes headers and pretty body. `approximate: true` means a large changed block was not precisely diffed. If absent, use GUI Diff or compare both `get_flow_detail` results manually. A successful send is not proof that the server behavior matched the user's expectation.
+Compare original/new flow identity, method/URL/body, matched tools, response and timing
+Require `diff_flows` with exactly two IDs and `side:"response"` for that comparison step; `approximate:true` marks an imprecisely diffed large block
+Missing required Diff capability stops the dependent comparison without GUI compatibility; a successful send alone does not prove expected server behavior
 
 ## Network Conditions
 
@@ -64,7 +67,7 @@ Do not invent custom bandwidth/loss values when the installed build exposes pres
 4. Verify by listing again and measuring fresh flow timing/behavior.
 5. Restore the previous active condition or disable/delete the test rule according to the requested cleanup. Confirm immediately before deletion.
 
-For CLI automation, discover `rules network-condition` or the installed legacy family through nested help before constructing flags.
+For CLI automation discover current `rules network-condition` nested help before constructing flags
 
 ## Reverse Proxy
 
@@ -91,17 +94,21 @@ Confirm upstream TLS behavior from current public docs and the captured connecti
 5. Verify remote destination, TLS behavior, Host header, response, and matched Breakpoint/Map Local/Scripting rules.
 6. Disable/delete the temporary entry and restore the client's original URL when cleanup was requested.
 
-For CLI automation, discover `rules reverse-proxy` or the installed legacy `reverse-proxy` help. Record the prior mapping before update and never infer an ID from a display name.
+For CLI automation discover current `rules reverse-proxy` nested help
+Record prior mappings before update and never infer identity from a display name
 
 ## HTTP Policy And Network Extension
 
-Discover `docs://http2/overview` and `docs://network-extension/overview` when available.
+Read `docs://http2/overview` and `docs://network-extension/overview` before the dependent operations
 
 - Read `get_http_version_mode` / `get_proxy_status`; `set_http_version_mode` takes `http1_only` or `prefer_http2`. Changing mode closes active HTTP, WebSocket and SSE connections; reapplying the same mode does not. Prefer HTTP/2 permits fallback, not guaranteed H2.
 - Verify fresh flow `requestHttpVersion`, `responseHttpVersion`, and `upstreamHttpVersion` separately. Detail `summary.tls.alpn` is client-facing; `summary.tls.upstreamAlpn` is upstream. Missing upstream metadata is unknown, not HTTP/1.1. HTTP 200 alone does not establish gRPC success: inspect headers and trailers.
-- Network Extension is Beta, direct edition, macOS 26+, Pro required for installation/capture. Read `get_network_extension_status` before and after mutation. `install_network_extension` does not enable capture; `set_network_extension_enabled` enables/disables; `retry_network_extension` retries after an error is resolved.
+- Current #2840 Network Extension requires direct edition, macOS 26+ and Pro for installation/capture
+- Read status before/after approved mutations, including `set_network_extension_scope`, and after human approval; saved/accepted selection is not active capture
+- Use `proxyman-https-capture` for exact saved/active Safari-only predicates, disabled-extension Chrome admission, receipt/document ownership and fresh independent browser flows
+- Installation does not enable capture; enable/disable/retry and scope management retain explicit authority and must never broaden to All apps to prepare a test
 - Acceptance is not activation: only `captureActive: true` confirms provider acknowledgement. Relay `nextStep`, approval/restart requirements to the user; do not bypass macOS approval.
 - Capture stops the helper system proxy; both cannot be enabled simultaneously. Disabling/uninstalling closes provider connections; system proxy restoration follows Auto Override at Launch (not enabled headless). HTTPS still needs CA trust and SSL Proxying; reconnect existing clients.
 - A transparent H2-only client can remain HTTP/2 under `http1_only`. Inspect actual protocols, not policy alone.
 - CLI equivalents are `http-version status`, `http-version set <mode>`, and `network-extension status|install|uninstall|enable|disable|retry`. These require the running app and work with MCP disabled. Discover each leaf's help before execution.
-- Missing tools/commands: offer the installed GUI where supported, or explain that an update is required. Never emulate Network Extension by silently changing system proxy or invent unsupported CLI commands.
+- Missing required tools/fields stops the dependent operation; no GUI/CLI compatibility substitute, automatic update or system-proxy emulation

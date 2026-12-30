@@ -118,7 +118,7 @@ MCP validates canonical Proxyman handlers but does not replace this full scripti
 | DNS Spoofing | [DNS Spoofing](https://proxyman.com/docs/advanced-features/dns-spoofing) | create/list/update/toggle/delete | `dns-spoofing`, `rules dns-spoofing` |
 | Access Control | [Access Control](https://proxyman.com/docs/advanced-features/access-control) | `get_settings` / `update_settings` for discovered writable keys | no dedicated CLI family |
 | HTTP/2 policy | [HTTP/2](https://proxyman.com/docs/basic-features/http2) | `get_http_version_mode`, `set_http_version_mode`; inspect actual client/upstream protocols | `http-version status` / `http-version set` |
-| Network Extension (Beta) | [Network Extension](https://proxyman.com/docs/advanced-features/network-extension) | status/install/enable/retry/uninstall tools; approval and `captureActive` matter | `network-extension` |
+| Network Extension (Beta) | [Network Extension](https://proxyman.com/docs/advanced-features/network-extension) | current #2840 status/scope/install/enable/retry/uninstall; saved versus active selection, scopeApplied and approval matter; see `proxyman-https-capture` | `network-extension` |
 
 ## Certificates, Encodings, And Specialized Protocols
 

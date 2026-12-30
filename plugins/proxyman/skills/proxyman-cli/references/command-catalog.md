@@ -92,4 +92,6 @@ Always discover:
 
 ## Platform Boundary
 
-Official CLI licensing documentation describes macOS. Do not promise the same executable or commands on Windows/Linux merely because the GUI and MCP exist there. Check the installed build first and route to GUI/MCP if absent.
+Official CLI licensing guidance describes macOS
+Do not promise executable/command parity on Windows/Linux merely because GUI/MCP exists
+Check the installed contract; missing required capability stops its dependent step without GUI/MCP compatibility

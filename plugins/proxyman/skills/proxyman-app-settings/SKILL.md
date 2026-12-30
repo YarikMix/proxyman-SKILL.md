@@ -39,7 +39,10 @@ Never request, read, receive or pass secrets through agent tools, screenshots, c
 
 A fixed delay, status, body or safe header on one exact response belongs to a rule, not App Settings. Use Map Local when its discovered fields express the static contract; use Scripting Mock only for required dynamics or a missing exact static capability. Do not change the default Map Local delay/folder, a shared Network Condition, proxy port or system routing to implement one endpoint's delay. An explicit request to change a default remains a Settings task.
 
-For operation, use the exact temporary response-test contract in `proxyman-traffic-debugging`; explanation and preference reads do not require installing it. A dedicated browser/profile with an explicit localhost proxy and no DIRECT fallback can work with system proxy and Network Extension OFF. Verify its current flow through `proxyman-https-capture`, leave that routing unchanged, and do not transfer the assumption to another browser.
+For operation use `proxyman-traffic-debugging`'s temporary-rule contract
+Explicit Chrome remains valid with system proxy OFF and Network Extension confirmed disabled or verified Safari-only scope; use `proxyman-https-capture` for full route predicates and independent fresh flows
+Do not change valid routing, transfer proof across browsers or mistake compatible observation for isolation of shared rules
+Harmless preference reads require no additional skill installation
 
 A missing rule method/field is not a preference fault. Stable and Rule Automation builds can both report 26.7.0/260700: inspect the specific live method, not the number. Do not reinstall, purchase, reset, rotate trust or change system proxy to supply a missing field.
 
@@ -58,7 +61,8 @@ Ordinary reversible display preferences do not need extra confirmation when the 
 
 ## Interface Boundary
 
-The macOS 26.7.0 public MCP contract exposes `get_settings` and `update_settings`. Read `docs://automation/agent-control` and discover the live schema first; older/missing tools require GUI fallback, not guessed keys.
+Read `docs://automation/agent-control` and discover current #2840 `get_settings` / `update_settings` fields
+Missing required tools/fields stops that dependent step, without old GUI fallback or guessed keys
 
 - `get_settings` returns each key's value, type, allowed values, `writable`, and `applies`. Read-only discovery does not authorize a write.
 - `update_settings` takes `{"settings": {"key": value}}`. It validates the whole batch before writing and reverts earlier writes if a write fails: the batch applies fully or not at all. This does not eliminate side effects: proxy-port changes restart the proxy, network changes close connections, and `next_launch` settings require an approved restart.

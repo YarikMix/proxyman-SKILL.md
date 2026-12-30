@@ -5,7 +5,8 @@ Fetch `https://docs.proxyman.com/llms.txt` and the linked page for current steps
 | Target | Preferred path | Built-in MCP guidance | Official page |
 |---|---|---|---|
 | Standalone Proxyman for iOS app | On-device VPN capture and Proxyman iOS certificate | Desktop MCP does not control this app; use its GUI | [Proxyman for iOS](https://docs.proxyman.com/proxyman-ios/vpn-and-proxyman-certificate) |
-| Already configured dedicated browser/profile | Preserve explicit localhost proxy, actual port and no DIRECT fallback; target trust and SSL Proxying | Verify current live source, route and fresh decrypted target flow; system proxy/Network Extension may stay OFF | [Manual Setup](https://docs.proxyman.com/automatic-setup/manual-setup) |
+| Already configured dedicated Chrome/profile | Preserve explicit localhost proxy, actual port and no DIRECT fallback; target trust and SSL Proxying | Verify fresh own document flow with extension disabled or the main skill's verified Safari-only active scope, system proxy OFF | [Manual Setup](https://docs.proxyman.com/automatic-setup/manual-setup) |
+| Explicitly selected Safari MCP | Existing Safari-only selected-app extension scope, localhost listener, system proxy OFF | Verify every saved/active predicate, owned receipt/document and independent fresh decrypted Safari flow; no system-route replacement | [Network Extension](https://proxyman.com/docs/advanced-features/network-extension.md) |
 | macOS host apps/browsers | System proxy/Helper Tool, host CA trust, host-scoped SSL Proxying | proxy/certificate/SSL tools; automatic/manual setup | [macOS](https://docs.proxyman.com/debug-devices/macos) |
 | macOS apps ignoring proxy settings | Direct edition, macOS 26+, Pro: Network Extension plus CA trust/SSL host | `docs://network-extension/overview`; inspect `get_network_extension_status`, then approved install/enable | [Network Extension](https://proxyman.com/docs/advanced-features/network-extension.md) |
 | Windows host | Proxyman proxy setup and Windows certificate trust | use live platform tool discovery | [Windows certificate](https://docs.proxyman.com/proxyman-windows/install-certificate) |
@@ -54,9 +55,17 @@ Use discovery, then read only what the target needs:
 
 ### Existing Dedicated Browser Route
 
-Select the existing explicit route before system-proxy or automatic-injection paths. After the main skill's app-access gate, verify current launch, live source/recording, actual localhost listener/port, the intended browser/profile's proxy and bypass/fallback behavior, and a fresh harmless decrypted flow for the own target document/origin. Observe already-authorized traffic or use only the separately authorized trigger; do not generate a potentially writing baseline. Correct system proxy and Network Extension OFF state needs no repair, Helper Tool, browser relaunch/injection or CA replacement.
+Select the existing explicit route before changing routing
+After the app-access gate verify current launch, live source/recording, actual localhost listener/port, proxy/bypass behavior and the own fresh decrypted HTTPS document/origin flow
+Current #2840 admits explicit Chrome with Network Extension confirmed disabled or verified Safari-only active scope; see the main skill
+For the simultaneous route require `127.0.0.1:9090`, system proxy OFF and every saved/active selection predicate, not just captureEnabled
+Observe authorized traffic or one separately authorized safe trigger; do not generate a writing baseline or change routing/trust
 
-A dedicated proxy route is evidence, not an ACL or tab/PID lock; it does not prove no upstream contact. For temporary substitutions use `proxyman-traffic-debugging`'s admission/conflict contract rather than requiring another installation for this guide. Provably disjoint traffic from any client is not a blocker. An indistinguishable same-match competitor needs pre-interception narrowing or skipping the dependent case; discovery during the run invalidates the result and requires safe cleanup. A changed target client/route/launch or explicit system capture requires revalidation, not automatic settings changes or transfer to another browser. Do not read foreign tabs/bodies or demand proof of future silence.
+A dedicated proxy route is not an ACL, tab/PID lock or proof of no upstream contact
+Temporary substitutions require the traffic skill's pre-interception discriminator or whole-window exclusivity, including the compatible second browser; observation does not grant mutation
+Provably nonmatching traffic is allowed, but a possibly indistinguishable client means observation only
+Revalidate after route/client/VPN/launch/document/scope changes; on conflict stop and clean up only owned unchanged rules
+Do not inspect foreign tabs/bodies or replace routing to manufacture isolation
 
 ### Apple Simulator Versus Physical iPhone
 

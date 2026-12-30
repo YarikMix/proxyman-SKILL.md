@@ -39,13 +39,20 @@ Discover `get_license_status` and read `docs://automation/agent-control`. This r
 
 Low allowance appears as a Free notice in tool results; exhaustion returns an explicit limit error. Report that separately from a connection or activation failure. Never quit/restart Proxyman to reset the allowance: it can clear captured traffic, and `quit_proxyman` is refused at the limit. Bridge-started headless instances continue the previous bridge-started count within the last hour; there is no quota-reset tool.
 
-If the tool is unavailable, use the app's license screen and current official guidance; do not invent quota values. This local status lookup cannot activate, revoke another device, manage seats remotely, or replace License Manager.
+If the required status tool is missing, stop the dependent lookup and report quota unavailable without inventing values or switching to an older GUI path
+This local status cannot activate, revoke another device, manage remote seats or replace License Manager
 
 ## Missing Rule Fields Are Not A License Diagnosis
 
-A missing automation method or field is not evidence that the license needs purchase, activation, unlinking or renewal. The stable 119-tool MCP snapshot and Rule Automation +4 overlay can both report 26.7.0/260700. Inspect the actual required method's schema under the app-access gate; PRO, a working CLI and decrypted HTTPS do not prove optional MCP fields.
+The operative contract is current #2840 with Rule Automation
+Discover each required live method and field, not a version number, tool count, license or working HTTPS/CLI
+Missing required capability stops the dependent step with its exact reason; no old-version admission, CLI/GUI substitute readback, timer or alternate bridge
+Independent supported operations retain their own approvals; denied or unknown outcomes never permit a fallback
+Missing automation is not evidence that purchase, activation, unlinking or renewal is needed
 
-Only an explicit allowance/entitlement result supports that diagnosis; keep it separate from missing-schema and connection findings. Do not restart, reinstall, reset certificates or change system proxy to expose a field. Route temporary-rule admission and a supported fallback to `proxyman-traffic-debugging`, preserving CLI-only/GUI-only requirements and denials/unknown outcomes. Harmless license explanations and supported status reads do not require installing it or performing an account action.
+Only explicit entitlement evidence supports a license diagnosis, separately from missing-schema and connection findings
+Do not restart, reinstall, reset trust or change proxy to expose a field
+Temporary-rule requirements remain in `proxyman-traffic-debugging`; harmless license reads need no installation or account action
 
 
 ## Protect The License Key

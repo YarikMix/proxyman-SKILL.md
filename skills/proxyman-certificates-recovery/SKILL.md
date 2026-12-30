@@ -44,7 +44,12 @@ If the user says only “add a certificate,” inspect permitted context/metadat
 
 A fresh readable HTTPS flow from the intended client/origin in the current launch and route establishes decryption for that flow, not response-rule capability. If its response substitution is missing or wrong, inspect exact method/URL/query, rule content and match, global/ancestor gates and the live method's fields. Do not regenerate/retrust the CA, reinstall certificates, Reset Network Proxy or Factory Reset to fix a rule miss or absent automation field.
 
-Stable and Rule Automation builds can share 26.7.0/260700. Working HTTPS, PRO or CLI availability does not prove that an MCP method exposes a new field. Use `proxyman-traffic-debugging` for the temporary-rule contract and supported capability fallback; harmless certificate explanations/status reads do not require installing it. Preserve an already working explicit browser route, including system proxy and Network Extension intentionally OFF. Diagnosis grants no new send, trust, reset or routing authority.
+The operative contract is current #2840 with Rule Automation
+Discover each required live method and field, not a version number, tool count, license or working HTTPS/CLI
+Missing required capability stops the dependent step with its exact reason; no old-version admission, CLI/GUI substitute readback, timer or alternate bridge
+Independent supported operations retain their own approvals; denied or unknown outcomes never permit a fallback
+Use `proxyman-traffic-debugging` for temporary rules and `proxyman-https-capture` for each browser's route proof
+Preserve working explicit Chrome with extension disabled or verified Safari-only scope; diagnosis grants no send, trust, reset or routing authority
 
 
 ## Safe Operating Workflow
