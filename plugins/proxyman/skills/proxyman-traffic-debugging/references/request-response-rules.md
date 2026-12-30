@@ -12,15 +12,17 @@ Use this reference when the user wants the agent to operate these rule families 
 | Route a request to another server | `create_map_remote` | Confirm destination, TLS, and Host behavior; this changes which system receives the request. |
 | Apply conditional or repeatable JavaScript | `create_scripting_rule` | Read the Scripting resource first and verify runtime behavior on traffic. |
 
-If the user asks for a local file/directory, Breakpoint template, npm installation, environment permission, or an option absent from the live schema, route to the exact GUI operation or supported version-matched CLI instead of approximating it. Discover pause resolution tools before deciding whether MCP can finish a paused message.
+If a required MCP method or field is absent, stop the dependent step without GUI/CLI substitution, including content readback
+Independent current-version file/directory mapping, Breakpoint templates, npm installation and environment-permission management may be explained or performed only as their own explicitly scoped supported GUI/CLI operations, not as missing-MCP compatibility
+Discover required pause-resolution tools before creating a pause; permission for an independent operation is not authority to resume the blocked MCP step
 
 ## Establish State Before Any Mutation
 
 1. Call `get_version`, `get_proxy_status`, `list_tool_status`, and `list_rules` for the relevant family.
 2. Locate and inspect a representative flow with `get_flows`/`filter_flows` and `get_flow_detail` where one exists.
 3. Record current launch, exact URL/method/client, GraphQL operation, existing matched tools, global state, rule ownership/content and all ancestor folder gates. Inspect dormant competing matches before any auto-enable; never awaken foreign rules or enable shared folders just to test.
-4. Apply the main skill's [exact temporary response test admission](../SKILL.md#exact-temporary-response-tests): prove a pre-interception discriminator or exclusive control for the whole window, including the compatible second browser
-Route evidence and absence of observed traffic do not isolate a shared rule; actual pauses retain the stricter Breakpoint contract
+4. Apply the main skill's authoritative [exact temporary response test admission](../SKILL.md#exact-temporary-response-tests), distinguishing dedicated Chrome-only from simultaneous sources
+Do not add whole-window exclusivity to Chrome-only admission; the dual-source gate applies symmetrically to either browser, and actual pauses retain the stricter Breakpoint contract
 5. Require `get_rule` and compare complete safe response/script content, identity and effective rule/folder/tool state; stored, active and observed are distinct
 6. Observe fresh positive/nearby negative traffic only when separately authorized under the send contract. Never send to production merely to test a miss; if no send is authorized report configuration verified, runtime unverified.
 
@@ -49,8 +51,10 @@ This does not relax Breakpoint consent or explicit upstream prohibitions, and ne
 
 1. **Plan the window and match.** Verify current launch/live source/recording/route, own harmless decrypted target-origin flow, method, exact URL/query, background and retries. Inspect active and dormant overlaps, all ancestor folders and global tools. Do not broaden scope to evade a missing field. Nonmatching traffic is harmless regardless of client; an indistinguishable competitor must be excluded before interception or the dependent case skipped. Do not read unrelated tabs/bodies or demand exhaustive client inventory.
 2. **Dry-run without sending.** Require `test_rule_match` and test the candidate before creation and saved ID afterward
-Use 1–50 samples covering the exact method/path/query and neighboring wrong method, path, different query, extra query and no-query misses
-Literal Map Local may ignore a required query even for an exact-looking URL
+Use 1–50 samples covering the exact method/path/query and neighboring wrong method, path and query variants
+When the target requires a query, different, extra and absent query are negatives
+When the exact target has no query, that queryless URL is the positive sample and an added query is a negative
+Literal Map Local may ignore a required query distinction even for an exact-looking URL
 If it fails these negatives, use a permitted Scripting Mock with an exact anchored regex only when supported and proven to exclude mismatches before interception, otherwise skip
 A condition inside an already-triggered mock is not pre-interception selection
 For saved IDs distinguish `matched` from effective `applies`; dry run does not execute code or prove HTTP behavior, and negative probes must not be sent
@@ -62,7 +66,7 @@ TTL is a crash backstop, not a one-use limit; re-enabling without TTL clears exp
 Use the required `toggle_rules` schema for ordered dependency-first activation: validation precedes switching but switching is non-atomic, not a rollback guarantee
 Missing required activation capability stops this step, without individual-toggle compatibility or manual timers
 5. **Read activation before action.** Independently verify every ID, enabled state, expected `expires_at`, unchanged complete content, global and ancestor gates, and saved-ID applicability
-Immediately before the single authorized native trigger re-check capture scope and competing clients/rules, preserving pre-interception isolation
+Immediately before the single authorized native trigger re-check capture scope and competing clients/rules, preserving the applicable route admission from the main skill
 Never awaken shared/foreign gates to fix a miss
 Verify proxy HTTP status/headers/body/decoding/delay separately from browser UI, background and extra retries
 6. **Trigger-first teardown.** On completion, expiry or failure, re-read each ID and verify ownership/content unchanged before disabling. Disable the trigger first and read back that it is OFF before disabling necessary dependencies; preserve dependencies while a trigger might still need them. Do not put trigger and necessary dependencies in a single disable batch: that would omit the intervening readback. Disable, do not delete. Never modify changed/foreign objects or shared gates as rollback. Read residue and expiry state even after automatic expiry; elapsed time is not verified cleanup. Verify recovery on traffic only if a further action is separately authorized.
@@ -110,7 +114,8 @@ If the request never pauses, verify normal-proxy rather than Atlantis traffic, g
 6. Read the exact saved response and state after the patch through `get_rule`
 On separately authorized fresh traffic verify status, headers, body/type, client decoding and delay independently; stored delay is not measured end-to-end timing
 
-The reviewed MCP does not configure a local file or directory path. If the user needs file/directory mapping, use current GUI guidance or `proxyman-cli rules map-local` help and verify that the path exists on the Proxyman host.
+Current MCP literal/captured-flow Map Local does not configure an arbitrary file or directory path
+Independent explicitly selected current GUI/CLI file mapping may use its own documented operation and verified host-local path; this is not a substitute for absent required MCP content/match/TTL fields
 
 ## Map Remote Workflow
 

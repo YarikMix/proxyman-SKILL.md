@@ -28,11 +28,17 @@ Verify stored configuration, effective activation and observed traffic separatel
 
 ### Exact Temporary Response Tests
 
-For an already authorized safe test (or explicitly accepted bounded reversible consequences), use the smallest exact temporary substitution without another consent question only after route verification and pre-interception isolation
-A dedicated explicit-proxy Chrome and verified Safari-only Network Extension can coexist on current #2840, but either browser can hit the same shared rule
-For a temporary rule in either browser require a reliable discriminator excluding the second client before interception, or proven exclusive control for the entire window
-Without that proof, allow only authorized observation and skip the dependent substitution
-A flow filter, PID, app name, tab, sequential launches or quiet baseline is not isolation; TTL is not a one-use discriminator
+For an already authorized safe test (or explicitly accepted bounded reversible consequences), use the smallest exact temporary substitution without another consent question under the applicable route admission below and the current capability/lifecycle checks
+
+- **Dedicated Chrome-only:** an already configured dedicated explicit localhost-proxy Chrome with no DIRECT fallback, system proxy and Network Extension confirmed OFF, current route/client/document/launch evidence, exact safe method/path/query and background/retry contract, and no observed matching competitors retains ordinary temporary-test admission
+  Do not require a unique marker, exhaustive foreign-tab inventory or proof of exclusive future silence for this route
+- **Simultaneous sources:** explicit Chrome can coexist with verified Safari-only active Network Extension, but either browser can hit the same shared rule
+  For a temporary rule in either browser require a reliable discriminator excluding the second source before interception, or proven exclusive control for the entire window
+  Without that proof, allow only authorized observation and skip the dependent substitution
+- An observed indistinguishable competitor or overlapping rule invalidates admission on either route; narrow before interception or skip the dependent case, and stop/clean up if discovered during the run
+- Actual Breakpoint pauses and explicit no-upstream requirements retain their separate stricter isolation requirements, including on Chrome-only
+
+A flow filter, PID, app name, tab, sequential launches or quiet baseline is not pre-interception isolation; TTL is not a one-use discriminator
 Do not inspect foreign tabs or change a working URL to invent a marker without a confirmed safe contract
 
 1. Verify current launch, live source, recording, expected localhost port/route and a fresh decrypted harmless flow from the own client/target document and origin. Do not generate a potentially writing baseline. Establish exact method, URL/query, background/retry contract and active/dormant rule plus ancestor-folder scope.

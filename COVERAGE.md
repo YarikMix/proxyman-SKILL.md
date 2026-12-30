@@ -42,7 +42,8 @@ These source-backed requirements are not live runtime proof
 
 The accepted decision separates capture observation from temporary-rule admission
 Explicit Chrome works with extension disabled or verified Safari-only active scope; the simultaneous routes create shared-rule risk in both browsers
-Require a pre-interception discriminator or whole-window exclusivity, exact method/path/query positives and nearby negatives including no query, complete content, disabled creation and finite TTL
+Use the traffic skill's authoritative route admission: ordinary dedicated Chrome-only differs from simultaneous sources requiring a pre-interception discriminator or whole-window exclusivity in either browser
+Keep exact method/path/query positives and nearby negatives based on the target query contract, complete content, disabled creation and finite TTL
 Missing required capability stops the dependent step without old admission/readback/timer paths
 Verify proxy response separately from browser outcome, and own unchanged cleanup even when tab receipt is lost
 

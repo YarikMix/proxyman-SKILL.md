@@ -62,8 +62,8 @@ For the simultaneous route require `127.0.0.1:9090`, system proxy OFF and every 
 Observe authorized traffic or one separately authorized safe trigger; do not generate a writing baseline or change routing/trust
 
 A dedicated proxy route is not an ACL, tab/PID lock or proof of no upstream contact
-Temporary substitutions require the traffic skill's pre-interception discriminator or whole-window exclusivity, including the compatible second browser; observation does not grant mutation
-Provably nonmatching traffic is allowed, but a possibly indistinguishable client means observation only
+Temporary substitutions follow the traffic skill's authoritative route admission: ordinary dedicated Chrome-only admission is distinct from the stricter simultaneous-source gate for either browser
+Provably nonmatching traffic is allowed; an observed indistinguishable competitor invalidates admission, while unexcluded simultaneous sources permit observation only
 Revalidate after route/client/VPN/launch/document/scope changes; on conflict stop and clean up only owned unchanged rules
 Do not inspect foreign tabs/bodies or replace routing to manufacture isolation
 

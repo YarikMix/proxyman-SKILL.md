@@ -38,7 +38,7 @@ The standalone Proxyman for iOS app is a separate product surface. The reviewed 
 | Save session | [Save Session](https://proxyman.com/docs/advanced-features/save-session) | `save_session` for native session; `export_flows` for HAR/log | `export-log` |
 | Clear session | [Clear Session](https://proxyman.com/docs/advanced-features/clear-session) | `clear_session` | `clear-session` |
 | Charles log conversion | [Charles Proxy Converter](https://proxyman.com/docs/advanced-features/charles-proxy-converter) | GUI only in reviewed MCP | GUI only |
-| Diff | [Diff](https://proxyman.com/docs/advanced-features/diff) | `diff_flows` (two IDs, request/response); GUI/manual details if absent | no dedicated CLI command |
+| Diff | [Diff](https://proxyman.com/docs/advanced-features/diff) | MCP requires `diff_flows` with two IDs; independent GUI comparison retains its native views/Diff, not as missing-MCP fallback | no dedicated CLI command |
 | Swagger/OpenAPI export | [Swagger OpenAPI](https://proxyman.com/docs/advanced-features/swagger-openapi) | GUI only in reviewed MCP | verify installed help |
 | Publish to Gist/share | [Publish to Gist](https://proxyman.com/docs/advanced-features/publish-to-gist), [Share Log online](https://proxyman.com/docs/team-workspace/share-log-online) | no reviewed publishing action | GUI only |
 

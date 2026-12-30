@@ -39,9 +39,11 @@ Denial or unknown completion never permits fallback; HTTP Compose is not WebSock
 
 ### Verification
 
-Compare original/new flow identity, method/URL/body, matched tools, response and timing
-Require `diff_flows` with exactly two IDs and `side:"response"` for that comparison step; `approximate:true` marks an imprecisely diffed large block
-Missing required Diff capability stops the dependent comparison without GUI compatibility; a successful send alone does not prove expected server behavior
+Compare original/new flow identity, method/URL/body, matched tools, response and timing through the originally selected supported interface
+For MCP comparison require `diff_flows` with exactly two IDs and `side:"response"`; `approximate:true` marks an imprecisely diffed large block
+Missing required MCP Diff capability stops that dependent comparison without switching to GUI/CLI
+For an independently selected GUI-only Repeat workflow, inspect the original and fresh repeated flow in the GUI and use its supported Diff action or request/response views to compare them; MCP access is not a prerequisite
+Neither interface permits another send merely to complete comparison, and a successful send alone does not prove expected server behavior
 
 ## Network Conditions
 

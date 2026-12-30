@@ -57,7 +57,7 @@ Skills can work together. For example, use HTTPS Capture to configure an Android
 
 - Distinguish explanation/inspection, configuration, tests and persistent changes. Read permitted current state first; ask only for unresolved material ambiguity/risk, not already-known paths, client names or exact harmless reversible effects.
 - Setup/rule creation does not authorize a real request. Use the traffic skill's exact one-safe-send/native-trigger or bounded response-only Breakpoint contract; stricter host/provider approvals and manual pauses remain binding.
-- Exact safe temporary substitutions require a verified current browser route plus pre-interception discrimination or whole-window exclusivity, including the second captured browser
+- Exact safe temporary substitutions follow the traffic skill's [authoritative route admission](skills/proxyman-traffic-debugging/SKILL.md#exact-temporary-response-tests): dedicated Chrome-only retains ordinary admission, while simultaneous sources require pre-interception discrimination or whole-window exclusivity for either browser
   Create disabled, verify complete safe content and exact positive/negative matches, activate with finite TTL, re-check scope/competitors before one trigger, and verify owned trigger-first disable even after failure or tab loss
 - Explicit Chrome with Network Extension disabled remains a valid existing route; verified Safari-only selected-app capture can coexist with explicit Chrome while system proxy stays OFF
   See [HTTPS capture](skills/proxyman-https-capture/SKILL.md#verified-safari-only-scope) for complete saved/active predicates, own receipt/document checks and independent fresh-flow evidence

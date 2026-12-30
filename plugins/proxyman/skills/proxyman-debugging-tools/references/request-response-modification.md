@@ -25,7 +25,8 @@ Do not reach for Scripting merely because it can imitate the other tools. Prefer
 
 Apply the main skill's explanation/operation contract throughout: a guide is not execution authority. Each “send,” “resend,” positive or negative test below requires separate send authority and a safe controlled target; no negative production probe. Inspect global tools, all ancestor folders and dormant matches before activation or Scripting auto-enable; do not awaken foreign behavior. Stored, effective and runtime results are distinct. Clean up only own unchanged temporary changes, normally disable rather than delete, and verify even after errors.
 
-For temporary substitutions use `proxyman-traffic-debugging`'s current admission and lifecycle: pre-interception discrimination or whole-window exclusivity, disabled creation, complete safe `get_rule` content, positive/negative `test_rule_match`, finite activation TTL and required batch/wait capabilities
+For temporary substitutions use the authoritative route admission in `proxyman-traffic-debugging`: dedicated Chrome-only and simultaneous sources have different gates
+Retain disabled creation, complete safe `get_rule` content, positive/negative `test_rule_match`, finite activation TTL and required batch/wait capabilities
 Missing required capability stops the dependent step, even on an exclusive route; do not invent CLI parity or rescue it through GUI/MCP, manual timers or broader routing
 Preserve explicit interface requirements and all send, shared-state, trust, export and destructive approvals
 
@@ -136,9 +137,11 @@ Discover `create_map_remote` and `update_map_remote`. Both expose `preserve_orig
 - **`preserve_host`:** keep the original HTTP Host header while routing to another server.
 - **`preserve_original_url`:** keep the original URL in captured flows and subsequent rule matching while traffic still routes to `to_url`.
 
-To route to staging but retain original-URL capture/matching, set `preserve_original_url: true` on the approved create/update; keep `preserve_host` independent according to staging's Host requirements. If the discovered schema lacks this field, use the documented GUI or installed CLI `--preserve-original-url` after leaf-help discovery; do not substitute Host preservation.
+For the selected current MCP Map Remote route set `preserve_original_url:true` only when the required schema supports it, keeping `preserve_host` independent
+Missing required fields stops that dependent step without GUI/CLI substitution; do not use Host preservation as an approximation
+Independent current-version GUI/CLI mapping remains a separate explicitly selected operation
 
-If the requested behavior cannot be represented by the live MCP schema, route to the GUI or version-matched CLI help instead of approximating it.
+If a required behavior cannot be represented by the selected live MCP schema, stop the dependent step with the exact limitation without GUI/CLI compatibility
 
 ### Troubleshooting
 
@@ -185,7 +188,7 @@ Use Mock Response mode when the script should synthesize the response without co
 ### Advanced Boundaries
 
 - Async HTTP: current docs use `$http` on macOS and built-in Axios on Windows/Linux, with a documented ten-second timeout. The inline request does not pass through Proxyman and is not affected by other debugging tools.
-- WebSocket: macOS 26.7.0 supports `async function onWebsocket(context, url, request, response, message)`. It is read-only after forwarding by default: edits/returns cannot modify traffic. With explicit `modify_websocket_messages: true` on create/update, text/binary messages wait for the hook: `return message` applies edits (`message.data` for text, `message.rawData` as `Uint8Array` for binary), `return null` drops, no return sends the original; `sendToClient`/`sendToServer` inject and `abort()` closes the socket. Ping/pong/close always forward. Reconnect after adding the hook or changing the option; keep at least one handshake phase enabled and Mock Response off. WSS needs trust and SSL Proxying. Atlantis and RFC 8441 H2 WebSockets do not run this proxy hook. Errors/timeouts/oversize messages can forward originals: this is not a fail-closed security filter. Verify fresh socket `get_websocket_messages` (`script_action`) and GUI Console Log; MCP has no console-read tool. If the option/hook is absent, offer documented GUI/build alternatives; never promise payload edits from handshake-only scripting.
+- WebSocket: macOS 26.7.0 supports `async function onWebsocket(context, url, request, response, message)`. It is read-only after forwarding by default: edits/returns cannot modify traffic. With explicit `modify_websocket_messages: true` on create/update, text/binary messages wait for the hook: `return message` applies edits (`message.data` for text, `message.rawData` as `Uint8Array` for binary), `return null` drops, no return sends the original; `sendToClient`/`sendToServer` inject and `abort()` closes the socket. Ping/pong/close always forward. Reconnect after adding the hook or changing the option; keep at least one handshake phase enabled and Mock Response off. WSS needs trust and SSL Proxying. Atlantis and RFC 8441 H2 WebSockets do not run this proxy hook. Errors/timeouts/oversize messages can forward originals: this is not a fail-closed security filter. Verify fresh socket `get_websocket_messages` (`script_action`) and GUI Console Log; MCP has no console-read tool. If the required option/hook is absent, stop that dependent step without GUI/build compatibility or claiming payload edits from handshake-only scripting
 - Multipart: current docs expose multipart mutation on supported macOS versions; read the versioned snippet before generating code.
 - Shared state persists across scripts in current builds until Proxyman quits or `clearSharedState()` is called. Avoid unbounded or secret-bearing state.
 - Environment variables require the user to allow script access in Proxyman. Never log secret environment values or include them in agent-visible output.

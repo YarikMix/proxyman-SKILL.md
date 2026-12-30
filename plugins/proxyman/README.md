@@ -44,7 +44,8 @@ Inspection does not authorize configuration or sends; exact harmless reversible 
 Explicit Chrome remains valid with Network Extension disabled and system proxy OFF, and can coexist with verified Safari-only selected-app capture
 Use `proxyman-https-capture` for complete saved/active scope, receipt/document checks and each browser's fresh flow; compatible capture does not isolate shared rules
 
-For exact authorized safe temporary substitutions require a verified route and reliable pre-interception discrimination or proven whole-window exclusivity, including either compatible browser
+For exact authorized safe temporary substitutions follow `proxyman-traffic-debugging`'s authoritative route admission
+Dedicated Chrome-only retains ordinary admission without a marker or proof of future exclusivity; simultaneous sources require pre-interception discrimination or whole-window exclusivity for either browser
 Disabled creation, complete safe content, exact match/miss tests and finite activation TTL are mandatory
 Re-check scope/competitors before one trigger and disable verified own unchanged rules on every outcome, including lost tab receipt
 Missing required capability stops the step without old admission, CLI/GUI readback, timers or alternate bridges

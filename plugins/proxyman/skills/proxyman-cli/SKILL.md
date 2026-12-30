@@ -80,13 +80,17 @@ The installed build may expose:
 - debugging tools: Breakpoint, Map Local, Map Remote, Scripting, Block List, Allow List, Reverse Proxy, Network Condition, No Caching, DNS Spoofing, External Proxy;
 - unified rule operations under `rules`.
 
-The macOS 26.7.0 build 260700 / CLI 1.11.0 snapshot has 26 top-level commands and 11 `rules` groups. Treat this as routing, not syntax. Read [rule automation](references/rule-automation.md) for the rule workflow. If installed help lacks a command, state the limitation; offer a verified GUI/MCP equivalent only when the method is unrestricted. Do not guess aliases, install/update automatically or substitute another interface for CLI-only work.
+The historical command counts are navigation only, not current syntax or capability evidence
+Read [rule automation](references/rule-automation.md) and installed leaf help
+Missing a required command stops its dependent CLI step without offering GUI/MCP compatibility, guessing aliases or installing/updating
+Independent supported current-version operations keep their explicitly chosen interface and scope
 
 ## Important Workflows
 
 ### Temporary Response Rules
 
-For temporary substitutions use `proxyman-traffic-debugging`'s current admission and lifecycle: pre-interception discrimination or whole-window exclusivity, disabled creation, complete safe `get_rule` content, positive/negative `test_rule_match`, finite activation TTL and required batch/wait capabilities
+For temporary substitutions use the authoritative route admission in `proxyman-traffic-debugging`: dedicated Chrome-only and simultaneous sources have different gates
+Retain disabled creation, complete safe `get_rule` content, positive/negative `test_rule_match`, finite activation TTL and required batch/wait capabilities
 Missing required capability stops the dependent step, even on an exclusive route; do not invent CLI parity or rescue it through GUI/MCP, manual timers or broader routing
 Preserve explicit interface requirements and all send, shared-state, trust, export and destructive approvals
 

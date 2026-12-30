@@ -26,7 +26,8 @@ Missing required capability stops the dependent step with its exact reason; no o
 Independent supported operations retain their own approvals; denied or unknown outcomes never permit a fallback
 MCP fields are not CLI flags; inspect each required installed leaf without assuming parity
 
-For temporary substitutions use `proxyman-traffic-debugging`'s current admission and lifecycle: pre-interception discrimination or whole-window exclusivity, disabled creation, complete safe `get_rule` content, positive/negative `test_rule_match`, finite activation TTL and required batch/wait capabilities
+For temporary substitutions use the authoritative route admission in `proxyman-traffic-debugging`: dedicated Chrome-only and simultaneous sources have different gates
+Retain disabled creation, complete safe `get_rule` content, positive/negative `test_rule_match`, finite activation TTL and required batch/wait capabilities
 Missing required capability stops the dependent step, even on an exclusive route; do not invent CLI parity or rescue it through GUI/MCP, manual timers or broader routing
 Preserve explicit interface requirements and all send, shared-state, trust, export and destructive approvals
 

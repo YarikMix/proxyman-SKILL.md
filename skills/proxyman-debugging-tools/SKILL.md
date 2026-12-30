@@ -20,7 +20,10 @@ A guide explains; it does not turn tools on, create rules, export or send demons
 
 Before changes, verify identity/launch, ownership/content, scope, global tool, ancestor folders, dormant matching rules, side effects and rollback. A test request alone does not permit shared OFF→ON state, including Scripting auto-enable or foreign rules. Verify stored, active and observed outcomes separately. Restore only own unchanged temporary changes, normally disable rather than delete, and verify cleanup; report residual effects after failure.
 
-Unavailable is not denied. A verified equivalent permitted interface may preserve effect/scope/rights if method is unrestricted; never silently change the action. On denial or unknown completion, no retry or alternate bridge bypass; only permitted state reads. Preserve system/host/provider and specific sensitive/destructive approvals. Never request secret values. No second installed skill is required for harmless standalone docs/help/status reads.
+A missing required capability stops the dependent step without GUI/CLI or other-bridge substitution, including required content readback
+Independent supported current-version GUI/CLI workflows remain available within their own explicitly selected scope, not as compatibility for the blocked step
+On denial or unknown completion, no retry or alternate bridge; only permitted state reads
+Preserve system/host/provider and sensitive/destructive approvals, never request secrets, and require no extra installed skill for harmless standalone docs/help/status reads
 
 For sends and actual paused Breakpoints, use the current `proxyman-traffic-debugging` consent contract when accessible, regardless of GUI/CLI/MCP. Without it preserve strict fresh exact consent and manual holds, never infer advance consent. Its only Repeat/Compose exception is one current directly ordered proven harmless non-production GET with explicit method/destination/content/purpose, unchanged current exact source/draft/launch, and no secrets, session data, body, side effects, redirects or unclear routes/rules. Honor any specified interface, revalidate immediately and use explicit IDs, not GUI selection; otherwise no autonomous send. An expressly ordered single safe native trigger in an already available own client also needs the controlling host/browser's permission, without launch/injection/login/configuration or foreign sessions. No automatic retries or silent replay substitute.
 
@@ -29,8 +32,8 @@ For sends and actual paused Breakpoints, use the current `proxyman-traffic-debug
 For a static status/body/type, safe response headers or fixed response delay, prefer Map Local when the actual interface supports the contract. This includes static 429 with a synthetic X-Challenge and a static iframe dependency; it is not blanket Scripting work. Use Scripting Mock for required dynamics, conditions, sequences or an absent exact static capability. Ordinary onResponse requires permitted upstream contact. Honor an explicitly requested tool and GUI-only or CLI-only scope.
 
 For execution use `proxyman-traffic-debugging`'s exact temporary response-test admission and lifecycle
-Every substitution requires pre-interception discrimination or proven whole-window exclusivity, including explicit Chrome and selected Safari sharing the proxy
-Route verification alone admits observation, not a shared rule; documentation-only guidance needs no additional skill installation
+Use its authoritative route admission: dedicated Chrome-only retains ordinary safe temporary-test admission without a marker or proof of future exclusivity, while simultaneous Chrome and selected Safari require pre-interception discrimination or whole-window exclusivity for either browser
+Documentation-only guidance needs no additional skill installation; actual Breakpoint and explicit no-upstream requirements remain stricter
 Sends, shared gates, pauses and system changes retain their separate approvals
 
 The operative contract is current #2840 with Rule Automation
